@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Driver License Info</title>
+</head>
+<style>
+    .driver-internationl-license-info-container{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 820px;
+        min-width:100px !important;
+        align-self: center;
+        padding: 0px;
+        position: relative;
+        max-height: 90%;
+    }
+
+    h2{
+        color: rgb(231, 11, 11);
+        margin: 5px 30%;
+    }
+    .info{
+        margin-top : 0px;
+    }
+
+    .info-wrapper{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        border: 1px solid rgb(192, 186, 186);
+        padding: 20px 40px;
+        margin-left: 15px;
+        margin-right: 17px;
+        position: relative;
+    }
+
+    .info-wrapper .title{
+        position: absolute;
+        top:-10px;
+        left:5px;
+        background: rgb(252, 248, 248);
+        z-index: 1;
+        padding:0px 5px;
+        color: rgb(35, 45, 63);
+        font-size: 16px;
+    }
+
+    .info-container{
+        min-width: 45%;
+        display: flex;
+        align-items: center;
+        font-weight: bold;
+        padding: 3px 0;
+    }
+
+    .full-info-container{
+        min-width: 94%;
+        display: flex;
+        align-items: center;
+        font-weight: bold;
+        padding: 3px 0;
+    }
+
+    .info-label{
+        display: inline-block;
+        width: 130px;
+        font-weight: bold;
+        color: black;
+        flex-shrink: 0;
+    }
+
+    .info-container span:not(.info-label),
+    .full-info-container span:not(.info-label){
+        font-weight: bold;
+        color: #1e1e1e;
+    }
+
+    .btns-container{
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 10px;
+        margin-right: 20px;
+    }
+
+    button{
+        height: 30px;
+        min-width: 80px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+    }
+
+    #close-international-license-info-page{
+        position: absolute;
+        right: 20px;
+        bottom:-28px
+    }
+</style>
+<body>
+    <div class="driver-internationl-license-info-container">
+        <div class="head">
+            <h2>Driver Int License</h2>
+        </div>
+
+        <div class="info-wrapper">
+            <div class="title">driver international license </div>
+
+            <div class="full-info-container">
+                <span class="info-label">Name :</span>
+                <span id="int-person-name">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Int. License ID :</span>
+                <span id="int-international-license-id">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Application ID :</span>
+                <span id="int-application-id">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">License ID :</span>
+                <span id="int-local-license-id">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Is Active :</span>
+                <span id="int-is-active">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">National No :</span>
+                <span id="int-national-no">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Date Of Birth :</span>
+                <span id="int-date-of-birth">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Gender :</span>
+                <span id="int-gendor">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Driver ID :</span>
+                <span id="int-driver-id">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Issue Date :</span>
+                <span id="int-issue-date">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Expiration Date :</span>
+                <span id="int-expiration-date">????</span>
+            </div>
+        </div>
+
+        <div class="btns-container">
+            <button id="close-international-license-info-page">close</button>
+        </div>
+    </div>
+</body>
+
+<script>
+    var internationalLicenseID = window.intLicenseID ||16;
+    var localLicenseID = window.localLicenseID ;
+
+    var personName = document.getElementById('int-person-name')
+    var internationalLicenseId = document.getElementById('int-international-license-id')
+    var isActive = document.getElementById('int-is-active')
+    var nationalNo = document.getElementById('int-national-no')
+    var dateOfBirth = document.getElementById('int-date-of-birth')
+    var gendor = document.getElementById('int-gendor')
+    var driverId = document.getElementById('int-driver-id')
+    var applicationId = document.getElementById('int-application-id')
+    var localLicenseId = document.getElementById('int-local-license-id')
+    var issueDate = document.getElementById('int-issue-date')
+    var expirationDate = document.getElementById('int-expiration-date')
+    var closeInternationalLicenseInfoPage = document.getElementById('close-international-license-info-page')
+
+    var url = "https://localhost:44359/api"
+
+    async function getInternationalLicense(){
+        let licenseUrl = `${url}/licenses/internationals/${internationalLicenseID}`
+        if((internationalLicenseID == null || internationalLicenseID <= 0) && localLicenseID != null && localLicenseID > 0){
+            licenseUrl = `${url}/licenses/internationals/byLocalLicenseID/${localLicenseID}`
+        }
+
+        const response = await fetch(licenseUrl,{
+            method:"GET",
+            headers:{
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting international license request")
+            return;
+        }
+
+        const license = await response.json();
+        console.log(license)
+        renderInternationalLicense(license)
+        await getPersonByDriverID(license.DriverID)
+    }
+
+    async function getPersonByDriverID(driverID){
+        const response = await fetch(`${url}/drivers/${driverID}`,{
+            method:"GET",
+            headers:{
+
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting driver request")
+            return;
+        }
+
+        const driver = await response.json();
+        window.personID = driver.PersonID
+        await getPerson(driver.PersonID)
+    }
+
+    async function getPerson(id){
+        const response = await fetch(`${url}/people/${id}`,{
+            method:"GET",
+            headers:{
+
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting person request")
+            return;
+        }
+
+        const person = await response.json();
+        renderPerson(person)
+    }
+
+
+    function renderInternationalLicense(license){
+        internationalLicenseId.textContent = license.InternationalLicenseID
+        isActive.textContent = license.IsActive ? "Yes" : "No"
+        driverId.textContent = license.DriverID
+        applicationId.textContent = license.ApplicationID
+        localLicenseId.textContent = license.IssuedUsingLocalLicenseID
+        issueDate.textContent = license.IssueDate.split('T')[0]
+        expirationDate.textContent = license.ExpirationDate.split('T')[0]
+    }
+
+    function renderPerson(person){
+        personName.textContent = person.FirstName + " " + person.LastName
+        nationalNo.textContent = person.NationalNo
+        dateOfBirth.textContent = person.DateOfBirth.split('T')[0]
+        gendor.textContent = person.Gendor === 0 ? 'Male' : 'Female'
+    }
+
+    closeInternationalLicenseInfoPage.addEventListener('click',()=>{
+        // close logic
+    })
+
+    getInternationalLicense()
+</script>
+</html>

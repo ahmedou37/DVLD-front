@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .license-history-container{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 1200px;
+        width: 700px;
+        align-self: center;
+        padding: 10px 15px;
+        position: relative;
+        height: 560px !important;
+    }
+
+    #main-title{
+        color: rgb(231, 11, 11);
+        margin: 5px auto;
+        font-size: 22px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    #search-person-placeholder{
+        width: 100%;
+    }
+
+    #driving-licenses-placeholder{
+        width: 100%;
+        min-height: 180px;
+    }
+
+    .license-history-btns-container{
+        display: flex;
+        justify-content: flex-end;
+        margin-right: 20px;
+    }
+
+    #close-license-history-page{
+        height: 30px;
+        width: 70px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+    }
+    #search-person-close-page{
+        display: none;
+    }
+    #person-info-header{
+        display: none;
+    }
+    th{
+        /* padding: 0;   
+        line-height: 100px;   */
+    }
+    #license-history-dialog ,#release-license-history-dialog{
+        max-height: 600px !important;
+        max-width: 3500px !important;
+        width: 725px !important;
+        min-width: 680px !important;
+        height: 90% !important;
+        height: 580px !important;
+        padding: 0px !important;
+        border:1px solid rgb(128, 122, 122);
+        position: fixed;
+    }
+</style>
+<body>
+    <div class="license-history-container">
+        <div id="main-title">License History</div>
+
+        <div id="search-person-placeholder"></div>
+
+        <div id="driving-licenses-placeholder"></div>
+
+        <div class="license-history-btns-container">
+            <button id="close-license-history-page">close</button>
+        </div>
+    </div>
+</body>
+
+<script>
+    window.searchDisable = true;
+
+    var searchPersonPlaceholder = document.getElementById('search-person-placeholder')
+    var drivingLicensesPlaceholder = document.getElementById('driving-licenses-placeholder')
+    var closeLicenseHistoryPage = document.getElementById('close-license-history-page')
+
+    async function loadSearchPerson(){
+        const response = await fetch('../person-forms/search-person.html');
+        const html = await response.text();
+        searchPersonPlaceholder.innerHTML = html;
+
+        const scripts = searchPersonPlaceholder.querySelectorAll('script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+    }
+
+    async function loadDrivingLicenses(){
+        const response = await fetch('../license-forms/driving-licenses.html');
+        const html = await response.text();
+        drivingLicensesPlaceholder.innerHTML = html;
+
+        const scripts = drivingLicensesPlaceholder.querySelectorAll('script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+    }
+
+    closeLicenseHistoryPage.addEventListener('click',()=>{
+    })
+
+    loadSearchPerson()
+    loadDrivingLicenses()
+
+ 
+</script>
+</html>

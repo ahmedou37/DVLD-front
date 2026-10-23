@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .person-info-container{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-self: center;
+        padding:15px;
+        width: 95.5%;
+        max-width: 1000px !important;
+    }
+    
+    h2{
+        color: rgb(231, 11, 11);
+        margin : 5px 35% ;
+    }
+    .info{
+        margin-top : 0px;
+    }
+    
+    .person-info-labels{
+        display: inline-block;
+        color: black;
+        font-width: bold;
+        width: 100px;
+    }
+    
+    .person-info-container .inputs-line{
+        display: flex;
+        gap: 0px;
+    }
+    .person-info-container{
+        display: flex !important;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 620px;
+        min-width:100px !important;
+        align-self: center;
+    }
+    
+    
+    h2{
+        color: rgb(231, 11, 11);
+        margin :  5px 35% ;
+    }
+    .info{
+        margin-top : 0px;
+    }
+    
+    .person-info-inputs-container{
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        border: 1px solid rgb(192, 186, 186);
+        padding:15px;
+        position: relative;
+    }
+
+    .person-info-span{
+        display: inline-block;
+        width: 10px;
+        white-space: nowrap;
+        margin-right: 90px;
+    }
+   
+
+    .person-info-btns-container{
+        margin-left: 73%;
+        margin-top: 10px;
+    }
+    .person-info-btns{
+        height:  30px;
+        width: 70px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+    }
+
+    #edite-person-link{
+        position:absolute;
+        right: 20px;
+        top: 10px;
+    }
+    #close-person-info-page{
+        right:20px ;
+        bottom: 10px;
+        position: absolute;
+        width: 85px;
+    }
+
+    .people-dialogs{
+        align-self: start;
+        min-width: 50%;
+        max-width: 620px !important;
+        min-width:0px !important;
+        width: 620px !important;
+        display: none;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 20px;
+        gap:5px;
+        position: absolute;
+        top: 15px;
+        height: 270px !important;
+        border: 1px solid rgb(97, 94, 94);
+    }
+    .title{
+        position: absolute;
+        top:-10px;
+        left:5px;
+        background: rgb(252, 248, 248);
+        z-index: 1;
+        padding:0px 5px;
+        color: rgb(35, 45, 63);
+        font-size: 16px;
+    }
+    #person-info-update-person-dialog{
+        max-width: 600px !important;
+        padding:20px 10px;
+        min-height: 0px !important;
+        height: 240px !important;
+    }
+    #person-info-dialog{
+        max-height: 250px !important;
+    }
+    .input-container {
+        display: flex !important;
+        align-items: center !important;
+        height: 22px !important;
+    }
+    .info-imgs{
+        height: 23px;
+    }
+    .close-imgs{
+        margin-right: 2px !important;
+    }
+</style>
+<body>
+    <div class="person-info-container">
+        
+        <div class="head" id="person-info-header">
+            <h2>Person Info</h2>
+        </div>
+        <div class="person-info-inputs-container">
+            <div class="title"> Person Informations </div>
+            <div class="input-container">
+                <label class="person-info-labels">Person ID :</label>
+                <span class="person-info-span" id="person-id">????</span>
+            </div>
+            <div class="input-container">
+                <label class="person-info-labels">Full Name :</label>
+                <img class="btns-imgs info-imgs" src="../images/Person 32.png" alt="">
+                <span class="person-info-span" style="color:rgb(151, 14, 14)" id="full-name">????</span>
+            </div>
+            <div class="inputs-line">
+                <div class="input-container">
+                    <label class="person-info-labels">National No :</label>
+                    <img class="btns-imgs info-imgs" src="../images/Number 32.png" alt="">
+                    <span class="person-info-span" id="person-info-national-no">????</span>
+                </div>
+        
+                <div class="input-container">
+                    <label class="person-info-labels">Date Of Birth :</label>
+                    <img class="btns-imgs info-imgs" src="../images/Calendar 32.png" alt="">
+                    <span class="person-info-span" id="date">????</span>
+                </div>
+            </div>
+            <div class="inputs-line">
+                <div class="input-container">
+                    <label class="person-info-labels">Gender :</label>
+                    <img id="gendor-img" class="btns-imgs info-imgs" src="../images/Man 32.png" alt="">
+                    <span class="person-info-span" id="person-info-gendor">????</span>
+                </div>
+                <div class="input-container">
+                    <label class="person-info-labels">Country :</label>
+                    <img class="btns-imgs info-imgs" src="../images/Country 32.png" alt="">
+                    <span class="person-info-span" id="country">????</span>
+                </div>
+            </div>
+            <a href="" id="edite-person-link">Edite person</a>
+        </div> 
+        <button class="person-info-btns" id="close-person-info-page">
+            <img class="btns-imgs close-imgs" src="../images/Close 32.png" alt="">
+            Close
+        </button> 
+    </div>
+
+    <dialog class="people-dialogs" id="person-info-update-person-dialog" style="display: none;">
+        <div id="person-info-update-person"></div>
+    </dialog>
+</body>
+
+<script>
+    var personID = window.personID ;
+
+    var id = document.getElementById('person-id')
+    var nationalNo = document.getElementById('person-info-national-no')
+    var FullName = document.getElementById('full-name')
+    var date = document.getElementById('date')
+    var gendor = document.getElementById('person-info-gendor')
+    var country = document.getElementById('country')
+    var editePersonLink = document.getElementById('edite-person-link')
+    var personInfoUpdatePersonDialog = document.getElementById('person-info-update-person-dialog')
+    var personInfoUpdatePerson = document.getElementById('person-info-update-person')
+    var gendorImg = document.getElementById('gendor-img')
+
+    var url = "https://localhost:44359/api"
+
+    async function getPersonID(){
+       if(!personID||personID===0){
+           return 
+       }
+
+       const response = await fetch(`${url}/people/${personID}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting users request")
+        }
+
+       const person = await response.json();
+
+       console.log(person)
+       renderPerson(person)
+
+    }
+
+    function renderPerson(person){
+        id.textContent=person.PersonID
+        nationalNo.textContent=person.NationalNo
+        FullName.textContent=`${person.FirstName} ${person.LastName}`
+        date.textContent=person.DateOfBirth.split("T")[0]
+        gendor.textContent=person.Gendor === 0 ? 'Male' : 'Female'
+        if(person.Gendor==1){
+            gendor.textContent='Female'
+            gendorImg.src='../images/Woman 32.png'
+            console.log(gendorImg)    
+        }else{
+            gendor.textContent='Male'
+        }
+    }
+
+    async function getCountryName(){
+        if(!personID||personID===0){
+           return 
+       }
+
+        const response = await fetch(`${url}/countries/personID/${personID}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        }) 
+
+        if(!response.ok){
+            console.log("something with getting country request")
+        }
+
+        const countryData = await response.json();
+        country.textContent=countryData.CountryName
+    }
+
+
+    async function loadUpdatePersonDialoge() {
+        personInfoUpdatePersonDialog.style.display='flex'
+        const response = await fetch('../person-forms/update-person.html');
+        const html = await response.text();
+        personInfoUpdatePersonDialog.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#person-info-update-person-dialog script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+        document.getElementById("close-update-person-page").addEventListener('click',()=>{ 
+            personInfoUpdatePersonDialog.style.display='none';
+            personInfoUpdatePerson.innerHTML=''
+        }) 
+    }
+
+    editePersonLink.addEventListener('click',(e)=>{
+        e.preventDefault()
+        loadUpdatePersonDialoge()
+    })
+
+
+    getPersonID()
+    getCountryName()
+    
+</script>
+</html>

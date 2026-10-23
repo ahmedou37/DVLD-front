@@ -1,0 +1,25 @@
+ok now i want 3 pages : 
+1.driver license info  : 
+first get the license from https://localhost:44359/api/licenses/byLocalDLAppID/36 ,,
+the license object looks like this : {"LicenseID":23,"ApplicationID":110,"DriverID":8,"LicenseClass":1,"IssueDate":"2023-10-07T11:05:08.97","ExpirationDate":"2028-10-07T11:05:08.97","Notes":null,"PaidFees":15.0000,"IsActive":true,"IssueReason":1,"CreatedByUserID":1}
+and what's i want to appears in the dialog is : 
+a red title like in previouse pages , and a container with title in the border in the corner also like in prevoiuse pages 
+all the title has "Driver License Info " content ,, and for the info container it has : 
+class :(the class type just like u did before u take it from "LicenseClass":1 in the license object )
+name : also just like before the person full name ,, u can see the person id of the license in https://localhost:44359/api/licenses/getPersonID/{licenseID} ,
+then u can set it to the window.personID , u can do this precess just after loading the license ,,and i want those two properties (name and class) to take the
+full width of the info container and i want the rest to take the half like u did before ,,and the others are : License ID , Is Active (replace true and false with yes /no)
+,national no ,date of birth , gendor (replace 0 with Male..just like in person-info page) ,those properties from the person object ,, and Driver ID , Issue Date , Expiration Date,
+,Issue Reason taking full width (replace : 1 for First time , 2 for Renew License , 3 for Replacement for Damage , 4 for Replacement for Lost ) ,and lastlty 
+Note taking full width also ( if it's null replace it with "No Notes");
+and just a close button like the other pages , 
+
+and for the second page it's driving-licenses.html :
+it's containing the person license history the local ones and the internationals ones , it's like the add-localDLApp.html page where u have two buttons in 
+top that trigger two diffrents pages , the first is the local driving licenses for this person u can see it via api/licenses/byPersonID/{personID:int} , 
+just make it a table of license id , app id , class name ( excract it from the id) , issue date , Expiration date , is Active (make it a disable checkbox),
+make the table just like the one in users.html page , and for the national ones it's on api/licenses/international/byPersonID/{personID:int} , and the columns :
+it's almost like the other table just the object of it looks like this : [{"InternationalLicenseID":16,"ApplicationID":114,"DriverID":9,"IssuedUsingLocalLicenseID":24,"IssueDate":"2023-10-07T11:09:00","ExpirationDate":"2024-10-07T11:09:00","IsActive":true,"CreatedByUserID":1}] 
+and i want a title in the border corner for this also , and before each table a title of it like "local licenses history :" ,
+
+and for the third license-history page i just simple one with big title and search-person (with window.searchDisable=true) page + this driving-licenses page with a close button

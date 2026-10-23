@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    #is-active-input{
+        margin-right: auto;
+    }
+
+    .input-container{
+        display: flex;
+        gap: 5px;
+    }
+    .invalid-note{
+        background-color : red;
+        padding: 2px 5px ;
+        padding-left:10px;
+        border-radius: 50%;
+        color: white;
+        display: none;
+    }   
+</style>
+<body>
+    <div class="container">
+        <div class="input-container">    
+            <label for="user-id-input" >UserID </label> 
+            <span class="info-container" id="user-id-input" style="margin-left: 10px;"></span>
+        </div>
+        <div class="input-container">    
+            <label for="user-name-input" >User Name </label> 
+            <input class="info-container" id="user-name-input"/>
+        </div>
+        <div class="input-container">    
+            <label for="password-input" > Password </label> 
+            <input type="password" class="info-container" id="password-input"/>
+        </div>
+        <div class="input-container">    
+            <label for="confirm-password-input" >Confirm Password </label> 
+            <input type="password" class="info-container" id="confirm-password-input"/>
+            <span class="invalid-note" id="invalid-password-note">!</span>
+        </div>
+        <div class="input-container">  
+            <label for="is-active-input" >is Active </label> 
+            <input type="checkbox" value="true" class="info-container" id="is-active-input"/>
+        </div>
+    </div>
+</body>
+
+<script>
+        var UserID = window.userID || 1;
+
+        var userNameInput = document.getElementById('user-name-input')
+        var updatedUserID = document.getElementById('user-id-input')
+        var passwordInput = document.getElementById('password-input')
+        var confirmPasswordInput = document.getElementById('confirm-password-input')
+        var isActiveInput = document.getElementById('is-active-input')
+        var invalidPasswordNote = document.getElementById('invalid-password-note')
+
+        var url = "https://localhost:44359/api"
+
+        async function getUserID(){
+            const response = await fetch(`${url}/users/${UserID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+      })
+
+        if(!response.ok){
+            console.log("something with getting users request")
+        }
+
+
+       const User = await response.json();
+
+       console.log(User)
+       renderUser(User)
+
+    }
+
+    function renderUser(User){
+        
+        updatedUserID.textContent=User.UserId
+        userNameInput.value=User.UserName
+        passwordInput.value=User.Password
+        confirmPasswordInput.value=User.Password
+        isActiveInput.checked=User.isActive
+    }
+
+
+
+    getUserID()
+
+</script>
+</html>

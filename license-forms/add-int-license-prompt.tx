@@ -1,0 +1,394 @@
+i want to create add-internationLicense html page ,, the first part of it is to search for license , just like this search-person page :
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>  
+    .search-person-container{
+        max-width: 100%;
+        height: 330px;
+        height: 90%;
+        }
+    .search-person-actions{
+        padding: 10px;
+        border: 1px solid rgb(192, 186, 186);
+        margin: 10px 13px;
+    }
+    #search-person-input{
+        height: 20px;
+    }
+    #search-person-filter-input{
+        min-height: 24px !important;
+        margin-left: 20px;
+        margin-right: 5px;
+    }
+    #close-person-info-page{
+        display: none;
+    }
+</style>
+<body >
+    <div class="search-person-container" >
+
+        <div class="search-person-actions">
+            <label for="search-person-filter-input">Filter By </label>
+            <select name="filter" id="search-person-filter-input" >
+                <option value="PersonID" selected >Id</option>
+            </select>
+            <input type="text" id="search-person-input" />
+        </div>
+       
+        <div id="search-person-info"></div>
+    </div>
+</body>
+
+<script>
+
+    //window.personID =  0;
+    var url = "https://localhost:44359/api/users"
+    var searchPersonFilterInput = document.getElementById("search-person-filter-input");
+    var searchPersonInput = document.getElementById("search-person-input");
+    var addDialog = document.getElementById("add-dialog");
+    var personInfo = document.getElementById("search-person-info")
+  //  var personInfoHeader = document.getElementById("person-info-header")
+   
+  
+
+async function loadSearchedPerson() {
+    
+    const response = await fetch('../person-forms/person-info.html');
+    const html = await response.text();
+    personInfo.innerHTML = html;
+    
+    const scripts = document.querySelectorAll('#search-person-info script');
+    scripts.forEach(oldScript => {
+        const newScript = document.createElement('script');
+        Array.from(oldScript.attributes).forEach(attr => {
+            newScript.setAttribute(attr.name, attr.value);
+        });
+        newScript.textContent = oldScript.textContent;
+        oldScript.parentNode.replaceChild(newScript, oldScript);
+    });
+    document.getElementById("person-info-header").style.display='none'
+}
+
+
+function checkIfSearchDisable(){
+    if(window.searchDisable){
+        searchPersonInput.disabled=true
+        searchPersonFilterInput.disabled=true
+        searchPersonInput.value=window.personID
+    }
+}
+
+var selectOptions = ['NationalNO' , 'FullName'  ]
+
+function renderSelectOption(){
+    
+    for (let i = 0 ; i < selectOptions.length ; i++){
+        let option = document.createElement('option');
+        
+        option.value=selectOptions[i]
+        option.textContent=selectOptions[i]
+        
+        searchPersonFilterInput.appendChild(option);
+    }
+    
+}
+renderSelectOption()
+
+checkIfSearchDisable()
+
+
+searchPersonInput.addEventListener('input',(e)=>{
+    console.log(e)
+    window.personID=e.target.value
+    
+    loadSearchedPerson()
+})
+
+
+
+loadSearchedPerson()
+
+</script>
+</html>
+, but i want to search here by just license id , so no select input , and set the value of the input to the global window.licenseID , 
+and instead of calling person-info.html , u call driver-license-info.html ,, and for the second part is the current application i'm trying to add info ,
+ it's has some like this app-info html page :
+
+!DOCTYPE html.txt
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+.app-app-info-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    border: 1px solid rgb(192, 186, 186);
+    padding: 10px 30px;
+    margin-left: 15px;
+    margin-right: 17px;
+    position: relative;
+}
+
+.app-info-container {
+    min-width: 48%;
+    display: flex;
+    align-items: center;
+    padding: 3px 0;
+    font-weight: bold;
+    font-size: 16px;
+    color: #1e1e1e;
+    padding-left: auto;
+}
+
+.full-app-info-container {
+    width: 98%;
+    display: flex;
+    align-items: center;
+    padding: 3px 0;
+    font-weight: bold;
+    font-size: 16px;
+    color: #1e1e1e;
+}
+
+.info-label {
+    display: inline-block;
+    width: 130px;
+    font-weight: bold;
+    color: black;
+    flex-shrink: 0;
+}
+
+.title{
+    position: absolute;
+    top:-10px;
+    left:5px;
+    background: rgb(248, 245, 245);
+    z-index: 1;
+    padding:0px 5px;
+    color: rgb(35, 45, 63);
+    font-size: 16px;
+}
+
+.app-info-links{
+    position:absolute;
+    right: 40px;
+    bottom: 30px;
+}
+
+.app-info-dialogs{
+    align-self: start;
+    min-width: 50%;
+    max-width: 620px !important;
+    min-width:0px !important;
+    width: 620px !important;
+    display: none;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 20px;
+    gap:5px;
+    position: absolute;
+    top: 15px;
+    height: 270px !important;
+    border: 1px solid rgb(97, 94, 94);
+}
+</style>
+<body>
+    <div class="app-app-info-container">
+        <div class="title"> application basic info </div>
+        <div class="app-info-container">
+            <span class="info-label">Application ID :</span>
+            <span id="application-id">????</span>
+        </div>
+        <div class="app-info-container">
+            <span class="info-label">Date :</span>
+            <span id="application-date">????</span>
+        </div>
+        <div class="app-info-container">
+            <span class="info-label">Status :</span>
+            <span id="application-status">????</span>
+        </div>
+        <div class="app-info-container">
+            <span class="info-label">Last Status Date :</span>
+            <span id="last-status-date">????</span>
+        </div>
+        <div class="app-info-container">
+            <span class="info-label">Paid Fees :</span>
+            <span id="paid-fees">????</span>
+        </div>
+        <div class="app-info-container">
+            <span class="info-label">Created By :</span>
+            <span id="created-by">????</span>
+        </div>
+        <div class="full-app-info-container">
+            <span class="info-label">Type :</span>
+            <span id="application-type">????</span>
+        </div>
+        <div class="full-app-info-container">
+            <span class="info-label">Applicant :</span>
+            <span id="applicant">????</span>
+        </div>
+        <a href="" class="app-info-links" id="person-info-link">show person info</a>
+    </div>
+
+    <dialog class="app-info-dialogs" id="person-info-dialog" style="display: none;"></dialog>
+    </body>
+
+<script>
+        var ApplicationID = window.applicationID ;
+
+        var applicationIDText = document.getElementById('application-id')
+        var applicant = document.getElementById('applicant')
+        var applicationDate = document.getElementById('application-date')
+        var applicationType = document.getElementById('application-type')
+        var applicationStatus = document.getElementById('application-status')
+        var lastStatusDate = document.getElementById('last-status-date')
+        var paidFees = document.getElementById('paid-fees')
+        var createdBy = document.getElementById('created-by')
+        var personInfoLink = document.getElementById('person-info-link')
+        var personInfoDialog = document.getElementById('person-info-dialog')
+
+        var url = "https://localhost:44359/api"
+
+        async function getApplication(){
+            const response = await fetch(`${url}/apps/${ApplicationID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+      })
+
+        if(!response.ok){
+            console.log("something with getting apps request")
+            return;
+        }
+
+       const application = await response.json();
+
+       console.log(application)
+       renderApplication(application)
+
+    }
+
+    async function renderApplication(application){
+
+        applicationIDText.textContent = application.ApplicationID
+        applicationDate.textContent = application.ApplicationDate.split('T')[0]
+        lastStatusDate.textContent = application.LastStatusDate.split('T')[0]
+        paidFees.textContent = `${application.PaidFees} $`
+
+        if(application.ApplicationStatus === 1){
+            applicationStatus.textContent = "New"
+        }
+        else if(application.ApplicationStatus === 2){
+            applicationStatus.textContent = "Canceled"
+        }
+        else if(application.ApplicationStatus === 3){
+            applicationStatus.textContent = "Completed"
+        }
+
+        window.personID = application.ApplicantPersonID
+
+        const personResponse = await fetch(`${url}/people/${application.ApplicantPersonID}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!personResponse.ok){
+            console.log("something with getting person request")
+        }
+        else{
+            const person = await personResponse.json();
+            applicant.textContent = person.FirstName + " " + person.LastName
+        }
+
+        const userResponse = await fetch(`${url}/users/${application.CreatedByUserID}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!userResponse.ok){
+            console.log("something with getting user request")
+        }
+        else{
+            const user = await userResponse.json();
+            createdBy.textContent = user.UserName
+        }
+
+        const appTypeResponse = await fetch(`${url}/appTypes/title?appTypeID=${application.ApplicationTypeID}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!appTypeResponse.ok){
+            console.log("something with getting appType request")
+        }
+        else{
+            const appTypeTitle = await appTypeResponse.json();
+            applicationType.textContent = appTypeTitle
+        }
+    }
+
+
+    async function loadPerson() {
+        personInfoDialog.style.display='flex'
+        const response = await fetch('../person-forms/person-info.html');
+        const html = await response.text();
+        personInfoDialog.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#person-info-dialog script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+        document.getElementById("close-person-info-page").addEventListener('click',()=>{ 
+            personInfoDialog.style.display='none';
+            personInfoDialog.innerHTML=''})
+    }
+
+    personInfoLink.addEventListener('click',(e)=>{
+        console.log("cal")
+        e.preventDefault()
+        loadPerson()
+    })
+
+
+    getApplication()
+
+</script>
+</html>
+
+but not the same as it so u don't call this page just do some thing like    it as i told the internation license model doesn't has exacly all this
+columns fields the object like this : {"InternationalLicenseID":16,"ApplicationID":114,"DriverID":9,"IssuedUsingLocalLicenseID":24,"IssueDate":"2023-10-07T11:09:00","ExpirationDate":"2024-10-07T11:09:00","IsActive":true,"CreatedByUserID":1} ,
+,,, so i want the this application info section to be like this : 1. I.L Application ID : ?? 2.I.L License ID:??? (those first two column should be in first like this ??? they only
+change when i sends the add request and the response should return [appid , licenseID ] the ids in array and then we change those columns to those ids ,,, and for the others columns : 3.Application Date(now) 
+,4.License ID ( just the searched license (window.licenseID) ) , 5.Issue Date (now) ,6 .Expiration Date (year after ) , 7.Fees :(u can get it via (https://localhost:44359/api/appTypes/Fees?appTypeID=6 ) as number ) ,
+and finally created by ( same as the one the app-info page ) ,,,,, and the last section of this page is small height area but with full widht it's contains in far left of it the links (they shouldn't behave as links 
+, just for calling other pages ) , like this in person-info calling update-person page :              <a href="" id="edite-person-link">Edite person</a> ,editePersonLink.addEventListener('click',(e)=>{
+e.preventDefault()
+loadUpdatePersonDialog()
+}) ,, the links i want is : 1. show license history ( calls license-forms/license-history.html ), 
+2.show license history (it's disable first but when the int license bieng added and I.L license id field >0 then make it enable and set window.intLicenseID to its value
+,,and it's  call license-forms/driver-license-info.html ) 

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+.login-info-container{
+    display: flex;
+    justify-content: space-around;
+    border: 1px solid rgb(192, 186, 186);
+    padding: 15px 30px;
+    margin-left: 15px;
+    margin-right:10px;
+    position:relative;
+}
+.info-container {
+    font-weight: 1000;
+}
+.info-container >span{
+    margin-left: 10px;
+}
+</style>
+<body>
+    <div class="login-info-container">
+        <div class="title"> Login Informations </div>
+
+        <div class="info-container">User ID :<span id="user-id">????</span></div>
+        <div class="info-container">Username :<span id="user-name">????</span></div>
+        <div class="info-container">IsActive :<span id="is-active">????</span></div>
+    </div>
+    </body>
+
+<script>
+        var UserID = window.userID || 1024;
+
+        var userID = document.getElementById('user-id')
+        var nationalNo = document.getElementById('national-no')
+        var userName = document.getElementById('user-name')
+        var isActive = document.getElementById('is-active')
+
+        var url = "https://localhost:44359/api"
+
+        async function getUserID(){
+            const response = await fetch(`${url}/users/${UserID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+      })
+
+        if(!response.ok){
+            console.log("something with getting users request")
+        }
+
+
+       const User = await response.json();
+
+       console.log(User)
+       renderUser(User)
+
+    }
+
+    function renderUser(User){
+
+        userID.textContent=User.UserId
+        userName.textContent=User.UserName
+        isActive.textContent=User.isActive?'Yes':'No'
+    }
+
+
+
+    getUserID()
+
+</script>
+</html>

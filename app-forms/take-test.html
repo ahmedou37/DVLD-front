@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Test</title>
+</head>
+<style>
+    .take-test-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 1020px;
+        width: 100%;
+        align-self: center;
+        padding: 10px 0px;
+        height: 100%;
+    }
+
+    .take-test-info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        border: 1px solid rgb(192, 186, 186);
+        padding: 10px 30px;
+        margin-left: 15px;
+        margin-right: 17px;
+        position: relative;
+        max-height: 360px;
+    }
+
+    .take-test-info .title {
+        position: absolute;
+        top: -10px;
+        left: 5px;
+        background: rgb(248, 245, 245);
+        z-index: 1;
+        padding: 0px 5px;
+        color: rgb(35, 45, 63);
+        font-size: 16px;
+        margin-bottom: 0;
+    }
+
+    #take-test-title {
+        color: rgb(231, 11, 11);
+        margin: 5px 25%;
+        font-size: 25px;
+        font-weight: bold;
+        width: 100%;
+        text-align: center;
+    }
+
+    .info-container {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        padding: 3px 0;
+        font-weight: bold;
+        font-size: 16px;
+        color: #1e1e1e;
+        gap: 0;
+    }
+
+    .info-container label {
+        display: inline-block;
+        width: 120px;
+        color: black;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    .info-label {
+        display: inline-block;
+        width: 120px;
+        font-weight: bold;
+        color: black;
+        flex-shrink: 0;
+    }
+
+    .info-container span:not(.info-label) {
+        font-weight: bold;
+        color: #1e1e1e;
+    }
+
+    /* inputs outside containers */
+    .result-container {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-weight: bold;
+        font-size: 16px;
+        margin-left: 15px;
+    }
+
+    .note-container {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        font-weight: bold;
+        font-size: 16px;
+        margin-left: 15px;
+        margin-right: 17px;
+    }
+    
+    textarea {
+        width: 100%;
+        min-height: 80px;
+        font-family: sans-serif;
+        font-size: 14px;
+        padding: 6px;
+        border: 1px solid rgb(87, 81, 81);
+        border-radius: 4px;
+        resize: vertical;
+        min-height: 0px;
+        max-height: 70px !;
+    }
+    
+    .btns-container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 10px;
+        margin-right: 20px;
+    }
+    
+    button {
+        height: 30px;
+        width: 70px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+    }
+    #take-test-dialog{
+        max-height: 1000px !important;
+        height: 560px !important;
+        margin-top: -60px;
+        padding:10px 0px !important;
+    }
+</style>
+<body>
+    <div class="take-test-container">
+        <div class="take-test-info">
+            <div class="title"> <span id="test-type-title">vision</span> info </div>
+            <h2 id="take-test-title">Take Test</h2>
+            
+            <div class="info-container">
+                <span class="info-label">LocalApp ID :</span>
+                <span id="take-test-local-app-id">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">D. Class :</span>
+                <span id="take-test-license-class">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Name :</span>
+                <span id="take-test-person-name">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Trial :</span>
+                <span id="take-test-trial">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Date :</span>
+                <span id="take-test-appointment-date">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Fees :</span>
+                <span id="take-test-fees">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Test ID :</span>
+                <span id="test-id">N/A</span>
+            </div>
+        </div>
+        
+        <div class="result-container">
+            <span>Result :</span>
+            <label>
+                <input type="checkbox" id="pass-checkbox" />
+                Pass
+            </label>
+            <label>
+                <input type="checkbox" id="fail-checkbox" />
+                Fail
+            </label>
+        </div>
+        
+        <div class="note-container">
+            <label for="note-input">Note :</label>
+            <textarea id="note-input"></textarea>
+        </div>
+        
+        <div class="btns-container">
+            <button id="close-take-test-page">close</button>
+            <button id="save-take-test-btn">Save</button>
+        </div>
+    </div>
+    
+    <script>
+        window.testTypeID = window.testTypeID || 1;
+        //   window.personID = window.personID || 1;
+        //   window.testAppointmentID = window.testAppointmentID || 136;
+        
+        var url = "https://localhost:44359/api"
+        
+        var testTypeTitle = document.getElementById('test-type-title')
+        var localAppId = document.getElementById('take-test-local-app-id')
+        var licenseClass = document.getElementById('take-test-license-class')
+        var personName = document.getElementById('take-test-person-name')
+        var trial = document.getElementById('take-test-trial')
+        var appointmentDate = document.getElementById('take-test-appointment-date')
+        var schduleTestFees = document.getElementById('take-test-fees')
+        var testId = document.getElementById('test-id')
+        var passCheckbox = document.getElementById('pass-checkbox')
+        var failCheckbox = document.getElementById('fail-checkbox')
+        var noteInput = document.getElementById('note-input')
+        var closeTakeTestPage = document.getElementById('close-take-test-page')
+        var saveTakeTestBtn = document.getElementById('save-take-test-btn')
+        
+        var isTestPassed = false;
+
+        var appointment = null;
+        
+        async function getTestAppointment(){
+            const response = await fetch(`${url}/testAppointments/${window.testAppointmentID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+            })
+
+            if(!response.ok){
+                console.log("something with getting testAppointment request")
+                return;
+            }
+
+            appointment = await response.json();
+            console.log(appointment)
+
+            window.localDLAppID = appointment.LocalDrivingLicenseApplicationID
+            window.testTypeID = appointment.TestTypeID
+           // window.personID = appointment.CreatedByUserId
+
+            localAppId.textContent = appointment.LocalDrivingLicenseApplicationID
+            appointmentDate.textContent = appointment.AppointmentDate.split('T')[0]
+            schduleTestFees.textContent = appointment.PaidFees
+
+            setTestTypeTitle()
+            await getLocalDLApp()
+            await getPersonByApp()
+            await getTrial()
+        }
+
+
+        async function getLocalDLApp(){
+            const response = await fetch(`${url}/localDLApps/${window.localDLAppID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+            })
+
+            if(!response.ok){
+                console.log("something with getting localDLApps request")
+                return;
+            }
+
+            const localDLApp = await response.json();
+            window.personID = localDLApp.PersonID
+
+            const classResponse = await fetch(`${url}/licenses/licenseClasses/${localDLApp.LicenseClassID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+            })
+
+            if(!classResponse.ok){
+                console.log("something with getting licenseClass request")
+                return;
+            }
+
+            const licenseClassData = await classResponse.json();
+            licenseClass.textContent = licenseClassData.ClassName
+
+        }
+
+
+        async function getPersonByApp(){
+            const response = await fetch(`${url}/people/${window.personID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+            })
+
+            if(!response.ok){
+                console.log("something with getting person request")
+                return;
+            }
+
+            const person = await response.json();
+            personName.textContent = person.FirstName + " " + person.LastName
+        }
+
+
+        async function getTrial(){
+            const response = await fetch(`${url}/testAppointments/countLockeds?localDLAppID=${window.localDLAppID}&testTypeID=${window.testTypeID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+            })
+
+            if(!response.ok){
+                console.log("something with getting trial request")
+                return;
+            }
+
+            const count = await response.json();
+            trial.textContent = count
+        }
+
+
+        function setTestTypeTitle(){
+            if(window.testTypeID === 1){
+                testTypeTitle.textContent = "vision"
+            }
+            else if(window.testTypeID === 2){
+                testTypeTitle.textContent = "written"
+            }
+            else if(window.testTypeID === 3){
+                testTypeTitle.textContent = "street"
+            }
+        }
+
+
+        passCheckbox.addEventListener('change',()=>{
+            if(passCheckbox.checked){
+                failCheckbox.checked = false
+            }
+        })
+
+        failCheckbox.addEventListener('change',()=>{
+            if(failCheckbox.checked){
+                passCheckbox.checked = false
+            }
+        })
+
+
+        async function takeTest(){
+            isTestPassed= passCheckbox.checked
+
+            var note = noteInput.value
+            var noteQuery = ""
+            if(note !== ""){
+                noteQuery = `&Note=${encodeURIComponent(note)}`
+            }
+
+            const response = await fetch(`${url}/testappointments/taketest?isPassed=${isTestPassed}${noteQuery}`,{
+                method:"POST",
+                body: JSON.stringify(appointment),
+                headers:{
+                    "Content-Type":"application/json"
+                }
+            })
+
+            if(!response.ok){
+                console.log("error taking test")
+                return;
+            }
+
+            alert("test saved succesfully !")
+
+            const data = await response.json();
+            console.log("data ",data)
+            testId.textContent = data
+        }
+
+
+        saveTakeTestBtn.addEventListener('click',()=>{
+            takeTest()
+        })
+
+        closeTakeTestPage.addEventListener('click',()=>{
+            // close logic
+        })
+
+
+        getTestAppointment()
+    </script>
+</body>
+</html>

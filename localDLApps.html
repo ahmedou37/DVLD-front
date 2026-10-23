@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+    overflow: hidden;
+    padding:0px !important;
+    margin: 0px;
+    position: inherit;
+}
+
+.localDLApps-container{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    height: 95%;
+}
+.localDLApps-container button{
+    background-color: white;
+    cursor: pointer;
+    min-height: 25px;
+}
+#close-localDLApps-page{
+    background-color: red;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 30px;
+    height: 30px;
+    color: white;
+    border:0px;
+    min-width: 0px;
+}
+.localDLApps-container dialog{
+    align-self: start;
+    min-width: 50%;
+    max-width: 620px;
+    width: 620px;
+    display: none;
+    flex-direction: column;
+    padding: 20px;
+    border-radius: 20px;
+    gap:5px;
+    position: absolute;
+    top: 15px;
+    border: 1px solid rgb(97, 94, 94);
+}
+
+h1{
+   align-self: center;
+   margin: 30px;
+   color:red
+}
+.actions{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+#add-new-localDLApp-btn{
+    margin-left: auto;
+}
+#search-input{
+    display :none;
+    margin: 0px;
+}
+select{
+    background-color: rgb(241, 241, 241);
+    height: 25px;
+    border-radius: 2px;
+    width: 150px;
+}
+#filter-by-input{
+    width:70px !important
+}
+.table-container{
+    height: 100%;
+    min-height: 230px;
+    padding: 5px 20px;
+    border: 0.5px solid rgb(182, 178, 178);
+    margin : 10px 0px;
+    margin-bottom: 0px;
+}
+table{
+    width: 100%;
+}
+#clicked-row{
+    background-color: rgb(210, 210, 216);
+    border: none;
+}
+#clicked-row td{
+    border: none;
+}
+tr{
+    cursor: pointer;
+}
+#localDLApp-menu{
+    display: none;
+    flex-direction: column;
+    width: 230px !important;
+    position: fixed;
+    z-index: 10;
+    background: white;
+    border: 1px solid rgb(97, 94, 94);
+}
+#localDLApp-menu  button,
+#localDLApp-menu #schedule-test-item > button{
+    border:0.1px solid rgb(235, 233, 233);
+    height: 40px !important;
+    width: 230px !important;
+    background: white;
+    cursor: pointer;
+    text-align: left;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 100 !important;
+    font-size: 13px !important;
+}
+#localDLApp-menu > button:hover:not(:disabled),
+#localDLApp-menu #schedule-test-item > button:hover:not(:disabled){
+    background-color: rgb(233, 232, 232);
+}
+#localDLApp-menu > button:disabled,
+#localDLApp-menu #schedule-test-item > button:disabled{
+    color: gray;
+    cursor: not-allowed;
+} 
+
+#schedule-test-item{
+    position: relative;
+}
+#schedule-test-item:hover #schedule-test-submenu{
+    display: flex;
+}
+#schedule-test-submenu{
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background: white;
+    border: 1px solid rgb(97, 94, 94);
+}
+#schedule-test-submenu button{
+    width: 150px !important;
+    height: 40px !important;
+    border: 0.1px solid rgb(235, 233, 233);
+    background: white;
+    text-align: left;
+    padding: 0 10px;
+    cursor: pointer;
+}
+#schedule-test-submenu button:hover:not(:disabled){
+    background-color: rgb(233, 232, 232);
+}
+#schedule-test-submenu button:disabled{
+    color: gray;
+    cursor: not-allowed;
+}
+
+#delete-localDLApp-dialog,
+#cancel-app-dialog{
+    display: none;
+    height: 55px !important;
+    width: 270px !important;
+    min-width: 0px !important;
+    border-radius: 5px;
+    margin-top: 200px;
+    padding:10px;
+}
+.delete-btns-container{
+    display: flex;
+    margin-left: auto;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+#license-history-dialog{
+    padding:0px 10px !important;
+}
+#add-localDLApp-dialog{
+    padding: 10px;
+}
+#test-appointment-dialog{
+    min-width: 700px;
+    padding: 10px;
+}
+#issue-license-dialog{
+    padding : 5px 0px;
+}
+#add-new-localDLApp-btn{
+    width:120px !important;
+}
+#localDLApps-menu button{
+    font-size: 1px !important;
+    font-weight: 100 !important;
+}
+#localDLApps-dialog{
+    border: none !important;
+}
+</style>
+<body>
+    <div class="localDLApps-container">
+        <h1>Local Driving License Applications</h1>
+
+        <div class="actions">
+            <label id="filter-by-input" for="filter-input">Filter By </label>
+            <select name="filter" id="filter-input">
+                <option value="" selected>None</option>
+            </select>
+            <input type="text" id="search-input" />
+            <button id="add-new-localDLApp-btn">Add Application</button>
+        </div>
+
+        <div class="table-container">
+            <table id="localDLApp-table" border="solid" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>LocalApp ID</th>
+                        <th>License Class</th>
+                        <th>National No</th>
+                        <th>Full Name</th>
+                        <th>Application Date</th>
+                        <th>Passed Tests</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+                <div id="localDLApp-menu">
+                    <button id="menu-show-app-info">Show Application Info</button>
+                    <button id="menu-delete-app">Delete Application</button>
+                    <button id="menu-cancel-app">Cancel Application</button>
+                    <div id="schedule-test-item">
+                        <button id="menu-schedule-test">
+                            <span style="font-weight: 100 !important;">Schedule Test</span>
+                            <span>&gt;</span>
+                        </button>
+                        <div id="schedule-test-submenu">
+                            <button id="submenu-vision-test">Vision Test</button>
+                            <button id="submenu-written-test">Written Test</button>
+                            <button id="submenu-street-test">Street Test</button>
+                        </div>
+                    </div>
+                    <button id="menu-issue-license">Issue Driving License (First time)</button>
+                    <button id="menu-show-license">Show License</button>
+                    <button id="menu-license-history">Show Person License History</button>
+                </div>
+            </table>
+        </div>
+
+        <dialog id="add-localDLApp-dialog"></dialog>
+        <dialog id="local-full-info-dialog"></dialog>
+        <dialog id="test-appointment-dialog"></dialog>
+        <dialog id="issue-license-dialog"></dialog>
+        <dialog id="driver-license-info-dialog"></dialog>
+        <dialog id="license-history-dialog"></dialog>
+    </div>
+
+    <dialog class="alert-dialogs"id="delete-localDLApp-dialog">
+        <div class="text">Are u sure ?</div>
+        <div class="delete-btns-container">
+            <button id="close-delete-localDLApp-dialog">Close</button>
+            <button id="delete-localDLApp-btn">Delete</button>
+        </div>
+    </dialog>
+
+    <dialog class="alert-dialogs"  id="cancel-app-dialog">
+        <div class="text">Are u sure  ?</div>
+        <div class="delete-btns-container">
+            <button id="close-cancel-app-dialog">Close</button>
+            <button id="cancel-app-btn">Cancel</button>
+        </div>
+    </dialog>
+
+    <button class="close-btn" id="close-localDLApps-page">x</button>
+</body>
+
+<script>
+   // window.localDLAppID = 0;
+    window.personID = 0;
+    window.testTypeID = 1;
+
+    var url = "https://localhost:44359/api"
+
+    let localDLAppTable = document.getElementById("localDLApp-table");
+    let addNewLocalDLAppBtn = document.getElementById("add-new-localDLApp-btn");
+    let selectFilterInputLDLApp = document.getElementById("filter-input");
+    let searchInputLDLApp = document.getElementById("search-input");
+    let localDLAppMenu = document.getElementById("localDLApp-menu");
+    let addLocalDLAppDialog = document.getElementById("add-localDLApp-dialog");
+    let localFullInfoDialog = document.getElementById("local-full-info-dialog");
+    let testAppointmentDialog = document.getElementById("test-appointment-dialog");
+    let issueLicenseDialog = document.getElementById("issue-license-dialog");
+    let driverLicenseInfoDialog = document.getElementById("driver-license-info-dialog");
+    var licenseHistoryDialogLDLApp = document.getElementById("license-history-dialog");
+
+    let menuShowAppInfo = document.getElementById("menu-show-app-info");
+    let menuDeleteApp = document.getElementById("menu-delete-app");
+    let menuCancelApp = document.getElementById("menu-cancel-app");
+    let menuScheduleTest = document.getElementById("menu-schedule-test");
+    let submenuVisionTest = document.getElementById("submenu-vision-test");
+    let submenuWrittenTest = document.getElementById("submenu-written-test");
+    let submenuStreetTest = document.getElementById("submenu-street-test");
+    let menuIssueLicense = document.getElementById("menu-issue-license");
+    let menuShowLicense = document.getElementById("menu-show-license");
+    let menuLicenseHistory = document.getElementById("menu-license-history");
+
+    let deletelocalDLAppDialog = document.getElementById("delete-localDLApp-dialog");
+    let closeDeletelocalDLAppDialog = document.getElementById("close-delete-localDLApp-dialog");
+    let deletelocalDLAppBtn = document.getElementById("delete-localDLApp-btn");
+
+    let cancelAppDialog = document.getElementById("cancel-app-dialog");
+    let closeCancelAppDialog = document.getElementById("close-cancel-app-dialog");
+    let cancelAppBtn = document.getElementById("cancel-app-btn");
+
+    var selectOptions = ['LocalAppID', 'NationalNo', 'FullName']
+
+    var localDLApps = [];
+    var licenseClasses = new Map();
+    var people = new Map();
+
+    var clickedRowApp ;
+
+    async function getAllLicenseClasses(){
+        const response = await fetch(`${url}/licenses/licenseClasses`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting licenseClasses request")
+        }
+
+        const data = await response.json();
+        for(let i=0 ; i<data.length ; i++){
+            licenseClasses.set(data[i].LicenseClassID , data[i].ClassName)
+        }
+    }
+
+    async function getAllPeople(){
+        const response = await fetch(`${url}/people`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting people request")
+        }
+
+        const data = await response.json();
+        for(let i=0 ; i<data.length ; i++){
+            people.set(data[i].PersonID , data[i])
+        }
+    }
+
+    async function getAllLocalDLApps(){
+        await getAllLicenseClasses()
+        await getAllPeople()
+
+        const response = await fetch(`${url}/localDLApps`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting localDLApps request")
+        }
+
+        const apps = await response.json();
+
+        localDLApps = [];
+        for(let i=0 ; i<apps.length ; i++){
+            const person = people.get(apps[i].PersonID)
+            localDLApps.push({
+                LocalDrivingLicenseApplicationID : apps[i].LocalDrivingLicenseApplicationID,
+                LicenseClassID : apps[i].LicenseClassID,
+                ApplicationID : apps[i].ApplicationID,
+                TestsPassed : apps[i].TestsPassed,
+                PersonID : apps[i].PersonID,
+                NationalNo : person ? person.NationalNo : "????",
+                FullName : person ? person.FirstName + " " + person.LastName : "????"
+            })
+        }
+
+        await getApplicationsInfo()
+
+        console.log(localDLApps)
+        renderLocalDLApps(localDLApps)
+        //test()
+    }
+
+    async function getApplicationsInfo(){
+        for(let i=0 ; i<localDLApps.length ; i++){
+            const response = await fetch(`${url}/apps/${localDLApps[i].ApplicationID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+            })
+
+            if(!response.ok){
+                console.log("something with getting app request")
+                continue;
+            }
+
+            const app = await response.json();
+            localDLApps[i].ApplicationDate = app.ApplicationDate.split('T')[0]
+            localDLApps[i].ApplicationStatus = app.ApplicationStatus
+        }
+    }
+
+    function searchLocalDLApps(){
+        if(searchInputLDLApp.value===''){
+            renderLocalDLApps(localDLApps)
+            return ;
+        }
+
+        const filterValue = selectFilterInputLDLApp.value
+        const searchValue = searchInputLDLApp.value
+        const result = []
+
+        // for(let i=0 ; i<localDLApps.length ; i++){
+        //     if(filterValue === 'LocalAppID'){
+        //         if(localDLApps[i].LocalDrivingLicenseApplicationID.toString().includes(searchValue)){
+        //             result.push(localDLApps[i])
+        //         }
+        //     }
+        //     else if(filterValue === 'NationalNo'){
+        //         if(localDLApps[i].NationalNo.includes(searchValue)){
+        //             result.push(localDLApps[i])
+        //         }
+        //     }
+        //     else if(filterValue === 'FullName'){
+        //         if(localDLApps[i].FullName.toLowerCase().includes(searchValue.toLowerCase())){
+        //             result.push(localDLApps[i])
+        //         }
+        //     }
+        // }
+
+        if(filterValue === 'LocalAppID'){
+            for(let i=0 ; i<localDLApps.length ; i++){
+                if(localDLApps[i].LocalDrivingLicenseApplicationID.toString().includes(searchValue)){
+                    result.push(localDLApps[i])
+                }
+            }
+        }
+        else if(filterValue === 'NationalNo'){
+            for(let i=0 ; i<localDLApps.length ; i++){
+                if(localDLApps[i].NationalNo.includes(searchValue)){
+                    result.push(localDLApps[i])
+                }
+            }
+        }
+        else if(filterValue === 'FullName'){
+            for(let i=0 ; i<localDLApps.length ; i++){
+                if(localDLApps[i].FullName.toLowerCase().includes(searchValue.toLowerCase())){
+                    result.push(localDLApps[i])
+                }
+            }
+        }
+
+        renderLocalDLApps(result)
+    }
+
+    function formatStatus(status){
+        if(status === 1) return "New"
+        if(status === 2) return "Canceled"
+        if(status === 3) return "Completed"
+        return "????"
+    }
+
+    function renderLocalDLApps(apps){
+        const tbody = localDLAppTable.querySelector('tbody') || table;
+        tbody.replaceChildren();
+
+        for (let i = 0 ; i < apps.length ; i++){
+            let row = document.createElement('tr');
+
+            row.innerHTML=`
+            <td>${apps[i].LocalDrivingLicenseApplicationID}</td>
+            <td>${licenseClasses.get(apps[i].LicenseClassID)}</td>
+            <td>${apps[i].NationalNo}</td>
+            <td>${apps[i].FullName}</td>
+            <td>${apps[i].ApplicationDate}</td>
+            <td>${apps[i].TestsPassed}</td>
+            <td>${formatStatus(apps[i].ApplicationStatus)}</td>
+            `
+
+            row.addEventListener('click',clickRow)
+            row.addEventListener('contextmenu',rightClickRow)
+
+            tbody.appendChild(row);
+        }
+        // if(tbody.firstElementChild){
+        //     tbody.firstElementChild.id="clicked-row"
+        // }
+    }
+
+    function clickRow(e){
+        e.preventDefault()
+
+        oldRow = document.getElementById("clicked-row")
+        if(oldRow){
+            document.getElementById("clicked-row").id=""
+        }
+        e.currentTarget.id="clicked-row"
+    }
+
+    function findAppByID(id){
+        for(let i=0 ; i<localDLApps.length ; i++){
+            if(localDLApps[i].LocalDrivingLicenseApplicationID == id){
+                console.log(localDLApps[i])
+                return localDLApps[i]
+            }
+        }
+        return null
+    }
+
+    function setupMenuState(){
+        if(!clickedRowApp) return;
+
+        const status = clickedRowApp.ApplicationStatus
+        const testsPassed = clickedRowApp.TestsPassed
+
+        //default
+        menuDeleteApp.disabled = false
+        menuCancelApp.disabled = false
+        menuScheduleTest.disabled = false
+        menuIssueLicense.disabled = true
+        menuShowLicense.disabled = true
+        menuLicenseHistory.disabled = false
+        menuShowAppInfo.disabled = false
+
+        submenuVisionTest.disabled = !(testsPassed == 0)
+        submenuWrittenTest.disabled = !(testsPassed == 1)
+        submenuStreetTest.disabled = !(testsPassed == 2)
+
+        if(status === 1){
+            if(testsPassed < 3){
+                menuIssueLicense.disabled = true
+                menuShowLicense.disabled = true
+            }
+            else if(testsPassed == 3){
+                menuDeleteApp.disabled = true
+                menuCancelApp.disabled = true
+                menuScheduleTest.disabled = true
+                submenuVisionTest.disabled = true
+                submenuWrittenTest.disabled = true
+                submenuStreetTest.disabled = true
+                menuShowLicense.disabled = true
+                menuIssueLicense.disabled = false
+                menuLicenseHistory.disabled = false
+                menuShowAppInfo.disabled = false
+            }
+        }
+        else if(status === 3){
+            menuDeleteApp.disabled = true
+            menuCancelApp.disabled = true
+            menuScheduleTest.disabled = true
+            submenuVisionTest.disabled = true
+            submenuWrittenTest.disabled = true
+            submenuStreetTest.disabled = true
+            menuIssueLicense.disabled = true
+            menuShowLicense.disabled = false
+            menuLicenseHistory.disabled = false
+            menuShowAppInfo.disabled = false
+        }
+        else if(status === 2){
+            menuDeleteApp.disabled = true
+            menuCancelApp.disabled = true
+            menuScheduleTest.disabled = true
+            submenuVisionTest.disabled = true
+            submenuWrittenTest.disabled = true
+            submenuStreetTest.disabled = true
+            menuIssueLicense.disabled = true
+            menuShowLicense.disabled = true
+
+            menuLicenseHistory.disabled = false
+            menuShowAppInfo.disabled = false
+        }
+    }
+
+    function rightClickRow(e){
+        e.preventDefault()
+        clickRow(e)
+
+        window.localDLAppID = Number(e.currentTarget.firstElementChild.textContent.trim())
+        console.log("localID: "+window.localDLAppID)
+        clickedRowApp = findAppByID(window.localDLAppID);
+
+        if(clickedRowApp){
+            window.personID = clickedRowApp.PersonID
+            window.applicationID = clickedRowApp.ApplicationID
+        }
+
+        setupMenuState()
+
+        localDLAppMenu.style.display='flex'
+        localDLAppMenu.style.left = `${e.pageX}px`;
+        if(window.innerHeight -e.pageY <230){
+            console.log("yes")
+            localDLAppMenu.style.top = `${window.innerHeight-270}px`;
+        }
+        else{
+            localDLAppMenu.style.top = `${e.pageY-100}px`;
+        }
+    }
+
+    window.addEventListener('click',(e)=>{
+        if(!localDLAppMenu.contains(e.target)){
+            localDLAppMenu.style.display='none'
+        }
+    })
+
+    function renderSelectOption(){
+        for (let i = 0 ; i < selectOptions.length ; i++){
+            let option = document.createElement('option');
+
+            option.value=selectOptions[i]
+            option.textContent=selectOptions[i]
+
+            selectFilterInputLDLApp.appendChild(option);
+        }
+    }
+
+    async function loadDialog(dialog, path, closeBtnId){
+        localDLAppMenu.style.display='none'
+        dialog.style.display='flex'
+        const response = await fetch(path);
+        const html = await response.text();
+        dialog.innerHTML = html;
+
+        const scripts = dialog.querySelectorAll('script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+        if(closeBtnId){
+            const btn = dialog.querySelector('#'+closeBtnId)
+            if(btn){
+                btn.addEventListener('click',()=>{
+                    dialog.style.display='none';
+                    dialog.innerHTML='';
+                    getAllLocalDLApps()
+                })
+            }
+        }
+    }
+
+    async function loadAddLocalDLAppDialog() {
+        loadDialog(addLocalDLAppDialog, 'app-forms/add-localDLApp.html', 'close-add-localDLApp-page')
+    }
+
+    addNewLocalDLAppBtn.addEventListener('click',()=>{
+        loadAddLocalDLAppDialog()
+    })
+
+    selectFilterInputLDLApp.addEventListener('change',()=>{
+        if(selectFilterInputLDLApp.value===""){
+            searchInputLDLApp.style.display='none'
+        }
+        else{
+            searchInputLDLApp.style.display='inline'
+        }
+    })
+
+    searchInputLDLApp.addEventListener('input',()=>{ searchLocalDLApps() })
+
+
+
+    menuShowAppInfo.addEventListener('click',()=>{
+        loadDialog(localFullInfoDialog, 'app-forms/localDLApp-full-info.html', 'close-localDLApp-full-info-page')
+    });
+    // window.localDLAppID=42
+    // window.ApplicationID=165
+//    loadDialog(localFullInfoDialog, 'app-forms/localDLApp-full-info.html', 'close-localDLApp-full-info-page')
+
+    menuDeleteApp.addEventListener('click',()=>{
+        deletelocalDLAppDialog.style.display='flex'
+        localDLAppMenu.style.display='none'
+    })
+
+    closeDeletelocalDLAppDialog.addEventListener('click',()=>{
+        deletelocalDLAppDialog.style.display='none'
+    })
+
+    deletelocalDLAppBtn.addEventListener('click',async ()=>{
+        await fetch(`${url}/localDLApps/${window.localDLAppID}`,{
+            method:"DELETE"
+        })
+        deletelocalDLAppDialog.style.display='none'
+        getAllLocalDLApps()
+    })
+
+    menuCancelApp.addEventListener('click',()=>{
+        cancelAppDialog.style.display='flex'
+        localDLAppMenu.style.display='none'
+    })
+
+    closeCancelAppDialog.addEventListener('click',()=>{
+        cancelAppDialog.style.display='none'
+    })
+
+    cancelAppBtn.addEventListener('click',async ()=>{
+        if(!clickedRowApp) return;
+        await fetch(`${url}/apps/cancelApp?appID=${clickedRowApp.ApplicationID}`,{
+            method:"POST"
+        })
+        cancelAppDialog.style.display='none'
+        getAllLocalDLApps()
+    })
+
+    submenuVisionTest.addEventListener('click',()=>{
+        window.testTypeID = 1
+        loadDialog(testAppointmentDialog, 'app-forms/test-appointment.html', 'close-test-appointments-page')
+    })
+
+    submenuWrittenTest.addEventListener('click',()=>{
+        window.testTypeID = 2
+        loadDialog(testAppointmentDialog, 'app-forms/test-appointment.html', 'close-test-appointments-page')
+    })
+
+    submenuStreetTest.addEventListener('click',()=>{
+        window.testTypeID = 3
+        loadDialog(testAppointmentDialog, 'app-forms/test-appointment.html', 'close-test-appointments-page')
+    })
+
+    menuIssueLicense.addEventListener('click',()=>{
+        loadDialog(issueLicenseDialog, '../license-forms/issue-license.html', 'close-issue-license-page')
+    })
+    
+    menuShowLicense.addEventListener('click',()=>{
+        loadDialog(driverLicenseInfoDialog, '../license-forms/driver-license-info.html', 'close-driver-license-info-page')
+    })  
+    
+    menuLicenseHistory.addEventListener('click',()=>{
+        loadDialog(licenseHistoryDialogLDLApp, '../license-forms/license-history.html', 'close-license-history-page')
+    })
+    
+    menuScheduleTest.addEventListener('click',(e)=>{
+        e.stopPropagation()
+    })
+    
+    // loadDialog(licenseHistoryDialogLDLApp, '../license-forms/license-history.html', 'close-license-history-page')
+    
+    function test(){
+        // window.testTypeID = 2
+        // window.localDLAppID=56
+        // clickedRowApp = findAppByID(window.localDLAppID);
+        
+        // if(clickedRowApp){
+            //     window.personID = clickedRowApp.PersonID
+            //     window.applicationID = clickedRowApp.ApplicationID
+        // }
+        
+        // window.personID=1
+        // window.localDLAppID=68
+        // window.applicationID=220
+        // console.log("appID " + window.applicationID)
+        //loadDialog(testAppointmentDialog, 'app-forms/test-appointment.html', 'close-test-appointments-page')
+        // loadDialog(licenseHistoryDialogLDLApp, '../license-forms/license-history.html', 'close-license-history-page')
+        // loadDialog(issueLicenseDialog, '../license-forms/issue-license.html', 'close-issue-license-page')
+   }
+   test()
+
+    //loadAddLocalDLAppDialog()
+    renderSelectOption()
+    getAllLocalDLApps()
+
+</script>
+</html>

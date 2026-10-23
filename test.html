@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Element at Mouse Position</title>
+<style>
+  /* The element that will follow the mouse */
+  #follower {
+    position: absolute; /* Required for manual positioning */
+    background-color: rgba(0, 150, 255, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    pointer-events: none; /* Prevent blocking clicks */
+    transform: translate(-50%, -50%); /* Center on cursor */
+    display: none; /* Hidden until mouse moves */
+  }
+</style>
+</head>
+<body>
+
+<p>Move your mouse around to see the element follow it.</p>
+<div id="follower">I'm here!</div>
+
+<script>
+  const follower = document.getElementById('follower');
+
+  // Show and move the element with the mouse
+  document.addEventListener('mousemove', (event) => {
+    try {
+      follower.style.display = 'block';
+      
+      
+    } catch (err) {
+      console.error('Error updating position:', err);
+    }
+  });
+
+  // Optional: hide when mouse leaves the window
+  document.addEventListener('mouseleave', () => {
+    follower.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>

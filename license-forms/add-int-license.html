@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add International License</title>
+</head>
+<style>
+    .add-international-license-container{
+        display: flex;
+        flex-direction: column;
+        max-width: 700px;
+        min-width: 100px !important;
+        align-self: center;
+        padding: 0px 10px;
+        position: relative;
+        overflow-y: hidden;
+        height: 100%;
+        gap: 5px;
+    }
+
+    .add-international-license-container #main-title{
+        color: rgb(231, 11, 11);
+        margin: 0px auto;
+        font-size: 25px;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .search-license-container{
+        max-width: 100%;
+        height: 330px;
+        height: 90%;
+        padding: 0px !important;
+        gap:5px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #license-id-label{
+        font-weight: 550;
+    }
+    .search-license-actions{
+        padding: 10px;
+        border: 1px solid rgb(192, 186, 186);
+        margin: 10px 13px;
+    }
+    #search-license-input{
+        height: 20px;
+        width:80%;
+        margin-left: 20px;
+    }
+    #close-license-info-page{
+        display: none;
+    }
+
+    .app-info-big-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0px;
+        border: 1px solid rgb(192, 186, 186);
+        padding: 20px 30px;
+        margin-left: 15px;
+        margin-right: 17px;
+        position: relative;
+    }
+
+    .app-info-container {
+        min-width: 50%;
+        display: flex;
+        align-items: center;
+        padding: 3px 0;
+        font-weight: bold;
+        font-size: 16px;
+        color: #1e1e1e;
+    }
+
+    .app-info-label {
+        display: inline-block;
+        width: 150px;
+        font-weight: bold;
+        color: black;
+        flex-shrink: 0;
+    }
+
+    .title {
+        position: absolute;
+        top: -10px;
+        left: 5px;
+        background: rgb(248, 245, 245);
+        z-index: 1;
+        padding: 0px 5px;
+        color: rgb(35, 45, 63);
+        font-size: 16px;
+    }
+
+    .bottom-bar{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        min-height: 45px;
+        padding: 5px 30px;
+        box-sizing: border-box;
+    }
+
+    .bottom-links{
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .bottom-links a{
+        cursor: pointer;
+        color: rgb(16, 52, 119);
+    }
+
+    .bottom-links a.disabled{
+        color: rgb(160, 160, 160);
+        cursor: not-allowed;
+    }
+
+    .add-international-license-container .bottom-btns{
+        display: flex;
+        gap: 10px;
+        position: absolute;
+        right: 27px;
+    }
+
+    button{
+        height: 30px;
+        min-width: 100px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+    }
+    
+    .add-il-dialogs{
+        align-self: start;
+        min-width: 50px !important;
+        max-width: 900px;
+        width: 620px;
+        display: none;
+        flex-direction: column;
+        border-radius: 20px;
+        gap:5px;
+        position: absolute;
+        border: 1px solid rgb(97, 94, 94);
+        z-index: 1100;
+        align-self:center;
+        border-color: rgb(185, 188, 190);
+        padding: 0px ; 
+        inset: 0;
+        margin:auto;
+        display: flex;
+        min-height: 380px !important;
+    }
+    #driver-license-info-dialog{
+        padding-top: 20px;
+        min-height: 480px;
+        width:10px !important;
+    }
+    button{
+        min-width: 70px;
+    }
+    #license-history-dialog{
+        padding:0px  !important;
+        width:725px !important;
+    }
+    #international-license-info-dialog{
+        padding:17px 0px ;
+    }
+    #add-int-license-dialog {
+        max-height: 100% !important;
+        height: 550px !important;
+        width: 650px ;
+        position: fixed;
+    }
+</style>    
+<body>
+    <div class="add-international-license-container">
+
+        <div id="main-title">Add International License</div>
+
+        <div id="search-license-page"></div>
+
+        <div class="app-info-big-container">
+            <div class="title">application info </div>
+
+            <div class="app-info-container">
+                <span class="app-info-label">I.L Application ID :</span>
+                <span id="il-application-id">????</span>
+            </div>
+            <div class="app-info-container">
+                <span class="app-info-label">I.L License ID :</span>
+                <span id="il-license-id">????</span>
+            </div>
+            <div class="app-info-container">
+                <span class="app-info-label">Application Date :</span>
+                <span id="application-date">????</span>
+            </div>
+            <div class="app-info-container">
+                <span class="app-info-label">License ID :</span>
+                <span id="local-license-id">????</span>
+            </div>
+            <div class="app-info-container">
+                <span class="app-info-label">Issue Date :</span>
+                <span id="issue-date">????</span>
+            </div>
+            <div class="app-info-container">
+                <span class="app-info-label">Expiration Date :</span>
+                <span id="expiration-date">????</span>
+            </div>
+            <div class="app-info-container">
+                <span class="app-info-label">Fees :</span>
+                <span id="fees">????</span>
+            </div>
+            <div class="app-info-container">
+                <span class="app-info-label">Created By :</span>
+                <span id="created-by">????</span>
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="bottom-links">
+                <a href="" id="show-license-history-link" class="disabled">Show License History</a>
+                <a href="" id="show-international-license-link" class="disabled">Show Int License</a>
+            </div>
+            <div class="bottom-btns">
+                <button id="close-add-international-license">Close</button>
+                <button id="add-international-license-btn">Issue</button>
+            </div>
+        </div>
+    </div>
+
+
+    <dialog class="add-il-dialogs" id="license-history-dialog" style="display: none;">
+        <div id="license-history"></div>
+    </dialog>
+
+    <dialog class="add-il-dialogs" id="international-license-info-dialog" style="display: none;">
+        <div id="international-license-info"></div>
+    </dialog>
+
+</body>
+
+<script>
+    var url = "https://localhost:44359/api";
+    var appTypeID = 6;
+
+    var searchLicensePage = document.getElementById("search-license-page");
+
+    var ilApplicationId = document.getElementById('il-application-id');
+    var ilLicenseId = document.getElementById('il-license-id');
+    var applicationDate = document.getElementById('application-date');
+    var localLicenseId = document.getElementById('local-license-id');
+    var issueDate = document.getElementById('issue-date');
+    var expirationDate = document.getElementById('expiration-date');
+    var fees = document.getElementById('fees');
+    var createdBy = document.getElementById('created-by');
+
+    var addBtn = document.getElementById('add-international-license-btn');
+    var closeBtn = document.getElementById('close-add-international-license');
+    var showLicenseHistoryLink = document.getElementById('show-license-history-link');
+    var showInternationalLicenseLink = document.getElementById('show-international-license-link');
+
+    var intIntlicenseHistoryDialog = document.getElementById('license-history-dialog');
+    var licenseHistory = document.getElementById('license-history');
+    var internationalLicenseInfoDialog = document.getElementById('international-license-info-dialog');
+    var internationalLicenseInfo = document.getElementById('international-license-info');
+
+    async function loadSearchLicense() {
+        const response = await fetch('../license-forms/search-license.html');
+        const html = await response.text();
+        searchLicensePage.innerHTML = html;
+
+        const scripts = document.querySelectorAll('#search-license-page script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+        document.getElementById("search-license-input").addEventListener('input',()=>{
+            localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
+            if (!showLicenseHistoryLink.classList.contains('disabled')) {
+                showLicenseHistoryLink.classList.add('disabled');
+            }
+
+           tryEnableHistoryLink()
+        })
+
+    }
+
+    function tryEnableHistoryLink(attempt = 0) {
+        const el = document.getElementById('license-info-person-name');
+        if (el && el.textContent !== '????') {
+            showLicenseHistoryLink.classList.remove('disabled');
+            return;
+        }
+        if (attempt < 3) {
+            setTimeout(() => tryEnableHistoryLink(attempt + 1), 1000);
+        }
+    }
+
+    function formatDate(d){
+        return d.toISOString().split('T')[0];
+    }
+
+    async function loadFees(){
+        const response = await fetch(`${url}/appTypes/Fees?appTypeID=${appTypeID}`,{
+            method:"GET",
+            headers:{}
+        });
+        if(!response.ok){
+            console.log("something with getting appType fees request");
+            return;
+        }
+        const feeValue = await response.json();
+        fees.textContent = `${feeValue} $`;
+    }
+
+    async function loadCreatedBy(){
+        const response = await fetch(`${url}/users/currentUser`,{
+            method:"GET",
+            headers:{}
+        });
+        if(!response.ok){
+            console.log("something with getting user request");
+            return;
+        }
+        const user = await response.json();
+        createdBy.textContent = user.UserName;
+    }
+
+    function initApplicationInfo(){
+        const now = new Date();
+        const oneYearLater = new Date(now);
+        oneYearLater.setFullYear(oneYearLater.getFullYear() + 1);
+
+        applicationDate.textContent = formatDate(now);
+        issueDate.textContent = formatDate(now);
+        expirationDate.textContent = formatDate(oneYearLater);
+
+        ilApplicationId.textContent = "????";
+        ilLicenseId.textContent = "????";
+
+        localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
+
+        loadFees();
+        loadCreatedBy();
+    }
+
+    async function doesPersonHasActiveIntLicense(){
+        const response = await fetch(`${url}/licenses/internationals/doesPersonHasActiveIntLicense?personID=${window.personID}`,{
+            method:"POST",
+            headers:{
+            },
+        });
+
+        if(!response.ok){
+            console.log("something with checking if person has int license");
+            throw new Error("Failed to check license status");
+        }
+
+        const result = await response.json();
+        return result;
+    }
+
+    async function addInternationalLicense(){
+        if(window.licenseID == null || window.licenseID <= 0){
+            alert("no license id to add for");
+            return;
+        }
+
+        if(document.getElementById("license-class").textContent!=='Class 3 - Ordinary driving license'){
+            alert("License of type Ordinary driving license Required");
+            return;
+        }
+
+        if(await doesPersonHasActiveIntLicense()){
+            alert("Person Has Already an active International License");
+            return;
+        }
+
+        const response = await fetch(`${url}/licenses/internationals?licenseID=${window.licenseID}`,{
+            method:"POST",
+            headers:{
+            },
+        });
+
+        if(!response.ok){
+            console.log("something with adding international license request");
+            return;
+        }
+
+        const result = await response.json();
+        console.log(result);
+
+        const newAppID = result[0];
+        const newIntLicenseID = result[1];
+
+        ilApplicationId.textContent = newAppID;
+        ilLicenseId.textContent = newIntLicenseID;
+
+        if(newIntLicenseID > 0){
+            window.intLicenseID = newIntLicenseID;
+            showInternationalLicenseLink.classList.remove('disabled');
+        }
+    }
+
+    addBtn.addEventListener('click', addInternationalLicense);
+
+    closeBtn.addEventListener('click', ()=>{
+    });
+
+    async function loadLicenseHistoryDialog() {
+        intIntlicenseHistoryDialog.style.display = 'flex';
+        const response = await fetch('../license-forms/license-history.html');
+        const html = await response.text();
+        licenseHistory.innerHTML = html;
+
+        const scripts = document.querySelectorAll('#license-history-dialog script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+        document.getElementById('close-license-history-page').addEventListener('click',()=>{
+            intIntlicenseHistoryDialog.style.display='none';
+            licenseHistory.innerHTML='';
+        })
+    }
+
+    async function loadInternationalLicenseInfoDialog() {
+        internationalLicenseInfoDialog.style.display = 'flex';
+        const response = await fetch('../license-forms/driver-international-license-info.html');
+        const html = await response.text();
+        internationalLicenseInfo.innerHTML = html;
+
+        const scripts = document.querySelectorAll('#international-license-info-dialog script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+        document.getElementById('close-international-license-info-page').addEventListener('click',()=>{
+            internationalLicenseInfoDialog.style.display='none';
+            internationalLicenseInfoDialog.innerHTML='';
+        })
+    }
+
+    showLicenseHistoryLink.addEventListener('click', (e)=>{
+        e.preventDefault();
+        loadLicenseHistoryDialog();
+    });
+
+    showInternationalLicenseLink.addEventListener('click', (e)=>{
+        e.preventDefault();
+        if(showInternationalLicenseLink.classList.contains('disabled')) return;
+        if(window.intLicenseID == null || window.intLicenseID <= 0) return;
+        loadInternationalLicenseInfoDialog();
+    });
+
+    initApplicationInfo();
+    loadSearchLicense();
+
+</script>
+</html>

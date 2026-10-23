@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .license-driver-container{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 820px;
+        min-width:100px !important;
+        align-self: center;
+        padding: 0px;
+        position: relative !important;
+        max-height: 10%;
+        height: 230px;
+    }
+
+    h2{
+        color: rgb(231, 11, 11);
+        margin: 5px 30%;
+    }
+    .info{
+        margin-top : 0px;
+    }
+
+    .driver-license-info-wrapper{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        border: 1px solid rgb(192, 186, 186);
+        padding: 12px 30px;
+        margin-left: 15px;
+        margin-right: 17px;
+        position: relative;
+    }
+
+    .driver-license-info-wrapper .title{
+        position: absolute;
+        top:-10px;
+        left:5px;
+        background: rgb(252, 248, 248);
+        z-index: 1;
+        padding:0px 5px;
+        color: rgb(35, 45, 63);
+        font-size: 16px;
+    }
+
+    .driver-license-info-container{
+        width: 46%;
+        display: flex;
+        align-items: center;
+        font-weight: bold;
+        padding: 0;
+        margin:0;
+        margin:3px 0px;
+    }
+
+    .full-driver-license-info-container{
+        width: 92%;
+        display: flex;
+        align-items: center;
+        font-weight: bold;
+        padding:  0;
+        margin:3px 0px;
+    }
+
+    .info-label{
+        display: inline-block;
+        width: 130px;
+        font-weight: bold;
+        color: black;
+        flex-shrink: 0;
+    }
+
+    .driver-license-info-container span:not(.info-label),
+    .full-driver-license-info-container span:not(.info-label){
+        font-weight: bold;
+        color: #1e1e1e;
+    }
+
+    #close-driver-license-info-page{
+        margin-left: 84.5%;
+        display: block;
+        min-height: 30px !important;
+    }
+    #driver-license-info-dialog{
+        min-height: 10px ;
+        padding:20px 0px !important;
+        height: 300px !important;
+    }
+</style>
+<body>
+    <div class="license-driver-container">
+        <div class="head" id="driver-license-header">
+            <h2>Driver License Info</h2>
+        </div>
+
+        <div class="driver-license-info-wrapper">
+            <div class="title"> driver license info </div>
+
+            <div class="full-driver-license-info-container">
+                <span class="info-label">Class :</span>
+                <span id="license-class">????</span>
+            </div>
+            <div class="full-driver-license-info-container">
+                <span class="info-label">Name :</span>
+                <span id="license-info-person-name">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">License ID :</span>
+                <span id="license-id">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">Is Active :</span>
+                <span id="is-active">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">National No :</span>
+                <span id="national-no">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">Date Of Birth :</span>
+                <span id="date-of-birth">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">Gender :</span>
+                <span id="gendor">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">Driver ID :</span>
+                <span id="driver-id">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">Issue Date :</span>
+                <span id="issue-date">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">Expiration Date :</span>
+                <span id="license-info-expiration-date">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">Issue Reason :</span>
+                <span id="issue-reason">????</span>
+            </div>
+            <div class="driver-license-info-container">
+                <span class="info-label">Is Detained :</span>
+                <span id="license-info-is-detained">????</span>
+            </div>
+            <div class="full-driver-license-info-container">
+                <span class="info-label">Notes :</span>
+                <span id="notes">????</span>
+            </div>
+        </div>
+
+        <button id="close-driver-license-info-page">close</button>
+    </div>
+</body>
+
+<script>
+    var licenseID = window.licenseID ;
+    var localDLAppID = window.localDLAppID ;
+
+    var licenseClass = document.getElementById('license-class')
+    var personName = document.getElementById('license-info-person-name')
+    var licenseId = document.getElementById('license-id')
+    var isActive = document.getElementById('is-active')
+    var nationalNo = document.getElementById('national-no')
+    var dateOfBirth = document.getElementById('date-of-birth')
+    var gendor = document.getElementById('gendor')
+    var driverId = document.getElementById('driver-id')
+    var issueDate = document.getElementById('issue-date')
+    var expirationDate = document.getElementById('license-info-expiration-date')
+    var issueReason = document.getElementById('issue-reason')
+    var isDetained = document.getElementById('license-info-is-detained')
+    var notes = document.getElementById('notes')
+    var closeDriverLicenseInfoPage = document.getElementById('close-driver-license-info-page')
+
+    var url = "https://localhost:44359/api"
+
+   // async function getLicenseByLocalDLApp(){
+   //     const response = await fetch(`${url}/licenses/${licenseID}`,{
+   //         method:"GET",
+   //         headers:{        
+   //         }
+   //     })
+//
+   //     if(!response.ok){
+   //         console.log("something with getting license request")
+   //         return;
+   //     }
+//
+   //     const license = await response.json();
+   //     console.log(license)
+   //     renderLicense(license)
+   //     await getPersonByLicenseID(license.LicenseID)
+   // }
+
+    async function getLicense(){
+        let licenseUrl =''
+        if(localDLAppID!=null && localDLAppID>0){
+            licenseUrl=`${url}/licenses/byLocalDLAppID/${localDLAppID}`
+        }
+        else if(licenseID!=null && licenseID>0){
+            licenseUrl=`${url}/licenses/${licenseID}`
+        }
+        else{
+            console.log("nothing to aquire to get license info")
+            return;
+        }
+
+        const response = await fetch(licenseUrl,{
+            method:"GET",
+            headers:{        
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting license request")
+            return;
+        }
+
+        const license = await response.json();
+        window.licenseClassID=license.LicenseClass
+        console.log(license)
+        renderLicense(license)
+        await getPersonByLicenseID(license.LicenseID)
+    }
+
+    async function getPersonByLicenseID(id){
+        const response = await fetch(`${url}/licenses/getPersonID/${id}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting personID request")
+            return;
+        }
+
+        const personID = await response.json();
+        window.personID = personID
+        await getPerson(personID)
+    }
+
+    async function getPerson(id){
+        const response = await fetch(`${url}/people/${id}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting person request")
+            return;
+        }
+
+        const person = await response.json();
+        renderPerson(person)
+    }
+
+    async function getLicenseClass(id){
+        const response = await fetch(`${url}/licenses/licenseClasses/${id}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting licenseClass request")
+            return;
+        }
+
+        const data = await response.json();
+        licenseClass.textContent = data.ClassName
+    }
+
+    function renderLicense(license){
+        licenseId.textContent = license.LicenseID
+        isActive.textContent = license.IsActive ? "Yes" : "No"
+        driverId.textContent = license.DriverID
+        isDetained.textContent = license.IsDetained?"Yes" : "No"
+        issueDate.textContent = license.IssueDate.split('T')[0]
+        expirationDate.textContent = license.ExpirationDate.split('T')[0]
+        notes.textContent = license.Notes ? license.Notes : "No Notes"
+
+        if(license.IssueReason === 1) issueReason.textContent = "First time"
+        else if(license.IssueReason === 2) issueReason.textContent = "Renew License"
+        else if(license.IssueReason === 3) issueReason.textContent = "Replacement for Damage"
+        else if(license.IssueReason === 4) issueReason.textContent = "Replacement for Lost"
+
+        getLicenseClass(license.LicenseClass)
+    }
+
+    function renderPerson(person){
+        personName.textContent = person.FirstName + " " + person.LastName
+        nationalNo.textContent = person.NationalNo
+        dateOfBirth.textContent = person.DateOfBirth.split('T')[0]
+        gendor.textContent = person.Gendor === 0 ? 'Male' : 'Female'
+    }
+
+    closeDriverLicenseInfoPage.addEventListener('click',()=>{
+        // close logic
+    })
+
+    getLicense()
+</script>
+</html>

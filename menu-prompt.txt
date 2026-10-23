@@ -1,0 +1,38 @@
+ok now i want the menu to the menu of the localDLApp.html page that we left empty , i want to contains this options : 
+1.show Application info (trigger the /..app-forms/local-full-info) just set the window.localDLAppID to the one in this current row
+2.Delete Application , trigger a dialog that u will do now that like this : <dialog class="dialogs" id="delete-user-dialog" >
+    <div class="text">are u sure ?</div>
+    <div class="delete-btns-container">
+        <button id="close-delete-user-dialog">Close</button>
+        <button id="delete-user-btn">Delete</button>
+    </div>
+</dialog>  , and the delete button will do something like this : async function deleteUser(){
+        promise =await fetch(`https://localhost:44359/api/localDLApps/${the local app id of current clicked row}`,{
+            method:"DELETE",
+        })
+        deleteUserDialog.style.display='none'
+        getAllUsers()
+    }
+3.Cancele Application , same as delete app logic just by this [HttpPost]
+[Route("api/apps/cancelApp")]
+public IHttpActionResult SetAppStatusToCancelled([FromUri] int appID)
+,and u actually pass here the ApplicationID not the LocalDLAppID here , u can have it this ApplicationID 
+in the localDLApp Object when loading them first , i suggest doing list of all the localDlApps , and get 
+the ApplicationID of the clicked row by searching it in the list by the column localDLAppID ,, 
+
+4.Schedule Test : 
+this has some logic , first it's one button or div but not clickable , when u hover into it  , three buttons 
+shows on the right of it , all of them trigger the \..app-forms/test-appointment.html but with diffrent window.testTypeID values , 
+but only one of this buttons not disabled depending on the passed Tests column of the clicked row ,
+1, Vision Test , enable when the passed test ==0 , and set the testTypeID=1,,,2, Written Test , enable when the passed test ==1 , , and set the testTypeID=2
+,, ,3, Street Test , enable when the passed test ==2 , and set the testTypeID=3,,
+
+5.Issue Driving License (First time ) , trigger the \..license-forms/issue-license.html ,of cours u need to set the window.localDLAppID  and window.personID 
+to the current clicked row , 
+6.show License  trigger the \..license-forms/driving-license-info.html ,same as the previouse
+7.show Person license history ,  trigger the \..license-forms/license-history.html ,same as the previouse,
+
+
+
+of cours u need to set the window.localDLAppID  and window.personID 
+to the current clicked row  before loading any of this pages , 

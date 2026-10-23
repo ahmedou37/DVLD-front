@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Test – aligned info</title>
+</head>
+<style>
+    .schedule-test-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 1020px;
+        width: 100%;
+        align-self: center;
+        padding: 20px 0px;
+        height: 100%;
+    }
+
+    .schedule-test-info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        border: 1px solid rgb(192, 186, 186);
+        padding: 10px 30px;
+        margin-left: 15px;
+        margin-right: 17px;
+        position: relative;
+    }
+
+    .schedule-test-info .title {
+        position: absolute;
+        top: -10px;
+        left: 5px;
+        background: rgb(248, 245, 245);
+        z-index: 1;
+        padding: 0px 5px;
+        color: rgb(35, 45, 63);
+        font-size: 16px;
+        margin-bottom: 0;
+    }
+
+    #schedule-test-title {
+        color: rgb(231, 11, 11);
+        margin: 5px 25%;
+        font-size: 25px;
+        font-weight: bold;
+        width: 100%;
+        text-align: center;
+    }
+
+    #retake-test-title {
+        display: none;
+        color: rgb(231, 11, 11);
+    }
+
+    /* ----- info rows: each takes full width, label & value aligned ----- */
+    .info-container {
+        width: 100%;               /* full width of parent */
+        display: flex;
+        align-items: center;
+        padding: 3px 0;            /* slight vertical breathing */
+        font-weight: bold;
+        font-size: 16px;           /* strong, like date input */
+        color: #1e1e1e;
+    }
+
+    /* labels inside info-container (used for date) */
+    .info-container label {
+        display: inline-block;
+        width: 90px;               /* same as date label width */
+        color: black;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+
+    /* direct text before span in info-container (e.g. "LocalApp ID :") */
+    .info-container > :first-child:not(label) {
+        /* this covers text nodes, but we'll wrap them in spans for reliability */
+    }
+
+    /* we will wrap all pre-span text into a .info-label for consistency */
+    .info-label {
+        display: inline-block;
+        width: 90px;               /* fixed width so all values align */
+        font-weight: bold;
+        color: black;
+        flex-shrink: 0;
+    }
+
+    /* date input alignment */
+    input[type="date"] {
+        width: 170px;
+        font-family: sans-serif;
+        font-size: 14px;
+        padding: 4px 6px;
+        border: 1px solid rgb(87, 81, 81);
+        border-radius: 4px;
+        background: white;
+    }
+
+    /* span values after labels */
+    .info-container span:not(.info-label) {
+        font-weight: bold;
+        color: #1e1e1e;
+    }
+
+    /* retake block */
+    .retake-test-info {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        border: 1px solid rgb(192, 186, 186);
+        padding: 10px 30px;
+        margin-left: 15px;
+        margin-right: 17px;
+        position: relative;
+    }
+
+    .retake-test-info .title {
+        position: absolute;
+        top: -10px;
+        left: 5px;
+        background: rgb(248, 245, 245);
+        z-index: 1;
+        padding: 0px 5px;
+        color: rgb(35, 45, 63);
+        font-size: 16px;
+        margin-bottom: 0;
+    }
+
+    .retake-test-info.disabled {
+        color: gray !important;
+        pointer-events: none;
+    }
+
+    .retake-test-info.disabled .title {
+        color: gray;
+    }
+    .retake-test-info.disabled .retake-test-values {
+        color: gray;
+    }
+    .retake-test-info.disabled .info-container .info-label {
+        color: gray;
+    }
+
+    .retake-test-info .info-container {
+        min-width: 45%;
+        width: auto;               /* let retake keep its own layout */
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+    }
+
+    .retake-test-info .info-container .info-label {
+        width: auto;               /* different labels here, no fixed width */
+        margin-right: 6px;
+    }
+
+    /* buttons */
+    .schedule-test-btns-container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: -5px;
+        margin-right: 20px;
+    }
+
+    button {
+        height: 30px;
+        width: 70px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+    }
+
+    /* additional small tweak: make date label width a bit smaller than 90px */
+    .info-container label[for="schedule-test-appointment-date"] {
+        width: 120px;               /* slightly smaller, still aligned with other labels */
+    }
+
+    /* but we want the other labels (wrapped) to match that width? 
+       we keep them at 70px too for perfect alignment */
+    .info-label {
+        width: 120px;               /* match date label */
+    }
+
+    /* ensure the info-container text is parallel */
+    .info-container {
+        gap: 0;                    /* no extra gap, rely on label width */
+    }
+
+    /* optional: make the first info row (LocalApp ID) look identical */
+    .info-container .info-label + span {
+        font-weight: bold;
+    }
+
+    /* retake info uses different widths */
+    .retake-test-info .info-label {
+        width: auto;
+        margin-right: 8px;
+    }
+    #schedule-test-dialog{
+        max-height: 1000px !important;
+        height: 510px !important;
+        margin-top: -0px;
+        padding:0px !important;
+    }
+</style>
+<body>
+    <div class="schedule-test-container">
+        <!-- schedule test info block -->
+        <div class="schedule-test-info">
+            <div class="title"> <span id="test-type-title">vision</span> info </div>
+            <div id="schedule-test-title">Schedule <span id="retake-test-title">Retake</span> Test</div>
+
+            <!-- Each info-container is full width, label + span aligned -->
+            <div class="info-container">
+                <span class="info-label">LocalApp ID :</span>
+                <span id="schedule-test-localApp-id">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">D. Class :</span>
+                <span id="schedule-test-license-class">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Name :</span>
+                <span id="schedule-test-person-name">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Trial :</span>
+                <span id="schedule-test-trial">????</span>
+            </div>
+
+            <!-- date input: label has same width as .info-label (70px) -->
+            <div class="info-container">
+                <label for="schedule-test-appointment-date" class="info-label">Date :</label>
+                <input type="date" id="schedule-test-appointment-date" />
+            </div>
+
+            <div class="info-container">
+                <span class="info-label">Fees :</span>
+                <span id="schdule-test-fees">????</span>
+            </div>
+        </div>
+
+        <!-- retake block (unchanged structure, but we add .info-label for consistency) -->
+        <div class="retake-test-info disabled" id="retake-test-info">
+            <div class="title"> Retake Test Inf</div>
+            <div class="info-container">
+                <span class="info-label">R.App Fees:</span>
+                <span class="retake-test-values" id="schedule-test-retake-app-fees">0</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">Total Fees :</span>
+                <span class="retake-test-values" id="schedule-test-total-fees">????</span>
+            </div>
+            <div class="info-container">
+                <span class="info-label">R.App ID :</span>
+                <span class="retake-test-values" id="schedule-test-retake-app-id">N/A</span>
+            </div>
+        </div>
+
+        <div class="schedule-test-btns-container">
+            <button id="close-schedule-test-page">close</button>
+            <button id="save-schedule-test-btn">Save</button>
+        </div>
+    </div>
+
+    <script>
+        window.isRetakeTest = window.isRetakeTest || false;
+       // window.testTypeID = window.testTypeID || 1;
+       // window.personID = window.personID || 1;
+       // window.testAppointmentID = window.testAppointmentID || 136;
+        window.saveType = window.saveType|| 1 ;
+
+        var url = "https://localhost:44359/api"
+
+        var retakeTestTitle = document.getElementById('retake-test-title')
+        var testTypeTitle = document.getElementById('test-type-title')
+        var localAppId = document.getElementById('schedule-test-localApp-id')
+        var licenseClass = document.getElementById('schedule-test-license-class')
+        var personName = document.getElementById('schedule-test-person-name')
+        var trial = document.getElementById('schedule-test-trial')
+        var appointmentDate = document.getElementById('schedule-test-appointment-date')
+        var schduleTestFees = document.getElementById('schdule-test-fees')
+        var retakeTestInfo = document.getElementById('retake-test-info')
+        var retakeAppFees = document.getElementById('schedule-test-retake-app-fees')
+        var totalFees = document.getElementById('schedule-test-total-fees')
+        var retakeAppId = document.getElementById('schedule-test-retake-app-id')
+        var closeScheduleTestPage = document.getElementById('close-schedule-test-page')
+        var saveScheduleTestBtn = document.getElementById('save-schedule-test-btn')
+
+
+        async function getTestAppointment(){
+            if(window.saveType==1){
+                appointmentDate.value = Date.now()    
+                setTestTypeTitle()
+                await getLocalDLApp()
+                await getPerson()
+                await getTrial()
+                return ;
+            }
+            const response = await fetch(`${url}/testAppointments/${window.testAppointmentID}`,{
+                method:"GET",
+                headers:{
+                    
+                }
+            })
+
+            if(!response.ok){
+                console.log("something with getting testAppointment request")
+                return;
+            }
+
+            appointment = await response.json();
+            console.log("appointment")
+            console.log(appointment)
+
+            window.localDLAppID = appointment.LocalDrivingLicenseApplicationID
+            // window.testTypeID = appointment.TestTypeID
+           // window.personID = appointment.CreatedByUserId
+
+            localAppId.textContent = appointment.LocalDrivingLicenseApplicationID
+            appointmentDate.value = appointment.AppointmentDate.split('T')[0]
+            schduleTestFees.textContent = appointment.PaidFees
+
+            if(window.saveType==3&& appointment.RetakeTestApplicationID !=null && appointment.RetakeTestApplicationID > 0){
+                window.isRetakeTest=true;
+                retakeAppId.textContent=appointment.RetakeTestApplicationID
+            }
+              
+            setTestTypeTitle()
+            await getLocalDLApp()
+            await getPerson()
+            await getTrial()
+            updateTotalFees()
+        }
+
+        async function getLocalDLApp() {
+            const response = await fetch(`${url}/localDLApps/${window.localDLAppID}`, {
+                method: "GET",
+                headers: {}
+            })
+
+            if (!response.ok) {
+                console.log("something with getting localDLApps request")
+                return;
+            }
+
+            const localDLApp = await response.json();
+            localAppId.textContent = localDLApp.LocalDrivingLicenseApplicationID
+
+            console.log("person ID before:" +window.personID)
+            window.personID = localDLApp.PersonID
+            console.log("person ID after:" +window.personID)
+            await getPerson();
+
+            const classResponse = await fetch(`${url}/licenses/licenseClasses/${localDLApp.LicenseClassID}`, {
+                method: "GET",
+                headers: {}
+            })
+
+            if (!classResponse.ok) {
+                console.log("something with getting licenseClass request")
+                return;
+            }
+
+            const licenseClassData = await classResponse.json();
+            licenseClass.textContent = licenseClassData.ClassName
+        }
+
+        async function getPerson() {
+            const response = await fetch(`${url}/people/${window.personID}`, {
+                method: "GET",
+                headers: {}
+            })
+
+            if (!response.ok) {
+                console.log("something with getting person request")
+                return;
+            }
+
+            const person = await response.json();
+            personName.textContent = person.FirstName + " " + person.LastName
+        }
+
+        async function getTrial() {
+            const response = await fetch(`${url}/testAppointments/countLockeds?localDLAppID=${window.localDLAppID}&testTypeID=${window.testTypeID}`, {
+                method: "GET",
+                headers: {}
+            })
+
+            if (!response.ok) {
+                console.log("something with getting trial request")
+                return;
+            }
+
+            const count = await response.json();
+            trial.textContent = count
+        }
+
+        async function getTestFees() {
+            const response = await fetch(`${url}/testTypes/fees?testTypeID=${window.testTypeID}`, {
+                method: "GET",
+                headers: {}
+            })
+
+            if (!response.ok) {
+                console.log("something with getting test fees request")
+                return;
+            }
+
+            const fees = await response.json();
+            schduleTestFees.textContent = fees
+            updateTotalFees(fees)
+        }
+
+        async function getRetakeAppFees() {
+            const response = await fetch(`${url}/appTypes/fees?appTypeID=7`, {
+                method: "GET",
+                headers: {}
+            })
+
+            if (!response.ok) {
+                console.log("something with getting retake app fees request")
+                return;
+            }
+
+            const fees = await response.json();
+            retakeAppFees.textContent = fees
+        }
+
+        function updateTotalFees() {
+            var retakeFees = parseFloat(retakeAppFees.textContent) || 0
+            var tFees = parseFloat(schduleTestFees.textContent) || 0
+            totalFees.textContent = retakeFees + tFees
+        }
+
+        function setTestTypeTitle() {
+            if (window.testTypeID === 1) {
+                testTypeTitle.textContent = "vision"
+            } else if (window.testTypeID === 2) {
+                testTypeTitle.textContent = "written"
+            } else if (window.testTypeID === 3) {
+                testTypeTitle.textContent = "street"
+            }
+        }
+
+        function setupRetakeState() {
+            if (window.isRetakeTest) {
+                retakeTestTitle.style.display = 'inline'
+                retakeTestInfo.classList.remove('disabled')
+            } else {
+                retakeTestTitle.style.display = 'none'
+                retakeTestInfo.classList.add('disabled')
+            }
+        }
+
+        async function saveTestAppointment() {
+            var dateValue = appointmentDate.value
+            if (!dateValue) {
+                dateValue = new Date().toISOString().split('T')[0]
+            }
+
+            if (window.saveType === 1) {
+                const response = await fetch(`${url}/testAppointments`, {
+                    method: "POST",
+                    body: JSON.stringify({
+                        "TestTypeID": window.testTypeID,
+                        "LocalDrivingLicenseApplicationID": window.localDLAppID,
+                        "AppointmentDate": dateValue
+                    }),
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                })
+
+                if (!response.ok) {
+                    console.log("error creating testAppointment")
+                    return;
+                }
+
+                alert("appoint saved succesfully !")
+                const data = await response.json();
+                console.log("data ", data)
+            } else if (window.saveType === 2) {
+                const response = await fetch(`${url}/testAppointments/retaketest?TestAppointmentID=${testAppointmentID}&PersonID=${window.personID}`, {
+                    method: "POST",
+                    body: JSON.stringify(dateValue),
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                })
+
+                if (!response.ok) {
+                    console.log("error creating testAppointment with retake")
+                    return;
+                }
+
+                alert("appoint saved succesfully !")
+                const data = await response.json();
+                console.log("data ", data)
+                retakeAppId.textContent = data
+
+            } else if (window.saveType === 3) {
+                const response = await fetch(`${url}/testAppointments/${window.testAppointmentID}`, {
+                    method: "PUT",
+                    body: JSON.stringify(dateValue),
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                })
+
+                if (!response.ok) {
+                    console.log("error updating testAppointment")
+                    return;
+                }
+
+                alert("appoint saved succesfully !")
+                const data = await response.json();
+                console.log("data ", data)
+            }
+        }
+
+        
+        var today = new Date().toISOString().split('T')[0];
+        appointmentDate.setAttribute('min', today);
+        appointmentDate.setAttribute('value', today);
+
+        saveScheduleTestBtn.addEventListener('click', () => {
+            saveTestAppointment()
+        })
+
+        closeScheduleTestPage.addEventListener('click', () => {
+            // close logic
+        })
+
+        if(window.testAppointmentID!=null &&window.testAppointmentID >1){
+            getTestAppointment()
+            getRetakeAppFees()
+            setupRetakeState()
+            updateTotalFees()
+        }
+        else{
+            setTestTypeTitle()
+            getLocalDLApp()
+            getTrial()
+            getTestFees()
+        }
+    </script>
+</body>
+</html>
