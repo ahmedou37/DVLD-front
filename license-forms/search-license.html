@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <style>
-     .search-license-container{
+    .search-license-container{
         max-width: 100%;
         height: 330px;
         height: 90%;
@@ -20,27 +20,39 @@
         font-weight: 550;
     }
     .search-license-actions{
-        padding: 10px;
+        padding: 3px 10px;
         border: 1px solid rgb(192, 186, 186);
-        margin: 10px 13px;
+        margin: 5px 0px;
+        position: relative;
+        display: flex;
+        white-space: nowrap;
+        align-items: center;
+        gap:20px
+    }
+    .search-license-actions img{
+        border:1px solid rgb(167, 159, 159);
+        margin-left: 0px;
     }
     #search-license-input{
         height: 20px;
-        width:80%;
+        width:70%;
         margin-left: 20px;
     }
     #close-license-info-page{
         display: none;
     }
     #driver-license-header{
-        display: none;
+        display: none !important;
     }
+   
 </style>
 <body>
     <div class="search-license-container">
             <div class="search-license-actions">
+                <div class="title">Filter</div>
                 <label for="search-license-input" id="license-id-label">License ID   :</label>
                 <input type="text" id="search-license-input" />
+                <img src="../images/LicenseView 400.png" height="40px" width="40px" alt="">
             </div>
             <div id="search-license-info"></div>
         </div>
@@ -72,10 +84,11 @@
         searchLicenseInput.value = window.licenseID;
     }
 
-    searchLicenseInput.addEventListener('input', (e) => {
-        window.licenseID = e.target.value;
-        // localLicenseId.textContent = e.target.value;
-        loadSearchedLicense();
+    searchLicenseInput.addEventListener('keydown',(e)=>{
+        if(e.key==='Enter'){
+            window.licenseID = e.target.value;
+            loadSearchedLicense();
+        }
     });
     loadSearchedLicense()
 

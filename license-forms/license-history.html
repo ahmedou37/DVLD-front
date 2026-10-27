@@ -10,16 +10,20 @@
         display: flex;
         flex-direction: column;
         gap: 15px;
-        max-width: 1200px;
-        width: 700px;
         align-self: center;
-        padding: 10px 15px;
+        max-width: 1000px;
         position: relative;
         height: 560px !important;
+        width: 100%;
+    }
+    .top-container{
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding:0px 0px 0px 13px;
     }
 
     #main-title{
-        color: rgb(231, 11, 11);
         margin: 5px auto;
         font-size: 22px;
         font-weight: bold;
@@ -31,14 +35,15 @@
     }
 
     #driving-licenses-placeholder{
-        width: 100%;
+        width: 102%;
         min-height: 180px;
     }
 
     .license-history-btns-container{
         display: flex;
         justify-content: flex-end;
-        margin-right: 20px;
+        margin-right: 13px;
+        margin-top: 35px !important;
     }
 
     #close-license-history-page{
@@ -61,25 +66,28 @@
     #license-history-dialog ,#release-license-history-dialog{
         max-height: 600px !important;
         max-width: 3500px !important;
-        width: 725px !important;
-        min-width: 680px !important;
-        height: 90% !important;
-        height: 580px !important;
-        padding: 0px !important;
+        min-width: 400px !important;
+        width: 765px !important;
+        height: 562px !important;
+        padding:10px 0px !important;
         border:1px solid rgb(128, 122, 122);
+        top:10px;
         position: fixed;
     }
 </style>
 <body>
     <div class="license-history-container">
-        <div id="main-title">License History</div>
+        <h2 id="main-title">License History</h2>
 
-        <div id="search-person-placeholder"></div>
+        <div class="top-container">
+            <img src="../images/PersonLicenseHistory 512.png" height="130px" width="130px" alt="">
+            <div id="search-person-placeholder"></div>
+        </div>
 
         <div id="driving-licenses-placeholder"></div>
 
         <div class="license-history-btns-container">
-            <button id="close-license-history-page">close</button>
+            <button class="close-btns" id="close-license-history-page">close</button>
         </div>
     </div>
 </body>

@@ -21,13 +21,13 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 20px;
+        gap: 10px;
         border: 1px solid rgb(192, 186, 186);
         padding: 10px 30px;
         margin-left: 15px;
         margin-right: 17px;
         position: relative;
-        max-height: 360px;
+        max-height: 460px;
     }
 
     .take-test-info .title {
@@ -78,29 +78,42 @@
         flex-shrink: 0;
     }
 
+    .input-imgs {
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+
     .info-container span:not(.info-label) {
         font-weight: bold;
         color: #1e1e1e;
     }
 
-    /* inputs outside containers */
     .result-container {
         display: flex;
         align-items: center;
-        gap: 20px;
+        gap: 6px;
         font-weight: bold;
         font-size: 16px;
         margin-left: 15px;
     }
+    .result-container > label:first-child{
+        width:60px !important;
+    }
+    .result-container  .input-imgs{
+        margin-right: 0px !important;
+    }
 
     .note-container {
         display: flex;
-        flex-direction: column;
-        gap: 5px;
         font-weight: bold;
         font-size: 16px;
         margin-left: 15px;
         margin-right: 17px;
+    }
+    .note-container label{
+        width:80px !important
     }
     
     textarea {
@@ -115,15 +128,7 @@
         min-height: 0px;
         max-height: 70px !;
     }
-    
-    .btns-container {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        margin-top: 10px;
-        margin-right: 20px;
-    }
-    
+        
     button {
         height: 30px;
         width: 70px;
@@ -133,51 +138,79 @@
     }
     #take-test-dialog{
         max-height: 1000px !important;
-        height: 560px !important;
-        margin-top: -60px;
-        padding:10px 0px !important;
+        height: 580px !important;
+        margin-top: -0px;
+        padding:0px !important;
+        position: fixed;
+    }
+
+    #test-type-title{
+        font-weight: 10 !important;
     }
 </style>
 <body>
     <div class="take-test-container">
         <div class="take-test-info">
             <div class="title"> <span id="test-type-title">vision</span> info </div>
-            <h2 id="take-test-title">Take Test</h2>
+            <div class="header">
+                <img id="take-test-img" src="../images/Vision 512.png" height="70px" width="80px" alt="">
+                <h2 id="take-test-title">Take Test</h2>
+            </div>
             
             <div class="info-container">
                 <span class="info-label">LocalApp ID :</span>
+                    <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="take-test-local-app-id">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">D. Class :</span>
+                <span class="info-label">
+                    D. Class :
+                </span>
+                    <img src="../images/License Type 32.png" alt="" class="input-imgs" />
                 <span id="take-test-license-class">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">Name :</span>
+                <span class="info-label">
+                    Name :
+                </span>
+                    <img src="../images/Person 32.png" class="input-imgs" />
                 <span id="take-test-person-name">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">Trial :</span>
+                <span class="info-label">
+                    Trial :
+                </span>
+                    <img src="../images/License View 32.png" class="input-imgs" />
                 <span id="take-test-trial">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">Date :</span>
+                <span class="info-label">
+                    Date :
+                </span>
+                    <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="take-test-appointment-date">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">Fees :</span>
+                <span class="info-label">
+                    Fees :
+                </span>
+                    <img src="../images/money 32.png" class="input-imgs" />
                 <span id="take-test-fees">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">Test ID :</span>
-                <span id="test-id">N/A</span>
+                <span class="info-label">
+                    Test ID :
+                </span>
+                    <img src="../images/Number 32.png" alt="" class="input-imgs" />
+                    <span id="test-id">N/A</span>
+                </div>
             </div>
-        </div>
-        
-        <div class="result-container">
-            <span>Result :</span>
+            
+            <div class="result-container">
+            <label>Result :</label>
+            <img src="../images/Number 32.png" alt="" class="input-imgs" />
             <label>
-                <input type="checkbox" id="pass-checkbox" />
+                <input type="checkbox" id="pass-checkbox" checked/>
                 Pass
             </label>
             <label>
@@ -188,19 +221,18 @@
         
         <div class="note-container">
             <label for="note-input">Note :</label>
+            <img src="../images/Notes 32.png" alt="" class="input-imgs" />
             <textarea id="note-input"></textarea>
         </div>
         
         <div class="btns-container">
-            <button id="close-take-test-page">close</button>
-            <button id="save-take-test-btn">Save</button>
+            <button class="close-btns" id="close-take-test-page">close</button>
+            <button class="save-btns" id="save-take-test-btn">Save</button>
         </div>
     </div>
     
     <script>
         window.testTypeID = window.testTypeID || 1;
-        //   window.personID = window.personID || 1;
-        //   window.testAppointmentID = window.testAppointmentID || 136;
         
         var url = "https://localhost:44359/api"
         
@@ -217,6 +249,7 @@
         var noteInput = document.getElementById('note-input')
         var closeTakeTestPage = document.getElementById('close-take-test-page')
         var saveTakeTestBtn = document.getElementById('save-take-test-btn')
+        var takeTestImgTitle = document.getElementById('take-test-img')
         
         var isTestPassed = false;
 
@@ -240,7 +273,6 @@
 
             window.localDLAppID = appointment.LocalDrivingLicenseApplicationID
             window.testTypeID = appointment.TestTypeID
-           // window.personID = appointment.CreatedByUserId
 
             localAppId.textContent = appointment.LocalDrivingLicenseApplicationID
             appointmentDate.textContent = appointment.AppointmentDate.split('T')[0]
@@ -326,12 +358,15 @@
         function setTestTypeTitle(){
             if(window.testTypeID === 1){
                 testTypeTitle.textContent = "vision"
+                takeTestImgTitle.src='../images/Vision 512.png'
             }
             else if(window.testTypeID === 2){
                 testTypeTitle.textContent = "written"
+                takeTestImgTitle.src='../images/Written Test 512.png'
             }
             else if(window.testTypeID === 3){
                 testTypeTitle.textContent = "street"
+                takeTestImgTitle.src='../images/driving-test 512.png'
             }
         }
 
@@ -384,7 +419,6 @@
         })
 
         closeTakeTestPage.addEventListener('click',()=>{
-            // close logic
         })
 
 

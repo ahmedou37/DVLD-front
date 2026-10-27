@@ -31,6 +31,7 @@
             inset: 0 ;
             margin: auto ;
             max-height: 500px ;
+            overflow-y: hidden !important;
         }
         dialog label{
             width:70px
@@ -44,13 +45,19 @@
         button{
             cursor: pointer;
         }
-        .header{
+        .main-header{
             background-color: white;
             height: 60px;
             display: flex;
             position: relative;
             width: 100vw;
             padding-top: 5px !important;
+        }
+        .header{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
         .main{
             display: flex;
@@ -63,6 +70,35 @@
             align-items: center;
         }
         
+        .menu{
+            display: none;
+            flex-direction: column;
+            width: 200px !important;
+            position: fixed;
+            z-index: 10000;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.822) !important;
+        }
+        .menu button{
+            border:0.1px solid rgb(235, 233, 233);
+            height: 40px !important;
+            width: 100% !important;
+            font-size: 13px;
+        }
+        .menu img{
+            height: 30px !important;
+        }
+        .menu button:hover{
+            background-color: rgb(191, 210, 250);
+            border: 0.5px solid rgb(150, 182, 252);
+        }
+        .menu span{
+            font-weight: 100;
+        }
+        .menu  button:disabled img {
+            cursor: not-allowed;
+            filter:grayscale(70%)
+        } 
+
         #users-dialog{
             border-radius: 0%;
             padding: 0px !important;
@@ -263,7 +299,7 @@
             width: 16px;
             height: 15px;
             border: 1px solid #333;
-            border-radius: 3px;
+            border-radius: 0px;
             background-color: #fff;
             cursor: pointer !important;
             position: relative;
@@ -271,19 +307,25 @@
         input[type="checkbox"]:disabled:checked::after {
             content: "";
             position: absolute;
-            width: 3px;
-            top:2px;
+            width: 4px;
+            top:0px;
             left: 4px;
-            height: 6px;
-            border: solid white;
+            height: 8px;
+            border: solid rgb(39, 37, 37);
             border-width: 0 2px 2px 0;
             transform: rotate(45deg);
         }
         input[type="checkbox"]:disabled:checked {
-            background-color: rgb(81, 98, 230);
-            border-color: rgb(81, 98, 230);
+            /* background-color: rgb(81, 98, 230);
+            border-color: rgb(81, 98, 230); */
         }
         
+        .side-title{
+            position: absolute;
+            left: 5px;
+            color: #333;
+            font-size: 13px;
+        }
         .checkbox-row{
             display: flex;
             justify-content: center;
@@ -328,9 +370,19 @@
             height: 18px !important;
         }
         .input-container {
+            font-weight: 500;
             display: flex !important;
             align-items: center !important;
             height: 22px !important;
+        }
+        .input-container .input-imgs {
+            height: 25px !important;
+            margin-right: 5px;
+        }
+        .input-imgs{
+            margin-right: 10px !important;
+            height: 25px !important;
+            min-width: 25px !important;
         }
         .info-imgs{
             height: 23px;
@@ -345,12 +397,22 @@
         .center-btns img{
             margin: 0px !important;
         }
-        .close-btn{
+        .red-close-btns{
+            justify-content: center !important;
+            background-color: red;
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            width: 30px;
+            color: white;
+            border:0px;
+        }
+        .close-btn {
             width:70px;
             margin-left: auto;
             justify-content: center !important;
         }
-        .close-btns ,.save-btns{
+        .close-btns ,.save-btns ,.issue-btns{
             width:90px !important
         }
         .close-btns::before{
@@ -377,19 +439,53 @@
             margin-right: 4px;
             background-size: 100% 100%; 
         }
+        .issue-btns::before{
+            content: "";
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            background-image: url("images/IssueDrivingLicense\ 32.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin-right: 4px;
+            background-size: 100% 100%; 
+        }
+        .next-btns{
+            justify-content: center !important;
+            padding-left: 20px  !important;
+            width: 100px !important;
+        }
+        .next-btns::after{
+            content: "";
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            background-image: url("images/Next 32.png");
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin-left: 10px;
+            background-size: 100% 100%; 
+        }
         .down-buttons , .btns-container{
-            right:10px ;
+            right:15px ;
             bottom: 10px;
             position: absolute;
             display: flex;
             gap: 5px;
         }
+        .inputs-container{
+            display: flex;
+            align-items: center;
+        }
+        
         </style>
     <body>
         <!-- <input type="checkbox" name="hi" id=""> -->
         <div class="main-container">
             
-            <div class="header">
+            <div class="main-header">
                 <button class="main-btns" id="applications-main-btn">
                     <img class="btns-imgs main-btns-imgs" src="images/Applications 64.png" alt="">
                     <span>Applications</span> 
@@ -442,7 +538,7 @@
 
                         </div>
 
-                        <button style="border: #bebaba solid 1px;" class="applications-main-btns account-btns" id="show-manage-apps-options">
+                        <button style="border: #bebaba solid 1px;border-right: none;" class="applications-main-btns account-btns" id="show-manage-apps-options">
                             <img class="btns-imgs application-btns-imgs" src="images/Manage Applications 32.png" alt="">                
                             <span>Manage Application</span>
                             <span  class="greater-than">&gt;</span>
@@ -504,15 +600,15 @@
                 </button>
                 <div class="account-setting-container second-level-menu">
                     <button class="account-btns" id="current-user-info">
-                        <img class="btns-imgs main-btns-imgs" src="images/Person 32.png" alt="">
+                        <img class="btns-imgs side-btns-imgs" src="images/PersonDetails 32.png" alt="">
                         <span>Current User Info</span>  
                     </button>
                     <button class="account-btns" id="change-password-btn">
-                        <img class="btns-imgs main-btns-imgs" src="images/Password 32.png" alt="">
+                        <img class="btns-imgs side-btns-imgs" src="images/Password 32.png" alt="">
                         <span>Change Password</span> 
                     </button>
                     <button class="account-btns" style="border-top: 0.5px solid rgb(185, 182, 182);" onclick="goToLogin()">
-                        <img class="btns-imgs main-btns-imgs" src="images/sign_out 32 -2.png" alt="">
+                        <img class="btns-imgs side-btns-imgs" src="images/sign_out 32 -2.png" alt="">
                         <span>Logout</span> 
                     </button>
                 </div>
@@ -816,7 +912,7 @@
         addShowAndHideContainerEventToBtn('show-detain-license-options','detain-license-options-container')
        
 
-        showUsersDialog.click()
+        showManageDetainedLicenses.click()
         
     </script>
 </html>

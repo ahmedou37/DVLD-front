@@ -173,7 +173,7 @@ dialog{
     var driversMenu = document.getElementById("driver-menu");
     var licenseHistoryDialog = document.getElementById("license-history-dialog");
 
-    var menuLicenseHistory = document.getElementById("menu-license-history");
+    var driversMenuLicenseHistory = document.getElementById("menu-license-history");
 
     var selectOptions = ['DriverID', 'PersonID', 'FullName']
 
@@ -371,12 +371,15 @@ dialog{
 
     driversSearchInput.addEventListener('input',()=>{ searchDrivers() })
 
-    menuLicenseHistory.addEventListener('click',()=>{
+    driversMenuLicenseHistory.addEventListener('click',()=>{
         loadDialog(licenseHistoryDialog, '../license-forms/license-history.html', 'close-license-history-page')
     })
+    // loadDialog(licenseHistoryDialog, '../license-forms/license-history.html', 'close-license-history-page')
     
     renderSelectOption()
     getAllDrivers()
+
+    
     
 </script>
 </html>

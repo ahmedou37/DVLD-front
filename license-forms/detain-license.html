@@ -58,10 +58,9 @@
         justify-content: center;
         gap: 0px;
         border: 1px solid rgb(192, 186, 186);
-        padding: 12px 30px;
-        margin-left: 15px;
-        margin-right: 17px;
+        padding: 5px 10px;
         position: relative;
+        margin-top: 10px;
     }
 
     .detain-info-container {
@@ -80,6 +79,13 @@
         font-weight: bold;
         color: black;
         flex-shrink: 0;
+    }
+
+    .input-imgs{
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
     }
 
     .detain-title {
@@ -119,7 +125,7 @@
         cursor: not-allowed;
     }
 
-    .detain-bottom-btns{
+    .detain-license-container .btns-container{
         display: flex;
         gap: 10px;
         position: absolute;
@@ -181,6 +187,33 @@
         padding:20px 0px !important;
         padding-bottom: 0px !important;
     }
+
+    #detain-license-btn{
+        width: 92px;
+    }
+    #detain-license-btn::before{
+        content: "";
+        display: inline-block;
+        width: 22px;
+        height: 22px;
+        background-image: url("../images/International\ 32.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-right: 4px;
+        background-size: 100% 100%;
+    }
+    .detain-license-container .btns-container{
+        right:10px;
+        bottom:10px
+    }
+    #detain-license-dialog , #detain-dialog{
+        height: 510px !important;
+        padding:15px 0px 0px 0px!important;
+        max-height: 1000px !important;
+        position:fixed;
+        max-width: 600px !important;
+    }
 </style>
 <body>
     <div class="detain-license-container">
@@ -194,22 +227,27 @@
 
             <div class="detain-info-container">
                 <span class="detain-info-label">Detain ID :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="detain-id">????</span>
             </div>
             <div class="detain-info-container">
                 <span class="detain-info-label">License ID :</span>
+                <img src="../images/License View 32.png" alt="" class="input-imgs" />
                 <span id="detain-local-license-id">????</span>
             </div>
             <div class="detain-info-container">
                 <span class="detain-info-label">Detain Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="detain-date">????</span>
             </div>
             <div class="detain-info-container">
                 <span class="detain-info-label">Created By :</span>
+                <img src="../images/User 32 -2.png" alt="" class="input-imgs" />
                 <span id="detain-created-by">????</span>
             </div>
             <div class="detain-fine-fees-container">
                 <label style="width:150px" class="detain-info-label" for="detain-fine-fees-input">Fine Fees :</label>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <input type="number" id="detain-fine-fees-input" />
             </div>
         </div>
@@ -218,9 +256,9 @@
             <div class="detain-bottom-links">
                 <a href="" id="detain-show-license-history-link" class="disabled">Show License History</a>
             </div>
-            <div class="detain-bottom-btns">
-                <button id="close-detain-license">Close</button>
-                <button id="detain-license-btn">Detain</button>
+            <div class="btns-container">
+                <button class="close-btns" id="close-detain-license">Close</button>
+                <button class="issue-btns" id="detain-license-btn">Detain</button>
             </div>
         </div>
     </div>

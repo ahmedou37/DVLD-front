@@ -28,7 +28,8 @@
         display: inline-block;
         color: black;
         font-width: bold;
-        width: 100px;
+        width: 110px;
+        font-weight: 550;
     }
     
     .person-info-container .inputs-line{
@@ -87,8 +88,13 @@
         right: 20px;
         top: 10px;
     }
+    .disabled-link {
+        pointer-events: none;
+        color: gray; 
+        cursor: default;
+    }
     #close-person-info-page{
-        right:20px ;
+        right:10px ;
         bottom: 10px;
         position: absolute;
         width: 85px;
@@ -127,18 +133,25 @@
         height: 240px !important;
     }
     #person-info-dialog{
-        max-height: 250px !important;
+        max-width: 600px !important;
+        width: 540px !important;
+        max-height: 300px !important;
+        height: 250px !important;
+        padding: 0px !important;
     }
     .input-container {
         display: flex !important;
         align-items: center !important;
         height: 22px !important;
     }
-    .info-imgs{
+    .input-imgs{
         height: 23px;
     }
     .close-imgs{
         margin-right: 2px !important;
+    }
+    .person-info-container label {
+        max-width: 110px !important;
     }
 </style>
 <body>
@@ -155,35 +168,35 @@
             </div>
             <div class="input-container">
                 <label class="person-info-labels">Full Name :</label>
-                <img class="btns-imgs info-imgs" src="../images/Person 32.png" alt="">
+                <img class="btns-imgs input-imgs" src="../images/Person 32.png" alt="">
                 <span class="person-info-span" style="color:rgb(151, 14, 14)" id="full-name">????</span>
             </div>
             <div class="inputs-line">
                 <div class="input-container">
                     <label class="person-info-labels">National No :</label>
-                    <img class="btns-imgs info-imgs" src="../images/Number 32.png" alt="">
+                    <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
                     <span class="person-info-span" id="person-info-national-no">????</span>
                 </div>
         
                 <div class="input-container">
                     <label class="person-info-labels">Date Of Birth :</label>
-                    <img class="btns-imgs info-imgs" src="../images/Calendar 32.png" alt="">
+                    <img class="btns-imgs input-imgs" src="../images/Calendar 32.png" alt="">
                     <span class="person-info-span" id="date">????</span>
                 </div>
             </div>
             <div class="inputs-line">
                 <div class="input-container">
                     <label class="person-info-labels">Gender :</label>
-                    <img id="gendor-img" class="btns-imgs info-imgs" src="../images/Man 32.png" alt="">
+                    <img id="gendor-img" class="btns-imgs input-imgs" src="../images/Man 32.png" alt="">
                     <span class="person-info-span" id="person-info-gendor">????</span>
                 </div>
                 <div class="input-container">
                     <label class="person-info-labels">Country :</label>
-                    <img class="btns-imgs info-imgs" src="../images/Country 32.png" alt="">
+                    <img class="btns-imgs input-imgs" src="../images/Country 32.png" alt="">
                     <span class="person-info-span" id="country">????</span>
                 </div>
             </div>
-            <a href="" id="edite-person-link">Edite person</a>
+            <a href="" id="edite-person-link" class="disabled-link">Edite person</a>
         </div> 
         <button class="person-info-btns" id="close-person-info-page">
             <img class="btns-imgs close-imgs" src="../images/Close 32.png" alt="">
@@ -213,9 +226,11 @@
     var url = "https://localhost:44359/api"
 
     async function getPersonID(){
-       if(!personID||personID===0){
-           return 
-       }
+        if(!personID||personID===0){
+            return 
+        }
+        editePersonLink.classList.remove('disabled-link')
+
 
        const response = await fetch(`${url}/people/${personID}`,{
             method:"GET",
@@ -301,6 +316,5 @@
 
     getPersonID()
     getCountryName()
-    
 </script>
 </html>

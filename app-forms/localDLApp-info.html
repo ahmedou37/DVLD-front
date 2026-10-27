@@ -12,15 +12,16 @@
     justify-content: center;
     gap: 20px;                   
     border: 1px solid rgb(192, 186, 186);
-    padding: 20px 30px;
+    padding: 20px 10px;
     margin-left: 15px;
     margin-right: 17px;
     position: relative;
+    min-height: 50px;
 }
 
 .localDLApp-info-container {
-    min-width: 30%;     
-    font-weight: 550;        
+    font-weight: 550;  
+    width: 45%;
 }
 .title{
     position: absolute;
@@ -32,18 +33,36 @@
     color: rgb(35, 45, 63);
     font-size: 16px;
 }
+.localDL-info-container .input-imgs{
+    margin-left: 5px !important;
+}
+.localDL-info-container span{
+    min-width: 103px !important;
+}
 </style>
 <body>
     <div class="localDL-info-container">
         <div class="title"> local driving info </div>
-        <div class="localDLApp-info-container">LocalApp ID :<span id="localApp-id">????</span></div>
-        <div class="localDLApp-info-container">License Class :<span id="license-class">????</span></div>
-        <div class="localDLApp-info-container">Tests Passed :<span id="tests-passed">????</span></div>
+        <div style="width: 180px;" class="localDLApp-info-container input-container">            
+            <span>LocalApp ID :</span>
+            <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
+            <span id="localApp-id">????</span>
+        </div>
+        <div style="width: 400px" class="localDLApp-info-container input-container">            
+            <span>License Class :</span>
+            <img class="btns-imgs input-imgs" src="../images/License Type 32.png" alt="">
+            <span id="license-class">????</span>
+        </div>
+        <div class="localDLApp-info-container input-container">
+            <span> Tests Passed :</span>
+            <img class="btns-imgs input-imgs" src="../images/PassedTests 32.png" alt="">
+            <span id="tests-passed">????</span>
+        </div>
     </div>
     </body>
 
 <script>
-        var LocalAppID = window.localDLAppID;
+        var LocalAppID = window.localDLAppID  ||54;
 
         var localAppIDText = document.getElementById('localApp-id')
         var licenseClass = document.getElementById('license-class')

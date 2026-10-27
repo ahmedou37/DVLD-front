@@ -14,14 +14,9 @@ body{
 }
 
 .internationalLicenses-container{
-    padding: 10px;
+    padding: 0px;
     display: flex;
     flex-direction: column;
-}
-h1{
-   align-self: center;
-   margin: 30px;
-   color:red
 }
 .actions{
     display: flex;
@@ -30,7 +25,10 @@ h1{
 }
 #add-internationalLicense-btn{
     margin-left: auto;
-    width : 130px
+    height: 50px !important;
+    width: 60px !important;
+    padding:3px 10px !important;
+    border:1px solid rgb(141, 138, 138)
 }
 #search-input{
     display :none;
@@ -66,34 +64,6 @@ table{
 tr{
     cursor: pointer;
 }
-#internationalLicense-menu{
-    display: none;
-    flex-direction: column;
-    width: 230px !important;
-    position: fixed;
-    z-index: 10;
-    background: white;
-    border: 1px solid rgb(97, 94, 94);
-}
-#internationalLicense-menu > button{
-    border:0.1px solid rgb(235, 233, 233);
-    height: 40px !important;
-    width: 230px !important;
-    background: white;
-    cursor: pointer;
-    text-align: left;
-    padding: 0 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-#internationalLicense-menu > button:hover:not(:disabled){
-    background-color: rgb(233, 232, 232);
-}
-#internationalLicense-menu > button:disabled{
-    color: gray;
-    cursor: not-allowed;
-}
 button{
     background-color: white;
     cursor: pointer;
@@ -109,10 +79,9 @@ button{
     border:0px;
     min-width: 0px;
 }
-dialog{
+.internationalLicenses-container dialog{
     align-self: start;
     min-width: 50%;
-    max-width: 620px;
     width: 620px;
     display: none;
     flex-direction: column;
@@ -133,33 +102,39 @@ dialog{
     border:0px;
 }
 
-dialog{
-    z-index: 1100;
-    align-self:center;
-    border-color: rgb(185, 188, 190);
-    padding: 0px ; 
-    inset: 0;
-}
 #driver-international-license-info-dialog{
     padding-top: 20px;
     min-height: 480px;
 }
-button{
-    min-: 70px;
-}
 #license-history-dialog{
     padding:0px 10px !important;
 }
-#add-int-license-dialog{
+
+.int-licenses-imgs-container{
+    width: 130px;
+    position: relative;
 }
-#driver-international-license-info-dialog{
-    height: 400px !important;
-    min-height: 2px;
+#global-img{
+    position: absolute;
+    right: 0px;
+    top:22%
+}
+#internationalLicense-menu{
+    width: 250px !important;
+}
+.internationalLicenses-container h1{
+    margin:0px
 }
 </style>
 <body>
     <div class="internationalLicenses-container">
-        <h1>International Driving Licenses</h1>
+        <div class="header">
+            <div class="int-licenses-imgs-container">
+                <img src="images/Applications.png" width="110px" height="100px" style="margin-right: 0px !important;" alt="">
+                <img src="images/International 32.png" width="30px" height="30px" id="global-img" alt="">
+            </div>
+            <h1>International Driving Licenses</h1>
+        </div>
 
         <div class="actions">
             <label id="filter-by-input" for="filter-input">Filter By </label>
@@ -167,7 +142,9 @@ button{
                 <option value="" selected>None</option>
             </select>
             <input type="text" id="search-input" />
-            <button id="add-internationalLicense-btn">Add Int License</button>
+            <button id="add-internationalLicense-btn">
+                <img class="btns-imgs" src="images/New Application 64.png" alt="">
+            </button>
         </div>
 
         <div class="table-container">
@@ -185,9 +162,19 @@ button{
                 </thead>
                 <tbody>
                 </tbody>
-                <div id="internationalLicense-menu">
-                    <button id="menu-show-license-info">Show License Info</button>
-                    <button id="menu-show-license-history">Show Licenses History</button>
+                <div class="menu" id="internationalLicense-menu">
+                    <button id="menu-show-person-btn-int">
+                        <img class="btns-imgs" src="images/PersonDetails 32.png" alt="">
+                        <span>Show Person Details</span>
+                    </button>
+                    <button id="menu-show-license-info">
+                        <img class="btns-imgs" src="images/License View 32.png" alt="">
+                        <span>Show License Details</span>
+                    </button>
+                    <button id="menu-show-license-history">
+                        <img class="btns-imgs" src="images/PersonLicenseHistory 32.png" alt="">
+                        <span>Show Person Licenses History</span>
+                    </button>
                 </div>
             </table>
         </div>
@@ -195,6 +182,7 @@ button{
         <dialog id="add-int-license-dialog"></dialog>
         <dialog id="driver-international-license-info-dialog"></dialog>
         <dialog id="license-history-dialog"></dialog>
+        <dialog id="person-info-dialog"></dialog>
     </div>
 
     <button class="close-btn" id="close-international-licenses-page">x</button>
@@ -206,17 +194,19 @@ button{
 
     var url = "https://localhost:44359/api"
 
-    let internationalLicenseTable = document.getElementById("internationalLicense-table");
-    let addInternationalLicenseBtn = document.getElementById("add-internationalLicense-btn");
+    var internationalLicenseTable = document.getElementById("internationalLicense-table");
+    var addInternationalLicenseBtn = document.getElementById("add-internationalLicense-btn");
     var selectFilterInputIL = document.getElementById("filter-input");
     var searchInputIL = document.getElementById("search-input");
-    let internationalLicenseMenu = document.getElementById("internationalLicense-menu");
-    let addInternationalLicenseDialog = document.getElementById("add-int-license-dialog");
-    let driverInternationalLicenseInfoDialog = document.getElementById("driver-international-license-info-dialog");
+    var internationalLicenseMenu = document.getElementById("internationalLicense-menu");
+    var addInternationalLicenseDialog = document.getElementById("add-int-license-dialog");
+    var driverInternationalLicenseInfoDialog = document.getElementById("driver-international-license-info-dialog");
     var licenseHistoryDialogIL = document.getElementById("license-history-dialog");
+    var personDetailsDialogIL = document.getElementById("person-info-dialog");
 
-    let menuShowLicenseInfo = document.getElementById("menu-show-license-info");
-    let menuShowLicenseHistory = document.getElementById("menu-show-license-history");
+    var menuShowLicenseInfo = document.getElementById("menu-show-license-info");
+    var menuShowLicenseHistory = document.getElementById("menu-show-license-history");
+    var menuShowPersonDetails = document.getElementById("menu-show-person-btn-int");
 
     var selectOptions = ['InternationalLicenseID', 'DriverID', 'IssuedUsingLocalLicenseID']
 
@@ -364,8 +354,14 @@ button{
         }
 
         internationalLicenseMenu.style.display='flex'
-        internationalLicenseMenu.style.left = `${e.pageX}px`;
-        internationalLicenseMenu.style.top = `${e.pageY}-100px`;
+        internationalLicenseMenu.style.left = `${e.pageX+2}px`;
+        if(window.innerHeight -e.pageY <120){
+            console.log("yes")
+            internationalLicenseMenu.style.top = `${window.innerHeight-120}px`;
+        }
+        else{
+            internationalLicenseMenu.style.top = `${e.pageY}px`;
+        }
     }
 
     window.addEventListener('click',(e)=>{
@@ -433,9 +429,14 @@ button{
 
     searchInputIL.addEventListener('input',()=>{ searchInternationalLicenses() })
 
+    menuShowPersonDetails.addEventListener('click',()=>{
+        loadDialog(personDetailsDialogIL, 'person-forms/person-info.html', 'close-person-info-page')
+    })
+
     menuShowLicenseInfo.addEventListener('click',()=>{
         loadDialog(driverInternationalLicenseInfoDialog, 'license-forms/driver-international-license-info.html', 'close-international-license-info-page')
     })
+    
 
     menuShowLicenseHistory.addEventListener('click',()=>{
         loadDialog(licenseHistoryDialogIL, 'license-forms/license-history.html', 'close-license-history-page')
@@ -443,7 +444,5 @@ button{
 
     renderSelectOption()
     getAllInternationalLicenses()
-    //addInternationalLicenseBtn.click()
-
 </script>
 </html>

@@ -57,10 +57,9 @@
         justify-content: center;
         gap: 0px;
         border: 1px solid rgb(192, 186, 186);
-        padding: 12px 30px;
-        margin-left: 15px;
-        margin-right: 17px;
+        padding: 5px 10px;
         position: relative;
+        margin-top: 10px;
     }
 
     .release-info-container {
@@ -79,6 +78,13 @@
         font-weight: bold;
         color: black;
         flex-shrink: 0;
+    }
+
+    .input-imgs{
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
     }
 
     .release-title {
@@ -118,7 +124,7 @@
         cursor: not-allowed;
     }
 
-    .release-bottom-btns{
+    .release-license-container .btns-container{
         display: flex;
         gap: 10px;
         position: absolute;
@@ -133,36 +139,36 @@
         cursor: pointer;
     }
 
-    /* .release-dialogs{
-        align-self: start;
-        min-width: 50px !important;
-        max-width: 900px;
-        width: 620px;
-        display: none;
-        flex-direction: column;
-        border-radius: 20px;
-        gap:5px;
-        position: absolute;
-        border: 1px solid rgb(97, 94, 94);
-        z-index: 1100;
-        align-self:center;
-        border-color: rgb(185, 188, 190);
-        padding: 0px ;
-        inset: 0;
-        margin:auto;
-        display: flex;
-        min-height: 380px !important;
-    } */
     .release-license-container button{
         min-width: 70px;
     }
    
     #release-license-dialog , #release-detained-license-dialog{
         max-height: 100% !important;
-        height: 503px !important;
+        height: 513px !important;
         width: 650px !important;
         max-width: 100% !important;
         padding:20px 0px !important
+    }
+
+    #release-license-btn{
+        width: 92px;
+    }
+    #release-license-btn::before{
+        content: "";
+        display: inline-block;
+        width: 22px;
+        height: 22px;
+        background-image: url("../images/Release\ Detained\ License\ 32.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-right: 4px;
+        background-size: 100% 100%;
+    }
+    .release-license-container .btns-container{
+        right:10px;
+        bottom:10px
     }
 </style>
 <body>
@@ -177,34 +183,42 @@
 
             <div class="release-info-container">
                 <span class="release-info-label">Detain ID :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="release-detain-id">????</span>
             </div>
             <div class="release-info-container">
                 <span class="release-info-label">License ID :</span>
+                <img src="../images/License View 32.png" alt="" class="input-imgs" />
                 <span id="release-local-license-id">????</span>
             </div>
             <div class="release-info-container">
                 <span class="release-info-label">Detain Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="release-detain-date">????</span>
             </div>
             <div class="release-info-container">
                 <span class="release-info-label">Created By :</span>
+                <img src="../images/User 32 -2.png" alt="" class="input-imgs" />
                 <span id="release-created-by">????</span>
             </div>
             <div class="release-info-container">
                 <span class="release-info-label">Fine Fees :</span>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <span id="release-fine-fees">????</span>
             </div>
             <div class="release-info-container">
                 <span class="release-info-label">Application Fees :</span>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <span id="release-application-fees">????</span>
             </div>
             <div class="release-info-container">
                 <span class="release-info-label">Total Fees :</span>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <span id="release-total-fees">????</span>
             </div>
             <div class="release-info-container">
                 <span class="release-info-label">R.L Application ID :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="release-application-id">????</span>
             </div>
         </div>
@@ -213,9 +227,9 @@
             <div class="release-bottom-links">
                 <a href="" id="release-show-license-history-link" class="disabled">Show License History</a>
             </div>
-            <div class="release-bottom-btns">
-                <button id="close-release-license">Close</button>
-                <button id="release-license-btn">Release</button>
+            <div class="btns-container">
+                <button class="close-btns" id="close-release-license">Close</button>
+                <button class="issue-btns" id="release-license-btn">Release</button>
             </div>
         </div>
     </div>
@@ -406,11 +420,6 @@
             return;
         }
 
-        // if (currentDetainedLicense == null || currentDetainedLicense.DetainID == null) {
-        //     alert("detain info not loaded yet");
-        //     return;
-        // }
-
         const response = await fetch(`${url}/licenses/release?licenseID=${window.licenseID}`, {
             method: "POST",
             headers: {}
@@ -472,8 +481,6 @@
         loadLicenseHistoryDialog();
     });
 
-    window.personID=1025
-    loadLicenseHistoryDialog()
 
     loadSearchLicense();
 

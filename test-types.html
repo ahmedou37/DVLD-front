@@ -17,17 +17,14 @@
         padding: 10px;
         display: flex;
         flex-direction: column;
-        max-width: 700px;
-        height: 330px;
+        height: 100%;
         position: relative;
     }
-    h1 {
+    h1 ,h2{
         align-self: center;
-        margin: 30px;
-        color:rgb(212, 50, 50)
     }
     .testTypes-container .table-container{
-        height: 165px !important;
+        height: 145px !important;
         min-height: 0px !important;
         padding: 5px 20px;
         border: 0.5px solid rgb(182, 178, 178);
@@ -63,23 +60,26 @@
     #testType-menu{
         display: none;
         flex-direction: column;
-        width: 150px !important;
+        width: 200px !important;
         position: fixed;
-        z-index: 10;
-        background: white;
-        border: 1px solid rgb(97, 94, 94);
+        z-index: 10000;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.822) !important;
     }
-    #testType-menu > button{
+    #testType-menu button{
         border:0.1px solid rgb(235, 233, 233);
         height: 40px !important;
-        width: 150px !important;
-        background: white;
-        cursor: pointer;
-        text-align: left;
-        padding: 0 10px;
+        width: 100% !important;
+        font-size: 13px;
     }
-    #testType-menu > button:hover:not(:disabled){
-        background-color: rgb(233, 232, 232);
+    #testType-menu img{
+        height: 30px !important;
+    }
+    #testType-menu button:hover{
+        background-color: rgb(191, 210, 250);
+        border: 0.5px solid rgb(150, 182, 252);
+    }
+    #testType-menu span{
+        font-weight: 100;
     }
     #edit-testType-dialog{
         align-self:center;
@@ -98,7 +98,7 @@
         z-index: 1100;
         height: fit-content;
     }
-    #edit-testType-dialog h1{
+    #edit-testType-dialog h2{
         margin:10px 0px;
     }
     #edit-testType-dialog .field{
@@ -107,7 +107,7 @@
         gap: 10px;
     }
     #edit-testType-dialog .field label{
-        width: 110px;
+        width: 90px !important;
         font-weight: bold;
         padding-top: 3px;
     }
@@ -134,30 +134,89 @@
         margin-top: 8px;
     }
     th{
-        max-width:79px !important;
+        /* max-width:79px !important; */
         min-width:70px !important;
     }
     td{
         padding:3px 20px
     }
+    .testTypes-container .header{
+        display: flex;
+        height: 170px;
+        flex-direction: column;
+        justify-content:center;
+        align-items: center;
+        max-width: 100%;
+    }
+    .testTypes-container h1{
+        margin:10px 0px ;
+    }
+    .header h1{
+        margin: 0px!important;
+    }
+    .testTypes-container label{
+        width: 50px !important;
+    }
+    #test-types-dialog{
+        height: 400px !important;
+        width: 900px !important;
+    }
+    /* td{
+        white-space:nowrap;
+        max-width: 50px;
+        display: inline-block;
+    }
+    .description-rows{
+        font-weight: 100;
+        display: inline-block;
+        max-width: 350px;
+        overflow:hidden;
+    }
+    #description-header{
+        display: inline-block;
+        width: 400px !important;
+        background-color: rebeccapurple; 
+     } */
+    table {
+        table-layout: fixed;
+    }
+    .description-td {
+        overflow: hidden;
+        position: relative;
+    }
+    .description-rows {
+        overflow: hidden;
+        width:105% !important;
+        font-weight: 100;
+        display: inline-block;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
 </style>
 <body>
-    <div class="testTypes-container">
-        <h1>Manage Test Types</h1>
+    <div class="testTypes-container container">
+        <div class="header">
+            <img src="images/Schedule Test 512.png" width="130px" height="140px" alt="">
+            <h1>Manage Test Types</h1>
+        </div>
 
         <div class="table-container">
             <table id="testTypes-table" border="solid" cellspacing="0">
                 <thead>
                     <tr>
-                        <th>ID</th>
-                        <th>Title</th>
-                        <th>Fees</th>
+                        <th style="width: 60px;">ID</th>
+                        <th style="width: 180px;">Title</th>
+                        <th>Description</th>
+                        <th style="width: 70px;">Fees</th>
                     </tr>
                 </thead>
                 <tbody>
                 </tbody>
                 <div id="testType-menu">
-                    <button id="menu-edit-testType">Edit</button>
+                    <button id="menu-edit-testType">
+                        <img class="btns-imgs" src="images/edit 32.png" alt="">
+                        <span>Edit Test Type</span>
+                    </button>
                 </div>
             </table>
         </div>
@@ -166,27 +225,30 @@
             <h1>Update Test Type</h1>
             <div class="field">
                 <label>ID :</label>
-                <span id="edit-testType-id">????</span>
+                <span style="margin-left: 35px;" id="edit-testType-id">????</span>
             </div>
             <div class="field">
                 <label>Title :</label>
+                <img class="btns-imgs input-imgs" src="images/ApplicationTitle.png" alt="">
                 <input type="text" id="edit-testType-title" />
             </div>
             <div class="field">
                 <label>Description :</label>
+                <img class="btns-imgs input-imgs" src="images/ApplicationTitle.png" alt="">
                 <textarea id="edit-testType-description"></textarea>
             </div>
             <div class="field">
                 <label>Fees :</label>
+                <img class="btns-imgs input-imgs" src="images/money 32.png" alt="">
                 <input type="number" id="edit-testType-fees" />
             </div>
             <div class="btns">
-                <button id="close-edit-testType-dialog">Close</button>
-                <button id="save-edit-testType-btn">Save</button>
+                <button class="close-btns" id="close-edit-testType-dialog">Close</button>
+                <button class="save-btns" id="save-edit-testType-btn">Save</button>
             </div>
         </dialog>
 
-        <button id="close-test-types-page">Close</button>
+        <button class="close-btns" id="close-test-types-page">Close</button>
     </div>
 
 </body>
@@ -234,6 +296,9 @@
             row.innerHTML = `
             <td>${list[i].TestTypeID}</td>
             <td>${list[i].TestTypeTitle}</td>
+            <td class="description-td">
+                <span class="description-rows">${list[i].TestTypeDescription}</span>
+            </td>
             <td>${list[i].TestTypeFees} $</td>
             `;
 
@@ -291,7 +356,7 @@
         window.testTypeID = e.currentTarget.firstElementChild.textContent.trim();
 
         testTypeMenu.style.display = 'flex';
-        testTypeMenu.style.left = `${e.pageX}px`;
+        testTypeMenu.style.left = `${e.clientX}px`;
         testTypeMenu.style.top = `${e.pageY}px`;
     }
 

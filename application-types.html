@@ -18,19 +18,14 @@
         display: flex;
         flex-direction: column;
         max-width: 700px;
-        height: 390px;
+        height: 580px;
         position: relative;
-    }
-    h1 {
-        align-self: center;
-        margin: 30px;
-        color:rgb(212, 50, 50)
     }
     .table-container{
         height: 215px;
         padding: 5px 20px;
         border: 0.5px solid rgb(182, 178, 178);
-        margin : 10px 0px;
+        margin : 0px;
         margin-bottom: 0px;
     }
     table{
@@ -62,23 +57,26 @@
     #appType-menu{
         display: none;
         flex-direction: column;
-        width: 150px !important;
+        width: 200px !important;
         position: fixed;
-        z-index: 10;
-        background: white;
-        border: 1px solid rgb(97, 94, 94);
+        z-index: 10000;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.822) !important;
     }
-    #appType-menu > button{
+    #appType-menu button{
         border:0.1px solid rgb(235, 233, 233);
         height: 40px !important;
-        width: 150px !important;
-        background: white;
-        cursor: pointer;
-        text-align: left;
-        padding: 0 10px;
+        width: 100% !important;
+        font-size: 13px;
     }
-    #appType-menu > button:hover:not(:disabled){
-        background-color: rgb(233, 232, 232);
+    #appType-menu img{
+        height: 30px !important;
+    }
+    #appType-menu button:hover{
+        background-color: rgb(191, 210, 250);
+        border: 0.5px solid rgb(150, 182, 252);
+    }
+    #appType-menu span{
+        font-weight: 100;
     }
     #edit-appType-dialog{
         align-self:center;
@@ -129,10 +127,32 @@
     td{
         padding:3px 20px
     }
+    .appTypes-container .header{
+        display: flex;
+        height: 180px;
+        flex-direction: column;
+        justify-content:center;
+        align-items: center;
+        max-width: 100%;
+    }
+    .header h1{
+        margin:10px 0px 20px 0px!important;
+    }
+    #application-types-dialog{
+        max-height: 900px !important;
+        height: 500px !important;
+        padding: 0px !important;
+    }
+    .appTypes-container label{
+        width: 50px !important;
+    }
 </style>
 <body>
     <div class="appTypes-container">
-        <h1>Manage Application Types</h1>
+        <div class="header">
+            <img src="images/Application Types 512.png" width="130px" height="100px" alt="">
+            <h1>Manage Application Types</h1>
+        </div>
 
         <div class="table-container">
             <table id="appTypes-table" border="solid" cellspacing="0">
@@ -146,7 +166,10 @@
                 <tbody>
                 </tbody>
                 <div id="appType-menu">
-                    <button id="menu-edit-appType">Edit</button>
+                    <button id="menu-edit-appType">
+                        <img class="btns-imgs" src="images/edit 32.png" alt="">
+                        <span>Edit Application Type</span>
+                    </button>
                 </div>
             </table>
         </div>
@@ -155,23 +178,25 @@
             <h1>Update Application Type</h1>
             <div class="field">
                 <label>ID :</label>
-                <span id="edit-appType-id">????</span>
+                <span style="margin-left: 35px;" id="edit-appType-id">????</span>
             </div>
             <div class="field">
                 <label>Title :</label>
+                <img class="btns-imgs input-imgs" src="images/ApplicationTitle.png" alt="">
                 <input type="text" id="edit-appType-title" />
             </div>
             <div class="field">
                 <label>Fees :</label>
+                <img class="btns-imgs input-imgs" src="images/money 32.png" alt="">
                 <input type="number" id="edit-appType-fees" />
             </div>
             <div class="btns">
-                <button id="close-edit-appType-dialog">Close</button>
-                <button id="save-edit-appType-btn">Save</button>
+                <button class="close-btns" id="close-edit-appType-dialog">Close</button>
+                <button class="save-btns" id="save-edit-appType-btn">Save</button>
             </div>
         </dialog>
 
-        <button id="close-application-types-page">Close</button>
+        <button class="close-btns" id="close-application-types-page">Close</button>
     </div>
 
 </body>
@@ -274,7 +299,7 @@
         window.appTypeID = e.currentTarget.firstElementChild.textContent.trim();
 
         appTypeMenu.style.display = 'flex';
-        appTypeMenu.style.left = `${e.pageX}px`;
+        appTypeMenu.style.left = `${e.clientX}px`;
         appTypeMenu.style.top = `${e.pageY}px`;
     }
 
@@ -315,5 +340,6 @@
     saveEditAppTypeBtn.addEventListener('click',()=>{updateAppType()} );
 
     getAllAppTypes();
+
 </script>
 </html>

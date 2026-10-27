@@ -16,7 +16,7 @@
         position: relative;
         overflow-y: hidden;
         height: 100%;
-        gap: 5px;
+        gap: 0px;
     }
 
     .add-international-license-container #main-title{
@@ -25,7 +25,7 @@
         font-size: 25px;
         font-weight: bold;
         text-align: center;
-        margin-top: 20px;
+        margin-top: 14px;
     }
 
     .search-license-container{
@@ -61,14 +61,13 @@
         justify-content: center;
         gap: 0px;
         border: 1px solid rgb(192, 186, 186);
-        padding: 20px 30px;
-        margin-left: 15px;
-        margin-right: 17px;
+        padding:8px 10px;
         position: relative;
+        margin-top: 10px;
     }
 
     .app-info-container {
-        min-width: 50%;
+        min-width: 49%;
         display: flex;
         align-items: center;
         padding: 3px 0;
@@ -83,6 +82,13 @@
         font-weight: bold;
         color: black;
         flex-shrink: 0;
+    }
+
+    .input-imgs{
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
     }
 
     .title {
@@ -127,41 +133,8 @@
         gap: 10px;
         position: absolute;
         right: 27px;
-    }
-
-    button{
-        height: 30px;
-        min-width: 100px;
-        background-color: white;
-        border-color: rgb(87, 81, 81);
-        cursor: pointer;
-    }
-    
-    .add-il-dialogs{
-        align-self: start;
-        min-width: 50px !important;
-        max-width: 900px;
-        width: 620px;
-        display: none;
-        flex-direction: column;
-        border-radius: 20px;
-        gap:5px;
-        position: absolute;
-        border: 1px solid rgb(97, 94, 94);
-        z-index: 1100;
-        align-self:center;
-        border-color: rgb(185, 188, 190);
-        padding: 0px ; 
-        inset: 0;
-        margin:auto;
-        display: flex;
-        min-height: 380px !important;
-    }
-    #driver-license-info-dialog{
-        padding-top: 20px;
-        min-height: 480px;
-        width:10px !important;
-    }
+    }   
+   
     button{
         min-width: 70px;
     }
@@ -169,14 +142,37 @@
         padding:0px  !important;
         width:725px !important;
     }
-    #international-license-info-dialog{
-        padding:17px 0px ;
-    }
+  
     #add-int-license-dialog {
         max-height: 100% !important;
-        height: 550px !important;
-        width: 650px ;
+        height: 597px !important;
+        width: 570px !important;
+        padding:0px 10px !important;
+        max-width: 2000px;
+        top:1px !important;
         position: fixed;
+    }
+    .add-international-license-container #driver-license-header{
+        display: none !important;
+    }
+    #add-international-license-btn::before{
+        content: "";
+        display: inline-block;
+        width: 22px;
+        height: 22px;
+        background-image: url("images/International 32.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-right: 4px;
+        background-size: 100% 100%; 
+    }
+    #add-international-license-btn{
+        width: 92px; 
+    }
+    .add-international-license-container .btns-container{
+        right:10px;
+        bottom:8px
     }
 </style>    
 <body>
@@ -191,34 +187,42 @@
 
             <div class="app-info-container">
                 <span class="app-info-label">I.L Application ID :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="il-application-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">I.L License ID :</span>
+                <img src="../images/International 32.png" alt="" class="input-imgs" />
                 <span id="il-license-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Application Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="application-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">License ID :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="local-license-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Issue Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="issue-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Expiration Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="expiration-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Fees :</span>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <span id="fees">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Created By :</span>
+                <img src="../images/User 32 -2.png" alt="" class="input-imgs" />
                 <span id="created-by">????</span>
             </div>
         </div>
@@ -228,8 +232,8 @@
                 <a href="" id="show-license-history-link" class="disabled">Show License History</a>
                 <a href="" id="show-international-license-link" class="disabled">Show Int License</a>
             </div>
-            <div class="bottom-btns">
-                <button id="close-add-international-license">Close</button>
+            <div class="btns-container">
+                <button class="close-btns" id="close-add-international-license">Close</button>
                 <button id="add-international-license-btn">Issue</button>
             </div>
         </div>
@@ -386,7 +390,7 @@
             alert("Person Has Already an active International License");
             return;
         }
-
+        
         const response = await fetch(`${url}/licenses/internationals?licenseID=${window.licenseID}`,{
             method:"POST",
             headers:{
@@ -397,6 +401,7 @@
             console.log("something with adding international license request");
             return;
         }
+        alert("International License Added to Driver !");
 
         const result = await response.json();
         console.log(result);
@@ -475,6 +480,5 @@
 
     initApplicationInfo();
     loadSearchLicense();
-
 </script>
 </html>

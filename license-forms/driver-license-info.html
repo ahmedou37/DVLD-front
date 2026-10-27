@@ -14,9 +14,7 @@
         min-width:100px !important;
         align-self: center;
         padding: 0px;
-        position: relative !important;
         max-height: 10%;
-        height: 230px;
     }
 
     h2{
@@ -32,9 +30,7 @@
         flex-wrap: wrap;
         justify-content: center;
         border: 1px solid rgb(192, 186, 186);
-        padding: 12px 30px;
-        margin-left: 15px;
-        margin-right: 17px;
+        padding: 8px 0px;
         position: relative;
     }
 
@@ -54,13 +50,19 @@
         display: flex;
         align-items: center;
         font-weight: bold;
-        padding: 0;
+        padding: 0px 10px;
         margin:0;
-        margin:3px 0px;
+        height: 25px;
+    }
+    .driver-license-info-container span{
+        font-weight: 10 !important;
+    }
+    .driver-license-info-container > :first-child{
+        font-weight: 550 !important;
     }
 
     .full-driver-license-info-container{
-        width: 92%;
+        width: 95%;
         display: flex;
         align-items: center;
         font-weight: bold;
@@ -82,20 +84,39 @@
         color: #1e1e1e;
     }
 
+    .input-imgs{
+        height: 23px;
+        margin-right: 4px;
+    }
+
     #close-driver-license-info-page{
-        margin-left: 84.5%;
-        display: block;
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
         min-height: 30px !important;
     }
     #driver-license-info-dialog{
         min-height: 10px ;
-        padding:20px 0px !important;
-        height: 300px !important;
+        padding:5px 10px !important;
+        height: 465px !important;
+        width: 620px !important;
+        max-width: 1000px;
+    }
+  
+    #driver-license-header{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .driver-license-info-container span{
+        max-width: 130px ;
     }
 </style>
 <body>
     <div class="license-driver-container">
         <div class="head" id="driver-license-header">
+            <img src="../images/LicenseView 400.png" height="100px" width="100px" alt="">
             <h2>Driver License Info</h2>
         </div>
 
@@ -104,59 +125,72 @@
 
             <div class="full-driver-license-info-container">
                 <span class="info-label">Class :</span>
+                <img class="btns-imgs input-imgs" src="../images/License Type 32.png" alt="">
                 <span id="license-class">????</span>
             </div>
             <div class="full-driver-license-info-container">
                 <span class="info-label">Name :</span>
-                <span id="license-info-person-name">????</span>
+                <img class="btns-imgs input-imgs" src="../images/Person 32.png" alt="">
+                <span style="color: rgb(160, 16, 16);" id="license-info-person-name">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">License ID :</span>
+                <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
                 <span id="license-id">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">Is Active :</span>
+                <img class="btns-imgs input-imgs" src="../images/Question 32.png" alt="">
                 <span id="is-active">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">National No :</span>
+                <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
                 <span id="national-no">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">Date Of Birth :</span>
+                <img class="btns-imgs input-imgs" src="../images/Calendar 32.png" alt="">
                 <span id="date-of-birth">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">Gender :</span>
+                <img id="gendor-img-LI" class="btns-imgs input-imgs" src="../images/Man 32.png" alt="">
                 <span id="gendor">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">Driver ID :</span>
+                <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
                 <span id="driver-id">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">Issue Date :</span>
+                <img class="btns-imgs input-imgs" src="../images/Calendar 32.png" alt="">
                 <span id="issue-date">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">Expiration Date :</span>
+                <img class="btns-imgs input-imgs" src="../images/Calendar 32.png" alt="">
                 <span id="license-info-expiration-date">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">Issue Reason :</span>
+                <img class="btns-imgs input-imgs" src="../images/Notes 32.png" alt="">
                 <span id="issue-reason">????</span>
             </div>
             <div class="driver-license-info-container">
                 <span class="info-label">Is Detained :</span>
+                <img class="btns-imgs input-imgs" src="../images/Question 32.png" alt="">
                 <span id="license-info-is-detained">????</span>
             </div>
             <div class="full-driver-license-info-container">
                 <span class="info-label">Notes :</span>
+                <img class="btns-imgs input-imgs" src="../images/Notes 32.png" alt="">
                 <span id="notes">????</span>
             </div>
         </div>
 
-        <button id="close-driver-license-info-page">close</button>
+        <button id="close-driver-license-info-page" class="close-btns">close</button>
     </div>
 </body>
 
@@ -178,6 +212,8 @@
     var isDetained = document.getElementById('license-info-is-detained')
     var notes = document.getElementById('notes')
     var closeDriverLicenseInfoPage = document.getElementById('close-driver-license-info-page')
+    var gendorImg = document.getElementById('gendor-img-LI')
+
 
     var url = "https://localhost:44359/api"
 
@@ -293,8 +329,8 @@
 
         if(license.IssueReason === 1) issueReason.textContent = "First time"
         else if(license.IssueReason === 2) issueReason.textContent = "Renew License"
-        else if(license.IssueReason === 3) issueReason.textContent = "Replacement for Damage"
-        else if(license.IssueReason === 4) issueReason.textContent = "Replacement for Lost"
+        else if(license.IssueReason === 3) issueReason.textContent = "Damage License"
+        else if(license.IssueReason === 4) issueReason.textContent = "Lost License"
 
         getLicenseClass(license.LicenseClass)
     }
@@ -303,12 +339,15 @@
         personName.textContent = person.FirstName + " " + person.LastName
         nationalNo.textContent = person.NationalNo
         dateOfBirth.textContent = person.DateOfBirth.split('T')[0]
-        gendor.textContent = person.Gendor === 0 ? 'Male' : 'Female'
+        if(person.Gendor==1){
+            gendor.textContent='Female'
+            gendorImg.src='../images/Woman 32.png'
+            console.log(gendorImg)    
+        }else{
+            gendor.textContent='Male'
+        }
     }
 
-    closeDriverLicenseInfoPage.addEventListener('click',()=>{
-        // close logic
-    })
 
     getLicense()
 </script>

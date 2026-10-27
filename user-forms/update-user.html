@@ -10,16 +10,17 @@
         display: flex;
         gap:0px;
         flex-direction: column;
-        max-width: 920px;
-        width:100%;
+        width: 100%;
         align-self: center;
         padding:15px;
+        max-width: 100%;
         height: 90%;
+        padding-top: 0px;
     }
     .buttons-container{
         display: flex;
+        margin: 0px;
     } 
-    
 
     .invalid-input{
         background-color: red;
@@ -41,10 +42,13 @@
         height: 25px;
         border-bottom: none;
     }
+
     .update-user-main{
-        border: 1px solid rgb(196, 186, 186);
-        min-height: 100%;
+        margin:0px;
+        min-height: 275px !important;
+        padding: 0px !important;
         position: relative;
+        border: 1px solid rgb(196, 186, 186);
     }
 
     .user-input-container{
@@ -53,23 +57,19 @@
         gap: 10px;
     }
     label{
+        display: inline-block;
         width: 130px !important;
     }
 
-    
-    .update-person-main{
-        margin:0px
-    }
-
     #update-user-next-btn{
-        margin-left: 84%;
-        margin-bottom: 10px;
-        display: none ;
+        position: absolute;
+        right: 10px;
+        bottom:10px;
     }
     .down-buttons{
-        right:10px ;
-        bottom: 10px;
-        position: absolute;
+        right: 20px  !important;
+        bottom: 10px !important;
+        position: absolute !important;
         display: flex;
         gap: 5px;
     }
@@ -79,31 +79,48 @@
         flex-direction: column;
         padding: 30px;
         height: 100%;
-        position: relative;
+        position:initial !important;
     }
-    
-    #add-user-btn{
+    #update-user-btn{
         width: 90px;
     }
 
-    #update-user-login-info{
-        display: flex;
+    .info{
+        font-size:13px;
+        margin-top : 0px;
+    }
+    h1{
+        align-self: center;
+        margin: 30px auto;
+    }
+    .head h2{
+        margin :  10px 35% 20px 35% ;
+        font-size: 25px;
+    }
+    .update-user-containerr .btns-container{
+        right: 20px;
+    }
+    #update-user-dialog{
+        height: 390px !important;
     }
 </style>
 <body >
     <div class="update-user-containerr">
+        <div class="head">
+            <h2>Update User</h2>
+        </div>
         <div class="buttons-container">
             <button class="upper-btns" id="person-info-btn">person-info</button>
             <button class="upper-btns" id="login-info-btn">login-info</button>
         </div>
         <div class="update-user-main">
             <div id="update-user-person-info"></div>
-            <button id="update-user-next-btn">next</button>
+            <button class="next-btns" id="update-user-next-btn">Next</button>
             <div id="update-user-login-info"></div>
-            <div class="down-buttons">
-                <button class="close-btns" id="close-update-user-page">close</button>
-                <button class="save-btns"  id="update-user-btn" >Save</button>
-            </div>
+        </div>
+        <div class="btns-container">
+            <button class="close-btns" id="close-update-user-page">close</button>
+            <button class="save-btns" id="update-user-btn">Save</button>
         </div>
     </div>
 </body>
@@ -116,6 +133,8 @@
     var loginInfoBtn = document.getElementById("login-info-btn")
     var updateUserBtn = document.getElementById("update-user-btn")
     var nextBtn = document.getElementById("update-user-next-btn")
+    var updatedUserID = document.getElementById("updated-user-id")
+
     
     var searchDisable ;
 
@@ -138,12 +157,26 @@
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
 
-        nextBtn.style.display='none'
+        // Show the Next button (like add-user does)
+        nextBtn.style.display = 'flex';
+    }
+
+    // Same logic as add-user's checkPersonID
+    function checkPersonID(){
+        var personID = document.getElementById('person-id');
+
+        console.log(personID);
+        if(!personID || personID.textContent==="0" || personID.textContent==="????" || personID.textContent===""){
+            alert("please enter valide person info");
+            return false;
+        }
+        window.personID = personID.textContent;
+        return true;
     }
 
     async function addLoginInfo() {
         
-        const response = await fetch('user-forms/filled-login-input.html');
+        const response = await fetch('user-forms/user-inputs.html');
         const html = await response.text();
         loginInfo.innerHTML = html;
         
@@ -183,9 +216,6 @@
 
     async function updateUser() {
 
-       // var userNameInput = document.getElementById('user-name-input')
-       // var isActiveInput = document.getElementById('is-active-input')
-
        isActive = isActiveInput.checked
         const response = await fetch(`https://localhost:44359/api/users/${window.userID}`,{
             method:"PUT",
@@ -204,6 +234,16 @@
         console.log("data ",data)
     }
 
+    // Next button behaves like add-user: validate person info, then switch to login-info
+    nextBtn.addEventListener('click', ()=>{
+        if(checkPersonID()){
+            searchPerson.style.display='none'
+            loginInfo.style.display='flex'
+            nextBtn.style.display='none'
+            loginInfoBtn.disabled = false
+            addLoginInfo()
+        }
+    })
 
     loginInfoBtn.addEventListener('click',()=>{
         searchPerson.style.display='none'
@@ -214,12 +254,11 @@
     searchPersonBtn.addEventListener('click',()=>{
         loginInfo.style.display='none'
         searchPerson.style.display='block'
-        nextBtn.style.display='block'
+        nextBtn.style.display='flex'
         searchPersonF()
     })
 
-    
-
+    updatedUserID =window.userID
     updateUserBtn.addEventListener('click',()=>{updateUser()})
 
     searchPersonF()

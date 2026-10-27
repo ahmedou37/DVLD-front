@@ -167,7 +167,8 @@
         const data = await response.json();
  
         if(!data||data==='false'){
-            invalidPasswordNote.style.display='inline'
+            //invalidPasswordNote.style.display='inline'
+            alert('username or password invalide !')
         }
         else{
             if(rememberMeInput.checked){
@@ -178,7 +179,7 @@
                 localStorage.setItem('username',"")
                 localStorage.setItem('password',"")   
             }
-            loginPage.style.display='none'
+           // loginPage.style.display='none'
             window.location.href ="main.html" 
         }
         console.log("data ",data)

@@ -21,7 +21,7 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 20px;
+        gap: 10px;
         border: 1px solid rgb(192, 186, 186);
         padding: 10px 30px;
         margin-left: 15px;
@@ -42,7 +42,7 @@
     }
 
     #schedule-test-title {
-        color: rgb(231, 11, 11);
+        color: rgb(136, 12, 12);
         margin: 5px 25%;
         font-size: 25px;
         font-weight: bold;
@@ -52,44 +52,41 @@
 
     #retake-test-title {
         display: none;
-        color: rgb(231, 11, 11);
     }
 
-    /* ----- info rows: each takes full width, label & value aligned ----- */
     .info-container {
-        width: 100%;               /* full width of parent */
+        width: 100%;
         display: flex;
         align-items: center;
-        padding: 3px 0;            /* slight vertical breathing */
+        padding: 3px 0;
         font-weight: bold;
-        font-size: 16px;           /* strong, like date input */
+        font-size: 16px;
         color: #1e1e1e;
     }
 
-    /* labels inside info-container (used for date) */
     .info-container label {
         display: inline-block;
-        width: 90px;               /* same as date label width */
+        width: 90px;
         color: black;
         font-weight: bold;
         flex-shrink: 0;
     }
 
-    /* direct text before span in info-container (e.g. "LocalApp ID :") */
-    .info-container > :first-child:not(label) {
-        /* this covers text nodes, but we'll wrap them in spans for reliability */
-    }
-
-    /* we will wrap all pre-span text into a .info-label for consistency */
     .info-label {
         display: inline-block;
-        width: 90px;               /* fixed width so all values align */
+        width: 120px;
         font-weight: bold;
         color: black;
         flex-shrink: 0;
     }
 
-    /* date input alignment */
+    .input-imgs {
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+
     input[type="date"] {
         width: 170px;
         font-family: sans-serif;
@@ -100,13 +97,11 @@
         background: white;
     }
 
-    /* span values after labels */
     .info-container span:not(.info-label) {
         font-weight: bold;
         color: #1e1e1e;
     }
 
-    /* retake block */
     .retake-test-info {
         display: flex;
         flex-wrap: wrap;
@@ -148,18 +143,17 @@
 
     .retake-test-info .info-container {
         min-width: 45%;
-        width: auto;               /* let retake keep its own layout */
+        width: auto;
         font-weight: bold;
         display: flex;
         align-items: center;
     }
 
     .retake-test-info .info-container .info-label {
-        width: auto;               /* different labels here, no fixed width */
+        width: auto;
         margin-right: 6px;
     }
 
-    /* buttons */
     .schedule-test-btns-container {
         display: flex;
         justify-content: flex-end;
@@ -176,104 +170,124 @@
         cursor: pointer;
     }
 
-    /* additional small tweak: make date label width a bit smaller than 90px */
     .info-container label[for="schedule-test-appointment-date"] {
-        width: 120px;               /* slightly smaller, still aligned with other labels */
+        width: 120px;
     }
 
-    /* but we want the other labels (wrapped) to match that width? 
-       we keep them at 70px too for perfect alignment */
     .info-label {
-        width: 120px;               /* match date label */
+       
     }
 
-    /* ensure the info-container text is parallel */
     .info-container {
-        gap: 0;                    /* no extra gap, rely on label width */
+        gap: 0;
     }
 
-    /* optional: make the first info row (LocalApp ID) look identical */
     .info-container .info-label + span {
         font-weight: bold;
     }
 
-    /* retake info uses different widths */
     .retake-test-info .info-label {
         width: auto;
         margin-right: 8px;
     }
     #schedule-test-dialog{
         max-height: 1000px !important;
-        height: 510px !important;
+        height: 575px !important;
         margin-top: -0px;
         padding:0px !important;
+        position: fixed;
+    }
+  
+    #test-type-title{
+        font-weight: 10 !important;
     }
 </style>
 <body>
     <div class="schedule-test-container">
-        <!-- schedule test info block -->
         <div class="schedule-test-info">
+            <div class="header">
+            <img id="schedule-test-img" src="../images/Vision 512.png" height="70px" width="80px" alt="">
             <div class="title"> <span id="test-type-title">vision</span> info </div>
-            <div id="schedule-test-title">Schedule <span id="retake-test-title">Retake</span> Test</div>
+        </div>
+            <h2 id="schedule-test-title">Schedule <span id="retake-test-title">Retake</span> Test</h2>
 
-            <!-- Each info-container is full width, label + span aligned -->
             <div class="info-container">
                 <span class="info-label">LocalApp ID :</span>
+                    <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="schedule-test-localApp-id">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">D. Class :</span>
+                <span class="info-label">     
+                    D. Class :
+                </span>
+                    <img src="../images/License Type 32.png" alt="" class="input-imgs" />
                 <span id="schedule-test-license-class">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">Name :</span>
+                <span class="info-label">
+                    Name :
+                </span> 
+                    <img src="../images/Person 32.png" class="input-imgs" />
                 <span id="schedule-test-person-name">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">Trial :</span>
+                <span class="info-label">
+                    Trial :
+                </span>
+                    <img src="../images/Count 32.png" class="input-imgs" />
                 <span id="schedule-test-trial">????</span>
             </div>
 
-            <!-- date input: label has same width as .info-label (70px) -->
             <div class="info-container">
-                <label for="schedule-test-appointment-date" class="info-label">Date :</label>
+                <label for="schedule-test-appointment-date" class="info-label">
+                    Date :
+                </label>
+                    <img src="../images/Calendar 32.png" class="input-imgs" />
                 <input type="date" id="schedule-test-appointment-date" />
             </div>
 
             <div class="info-container">
-                <span class="info-label">Fees :</span>
+                <span class="info-label">
+                    Fees :
+                </span>
+                    <img src="../images/money 32.png" class="input-imgs" />
                 <span id="schdule-test-fees">????</span>
             </div>
         </div>
 
-        <!-- retake block (unchanged structure, but we add .info-label for consistency) -->
         <div class="retake-test-info disabled" id="retake-test-info">
             <div class="title"> Retake Test Inf</div>
             <div class="info-container">
-                <span class="info-label">R.App Fees:</span>
-                <span class="retake-test-values" id="schedule-test-retake-app-fees">0</span>
+                <span class="info-label">
+                    R.App Fees:
+                </span>      
+                    <img src="../images/money 32.png" class="input-imgs" />
+                    <span class="retake-test-values" id="schedule-test-retake-app-fees">0</span>
             </div>
             <div class="info-container">
-                <span class="info-label">Total Fees :</span>
+                <span class="info-label">
+                    Total Fees :
+                </span>
+                <img src="../images/money 32.png" class="input-imgs" />            
                 <span class="retake-test-values" id="schedule-test-total-fees">????</span>
             </div>
             <div class="info-container">
-                <span class="info-label">R.App ID :</span>
+                <span class="info-label">  
+                    R.App ID :
+                </span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span class="retake-test-values" id="schedule-test-retake-app-id">N/A</span>
             </div>
         </div>
 
         <div class="schedule-test-btns-container">
-            <button id="close-schedule-test-page">close</button>
-            <button id="save-schedule-test-btn">Save</button>
+            <button class="close-btns" id="close-schedule-test-page">close</button>
+            <button class="save-btns" id="save-schedule-test-btn">Save</button>
         </div>
     </div>
 
     <script>
         window.isRetakeTest = window.isRetakeTest || false;
-       // window.testTypeID = window.testTypeID || 1;
-       // window.personID = window.personID || 1;
-       // window.testAppointmentID = window.testAppointmentID || 136;
         window.saveType = window.saveType|| 1 ;
 
         var url = "https://localhost:44359/api"
@@ -292,6 +306,7 @@
         var retakeAppId = document.getElementById('schedule-test-retake-app-id')
         var closeScheduleTestPage = document.getElementById('close-schedule-test-page')
         var saveScheduleTestBtn = document.getElementById('save-schedule-test-btn')
+        var scheduleImgTitle = document.getElementById('schedule-test-img')
 
 
         async function getTestAppointment(){
@@ -320,8 +335,6 @@
             console.log(appointment)
 
             window.localDLAppID = appointment.LocalDrivingLicenseApplicationID
-            // window.testTypeID = appointment.TestTypeID
-           // window.personID = appointment.CreatedByUserId
 
             localAppId.textContent = appointment.LocalDrivingLicenseApplicationID
             appointmentDate.value = appointment.AppointmentDate.split('T')[0]
@@ -442,10 +455,13 @@
         function setTestTypeTitle() {
             if (window.testTypeID === 1) {
                 testTypeTitle.textContent = "vision"
+                scheduleImgTitle.src='../images/Vision 512.png'
             } else if (window.testTypeID === 2) {
                 testTypeTitle.textContent = "written"
+                scheduleImgTitle.src='../images/Written Test 512.png'
             } else if (window.testTypeID === 3) {
                 testTypeTitle.textContent = "street"
+                scheduleImgTitle.src='../images/driving-test 512.png'
             }
         }
 
@@ -535,7 +551,6 @@
         })
 
         closeScheduleTestPage.addEventListener('click', () => {
-            // close logic
         })
 
         if(window.testAppointmentID!=null &&window.testAppointmentID >1){

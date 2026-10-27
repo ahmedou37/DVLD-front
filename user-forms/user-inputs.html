@@ -6,18 +6,19 @@
     <title>Document</title>
 </head>
 <style>
-    .container{
+    .user-inputs-container{
         display: flex;
         flex-direction: column;
         gap: 10px;
     }
     #is-active-input{
-        margin-right: auto;
+        margin-left: 165px;
     }
 
     .input-container{
         display: flex;
         gap: 5px;
+        align-items: center;
     }
     .invalid-note{
         background-color : red;
@@ -27,35 +28,45 @@
         color: white;
         display: none;
     }   
+    .user-inputs-container label{
+        width: 80px;
+    }
+    .user-inputs-container .input-imgs{
+        max-height: 25px !important;
+    }
 </style>
 <body>
-    <div class="container">
+    <div class="user-inputs-container">
         <div class="input-container">    
-            <label for="user-id-input" >UserID </label> 
-            <span class="info-container" id="user-id-input" style="margin-left: 10px;"></span>
+            <label for="user-id-input" >UserID</label> 
+            <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
+            <span class="info-container" id="user-id-input" style="margin-left: 4px;">????</span>
         </div>
         <div class="input-container">    
             <label for="user-name-input" >User Name </label> 
+            <img class="btns-imgs input-imgs" src="../images/Person 32.png" alt="">
             <input class="info-container" id="user-name-input"/>
         </div>
         <div class="input-container">    
             <label for="password-input" > Password </label> 
+            <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
             <input type="password" class="info-container" id="password-input"/>
         </div>
         <div class="input-container">    
             <label for="confirm-password-input" >Confirm Password </label> 
+            <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
             <input type="password" class="info-container" id="confirm-password-input"/>
             <span class="invalid-note" id="invalid-password-note">!</span>
         </div>
         <div class="input-container">  
-            <label for="is-active-input" >is Active </label> 
             <input type="checkbox" value="true" class="info-container" id="is-active-input"/>
+            <label for="is-active-input" >Is Active </label> 
         </div>
     </div>
 </body>
 
 <script>
-        var UserID = window.userID || 1;
+        var UserID = window.userID;
 
         var userNameInput = document.getElementById('user-name-input')
         var updatedUserID = document.getElementById('user-id-input')
@@ -66,28 +77,26 @@
 
         var url = "https://localhost:44359/api"
 
-        async function getUserID(){
+        async function loadUserByID(){
             const response = await fetch(`${url}/users/${UserID}`,{
                 method:"GET",
-                headers:{
-                    
+                headers:{       
                 }
-      })
+            })
 
-        if(!response.ok){
-            console.log("something with getting users request")
+            if(!response.ok){
+                console.log("something with getting users request")
+            }
+
+
+        const User = await response.json();
+
+        console.log(User)
+        renderUser(User)
+
         }
 
-
-       const User = await response.json();
-
-       console.log(User)
-       renderUser(User)
-
-    }
-
-    function renderUser(User){
-        
+    function renderUser(User){   
         updatedUserID.textContent=User.UserId
         userNameInput.value=User.UserName
         passwordInput.value=User.Password
@@ -96,8 +105,12 @@
     }
 
 
+    console.log("hiiiiiiii")
 
-    getUserID()
+    if(window.userID && window.userID>0){
+        loadUserByID()
+    } 
+    console.log("hiiiiiii")
 
 </script>
 </html>

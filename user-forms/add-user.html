@@ -57,7 +57,8 @@
     }
     .add-user-main{
         margin:0px;
-        min-height: 300px !important;
+        min-height: 275px !important;
+        padding: 0px !important;
         position: relative;
         border: 1px solid rgb(196, 186, 186);
     }
@@ -66,7 +67,6 @@
         position: absolute;
         right: 10px;
         bottom:10px;
-        display: block;
     }
     .add-user-down-buttons{
         right: 20px  !important;
@@ -74,7 +74,7 @@
         position: absolute !important;
     }
 
-    #login-info{
+    #add-user-login-info{
         display: none;
         flex-direction: column;
         padding: 30px;
@@ -100,25 +100,29 @@
         font-size:13px;
         margin-top : 0px;
     }
-    h1{
-        align-self: center;
-        margin: 30px auto;
-        color:red !important
-    }
-    .head h2{
+
+    .add-user-containerr .head h2{
         color: rgb(231, 11, 11);
-        margin :  10px 35% ;
+        margin :  10px 35% 20px 35%;
         font-size: 25px;
     }
     .add-user-person-id{
         margin-bottom: 15px;
+    }
+    .add-user-containerr .btns-container{
+        right: 20px !important;
+    }
+    #add-user-dialog{
+        height: 390px !important;
+    }
+    .add-user-container .input-imgs{
+        max-height: 25px !important;
     }
 </style>
 <body>
     <div class="add-user-containerr">
         <div class="head">
             <h2>Add New User</h2>
-            <div class="add-user-person-id"> UserID : <span id="added-user-id">N/A</span></div>
         </div>
         <div class="buttons-container">
             <button class="upper-btns" id="person-info-btn">person-info</button>
@@ -126,19 +130,22 @@
         </div>
         <div class="add-user-main">
             <div id="search-person"></div>     
-            <button id="add-user-next-btn">next</button>
-            <div id="login-info">
-                <div class="user-input-container">
+            <button class="next-btns" id="add-user-next-btn">Next</button>
+            <div id="add-user-login-info">
+                <!-- <div class="user-input-container">
                     <div class="input-container">
                         <label for="username-input">Username </label>
+                        <img class="btns-imgs input-imgs" src="../images/Person 32.png" alt="">
                         <input name="UserName" id="add-user-username-input" autofocus />
                     </div>
                     <div class="add-user-input-container">
                         <label for="password-input" style="margin-right : 2px;">Password  </label>
+                        <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
                         <input name="Password" id="add-user-password-input" type="password" />
                     </div>
                     <div class="add-user-input-container">
                         <label for="confirm-password-input" style="margin-right : 2px;">Confirm Password  </label>
+                        <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
                         <input  id="add-user-confirm-password-input" type="password" />
                         <span class="add-user-invalid-note" id="add-user-invalid-confirm-password-note" >!</span>
                     </div>
@@ -146,15 +153,14 @@
                         <label for=""></label>
                         <input  id="add-user-is-active-input" type="checkbox" checked/>
                         <label for="add-user-is-active-input" style="margin-top : 4px;">Is Active  </label>
-                    </div>
+                    </div> -->
                 </div>
 
-                <div class="add-user-down-buttons"> 
-                    <button  id="close-add-user-page">close</button>
-                    <button disabled id="add-user-btn" >Add User</button>
-                </div>
             </div>
-        </div>      
+        <div class="btns-container"> 
+            <button class="close-btns" id="close-add-user-page">close</button>
+            <button class="save-btns" disabled id="add-user-btn" >Save</button>
+        </div>
     </div>  
 </body>
 
@@ -162,17 +168,11 @@
     window.personID=0;
     
     var searchPerson = document.getElementById("search-person")
-    var loginInfo = document.getElementById("login-info")
+    var loginInfo = document.getElementById("add-user-login-info")
     var searchPersonBtn = document.getElementById("person-info-btn")
     var loginInfoBtn = document.getElementById("login-info-btn")
     var addUserBtn = document.getElementById("add-user-btn")
     var nextBtn = document.getElementById("add-user-next-btn")
-    var passwordInput = document.getElementById("add-user-password-input")
-    var confirmPasswordInput = document.getElementById("add-user-confirm-password-input")
-    var usernameInput = document.getElementById("add-user-username-input")
-    var isActiveInput = document.getElementById("add-user-is-active-input")
-    var invalidConfirmPasswordNote = document.getElementById("add-user-invalid-confirm-password-note")
-    var addedUserID = document.getElementById("added-user-id")
 
     
     var url = "https://localhost:44359/api/users"
@@ -195,7 +195,7 @@
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
-        document.getElementById("add-user-next-btn").style.display='inline-block'
+        document.getElementById("add-user-next-btn").style.display='flex'
     }
 
 
@@ -204,7 +204,7 @@
 
         console.log(personID)
         if(!personID || personID.textContent==="0"|| personID.textContent==="????" || personID.textContent===""){
-            alert("no person not found with that id ")
+            alert("please enter valide person info")
             return false;
         }
         window.personID=personID.textContent;
@@ -228,11 +228,11 @@
   //  }
 
     function checkLoginInput(){
-        if(!usernameInput.value ||usernameInput.value ==""){
-            usernameInput.classList.add('invalid-input')
+        if(!userNameInput.value ||userNameInput.value ==""){
+            userNameInput.classList.add('invalid-input')
             return false
         }
-        usernameInput.classList.remove('invalid-input')
+        userNameInput.classList.remove('invalid-input')
         if(!passwordInput.value ||passwordInput.value ==""){
             passwordInput.classList.add('invalid-input')
             return false
@@ -253,7 +253,7 @@
             addUserBtn.disabled=true
         }else{
             invalidConfirmPasswordNote.style.display="none"
-            if(usernameInput.value!==''){
+            if(userNameInput.value!==''){
                 addUserBtn.disabled=false 
             }
         }
@@ -265,8 +265,8 @@
         const response = await fetch(`https://localhost:44359/api/users`,{
             method:"POST",
             body: JSON.stringify({
-                PersonID : personID , 
-                UserName : usernameInput.value ,
+                PersonID : window.personID , 
+                UserName : userNameInput.value ,
                 Password : passwordInput.value , 
                 IsActive : isActiveInput.value ,
             }),
@@ -281,61 +281,85 @@
         }
         const data = await response.json();
  
-        addedUserID.textContent=data
+        document.getElementById('user-id-input').textContent=data
         console.log("data ",data)
     }
 
+    async function addLoginInfo() {
+        window.userID=0
+        
+        const response = await fetch('../user-forms/user-inputs.html');
+        const html = await response.text();
+        loginInfo.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#add-user-login-info script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+            Array.from(oldScript.attributes).forEach(attr => {
+                newScript.setAttribute(attr.name, attr.value);
+            });
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+
+        confirmPasswordInput.addEventListener('input',()=>{
+            if(passwordInput.value !==confirmPasswordInput.value){
+                addUserBtn.disabled=true
+                invalidPasswordNote.style.display='inline'
+            }
+            else{
+                addUserBtn.disabled=false
+                invalidPasswordNote.style.display='none'
+            }
+        })
+
+    }
+    
     addUserBtn.addEventListener('click',()=>{
         if(checkLoginInput()){
             //let user ={UserName , Password};
-            let UserName=usernameInput.value
+            let UserName=userNameInput.value
             let Password=passwordInput.value
             let PersonID = window.personID
             let isActive=true;
-
+            
             if(isActiveInput.value=!true){
-               isActive =false
+                isActive =false
             }
-
+            
             addUser(UserName , Password ,PersonID, isActive);
         }
     })
-
+    
     nextBtn.addEventListener('click',()=>{
         if(checkPersonID()){
             searchPerson.style.display='none'
-            loginInfo.style.display='block'
+            loginInfo.style.display='flex'
             nextBtn.style.display='none'
             loginInfoBtn.disabled=false
-        }else{
-            alert("please enter valide person info")
+            addLoginInfo()
         }
     })
     
-
+    
     loginInfoBtn.addEventListener('click',()=>{
         searchPerson.style.display='none'
         nextBtn.style.display='none'
         loginInfo.style.display='block'
-
+        
     })
-
+    
     searchPersonBtn.addEventListener('click',()=>{
         loginInfo.style.display='none'
-        nextBtn.style.display='inline'
+        nextBtn.style.display='flex'
         searchPerson.style.display='block'
     })
-
-    confirmPasswordInput.addEventListener("keydown",(e)=>{
-        if(e.key==='Enter'){
-            checkConfirmPassword()
-        }
-    })
-
+    
+  
     addUserBtn.addEventListener('click',()=>{addUser()})
-
+    
     searchPersonF()
-
 
 </script>
 </html>

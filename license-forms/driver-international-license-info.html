@@ -14,8 +14,7 @@
         min-width:100px !important;
         align-self: center;
         padding: 0px;
-        position: relative;
-        max-height: 90%;
+        min-height: 95% ;
     }
 
     h2{
@@ -30,9 +29,9 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 20px;
+        gap: 2px;
         border: 1px solid rgb(192, 186, 186);
-        padding: 20px 40px;
+        padding: 10px 0px;
         margin-left: 15px;
         margin-right: 17px;
         position: relative;
@@ -50,7 +49,7 @@
     }
 
     .info-container{
-        min-width: 45%;
+        min-width: 47%;
         display: flex;
         align-items: center;
         font-weight: bold;
@@ -73,26 +72,17 @@
         flex-shrink: 0;
     }
 
+    .input-imgs{
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+
     .info-container span:not(.info-label),
     .full-info-container span:not(.info-label){
         font-weight: bold;
         color: #1e1e1e;
-    }
-
-    .btns-container{
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        margin-top: 10px;
-        margin-right: 20px;
-    }
-
-    button{
-        height: 30px;
-        min-width: 80px;
-        background-color: white;
-        border-color: rgb(87, 81, 81);
-        cursor: pointer;
     }
 
     #close-international-license-info-page{
@@ -100,64 +90,105 @@
         right: 20px;
         bottom:-28px
     }
+    .DIL-imgs-container{
+        width: 130px;
+        position: relative
+    }
+    #DIL-global-img{
+        position: absolute;
+        left: 0px;
+        top:0%
+    }
+    .driver-internationl-license-info-container .btns-container{
+        right: -5px !important;
+        bottom: 40px;
+    }
+    #driver-international-license-info-dialog , #international-license-info-dialog{
+        max-height: 1000px !important;
+        min-height: 0px;
+        height: 410px !important;
+        padding:10px 0px!important;
+        width: 700px !important;
+        max-width: 1000px !important;
+        inset: 0;
+        margin:auto !important;
+    }
+    .driver-internationl-license-info-container h2{
+        white-space: nowrap;
+    }
 </style>
 <body>
     <div class="driver-internationl-license-info-container">
-        <div class="head">
-            <h2>Driver Int License</h2>
+        <div class="header">
+            <div class="DIL-imgs-container">
+                <img src="../images/LicenseView 400.png" width="110px" height="100px" style="margin-right: 0px !important;" alt="">
+                <img src="../images/International 32.png" width="25px" height="25px" id="DIL-global-img" alt="">
+            </div>
+            <h2>Driver International License Info</h2>
         </div>
 
         <div class="info-wrapper">
             <div class="title">driver international license </div>
 
             <div class="full-info-container">
-                <span class="info-label">Name :</span>
-                <span id="int-person-name">????</span>
+                <span class="info-label" >Name :</span>
+                <img src="../images/Person 32.png" class="input-imgs" />
+                <span id="int-person-name" style="color: rgb(155, 19, 19);">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">Int. License ID :</span>
+                <img src="../images/International 32.png" alt="" class="input-imgs" />
                 <span id="int-international-license-id">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">Application ID :</span>
+                <img src="../images/International 32.png" alt="" class="input-imgs" />
                 <span id="int-application-id">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">License ID :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="int-local-license-id">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">Is Active :</span>
+                <img src="../images/Question 32.png" alt="" class="input-imgs" />
                 <span id="int-is-active">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">National No :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="int-national-no">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">Date Of Birth :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="int-date-of-birth">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">Gender :</span>
+                <img id="gendor-img-DLI" src="../images/Man 32.png" class="input-imgs" />
                 <span id="int-gendor">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">Driver ID :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="int-driver-id">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">Issue Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="int-issue-date">????</span>
             </div>
             <div class="info-container">
                 <span class="info-label">Expiration Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="int-expiration-date">????</span>
             </div>
         </div>
 
         <div class="btns-container">
-            <button id="close-international-license-info-page">close</button>
+            <button class="close-btns" id="close-international-license-info-page">close</button>
         </div>
     </div>
 </body>
@@ -178,6 +209,7 @@
     var issueDate = document.getElementById('int-issue-date')
     var expirationDate = document.getElementById('int-expiration-date')
     var closeInternationalLicenseInfoPage = document.getElementById('close-international-license-info-page')
+    var gendorImg = document.getElementById('gendor-img-DLI')
 
     var url = "https://localhost:44359/api"
 
@@ -254,11 +286,16 @@
         personName.textContent = person.FirstName + " " + person.LastName
         nationalNo.textContent = person.NationalNo
         dateOfBirth.textContent = person.DateOfBirth.split('T')[0]
-        gendor.textContent = person.Gendor === 0 ? 'Male' : 'Female'
+        if(person.Gendor==1){
+            gendor.textContent='Female'
+            gendorImg.src='../images/Woman 32.png'
+            console.log(gendorImg)    
+        }else{
+            gendor.textContent='Male'
+        }
     }
 
     closeInternationalLicenseInfoPage.addEventListener('click',()=>{
-        // close logic
     })
 
     getInternationalLicense()

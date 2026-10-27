@@ -47,9 +47,9 @@
         flex-direction: column;
         gap: 10px;
     }
-    label{
+    .add-localDLApp-container label{
         display: inline-block;
-        width: 130px !important;
+        width: 130px ;
     }
 
     .buttons-container{
@@ -100,10 +100,10 @@
         font-size:13px;
         margin-top : 0px;
     }
-    .add-localDLApp-container .head h2{
+    .add-localDLApp-container .head h1{
         color: rgb(231, 11, 11);
-        margin :  12px 15% ;
-        font-size: 23px;
+        margin :  12px 15% 20px 15%;
+        font-size: 25px;
     }
     .add-localDLApp-container .person-id{
         margin-bottom: 15px;
@@ -122,13 +122,24 @@
         padding:20px !important;
         padding-bottom: 10px !important;
     }
+    .input-container label{ 
+        font-weight: 550;
+    }
+    .input-imgs{
+        margin-right: 10px !important;
+    }
+    .add-localDLApp-container label{
+        width: 150px ;
+    }
+    .add-localDLApp-container select{
+        height: 25px !important;
+    }
 </style>
 <body>
     <div class="add-localDLApp-container">
         <div class="head">
             <!-- <div class="info">new local driving license application</div> -->
-            <h2>Add New Local Driving License Application</h2>
-            <div class="person-id"> LocalAppID : <span id="added-localDLApp-id">N/A</span></div>
+            <h1>New Local Driving License Application</h1>
         </div>
         <div class="buttons-container">
             <button class="upper-btns" id="person-info-btn">person-info</button>
@@ -136,38 +147,46 @@
         </div>
         <div class="add-user-main">
             <div id="search-person"></div>     
-            <button id="add-localDLApp-next-btn" >next</button>
+            <button class="next-btns" id="add-localDLApp-next-btn" >next</button>
             <div id="login-info">
                 <div class="user-input-container">
                     <div class="input-container">
-                        <label for="application-date">Application Date </label>
+                        <label class="person-id-label"> L.D Application ID:</label> 
+                        <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
+                        <span id="added-localDLApp-id">????</span>
+                    </div>
+                    <div class="input-container">
+                        <label for="application-date">Application Date: </label>
+                        <img class="btns-imgs input-imgs" src="../images/Calendar 32.png" alt="">
                         <span id="application-date">????</span>
                     </div>
-                    <div class="add-user-input-container">
-                        <label class="add-user-label" for="license-class-select">License Class </label>
+                    <div class="input-container">
+                        <label for="license-class-select">License Class: </label>
+                        <img class="btns-imgs input-imgs" src="../images/License Type 32.png" alt="">
                         <select id="license-class-select"></select>
                     </div>
                     <div class="input-container">
-                        <label for="application-fees">Application Fees </label>
+                        <label for="application-fees">Application Fees: </label>
+                        <img class="btns-imgs input-imgs" src="../images/money 32.png" alt="">
                         <span id="application-fees">????</span>
                     </div>
                     <div class="input-container">
-                        <label for="created-by">Created By </label>
+                        <label for="created-by">Created By: </label>
+                        <img class="btns-imgs input-imgs" src="../images/User 32 -2.png" alt="">
                         <span id="created-by">????</span>
                     </div>
                 </div>
 
-                <div class="add-localDLApp-down-buttons"> 
-                    <button  id="close-add-localDLApp-page">close</button>
-                    <button  id="add-localDLApp-btn" >Add</button>
-                </div>
             </div>
         </div>      
+        <div class="btns-container add-localDLApp-down-buttons"> 
+            <button class="close-btns" id="close-add-localDLApp-page">close</button>
+            <button class="save-btns" id="add-localDLApp-btn" disabled>Save</button>
+        </div>
     </div>  
 </body>
 
 <script>
-
 
     var searchPerson = document.getElementById("search-person")
     var loginInfo = document.getElementById("login-info")
@@ -202,7 +221,7 @@
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
-        document.getElementById("add-localDLApp-next-btn").style.display='inline-block'
+        document.getElementById("add-localDLApp-next-btn").style.display='flex'
     }
 
 
@@ -258,6 +277,7 @@
             loginInfo.style.display='block'
             nextBtn.style.display='none'
             loginInfoBtn.disabled=false
+            addLocalDLAppBtn.disabled=false
         }
         else{
             alert("please enter valide person info")
@@ -274,7 +294,7 @@
 
     searchPersonBtn.addEventListener('click',()=>{
         loginInfo.style.display='none'
-        nextBtn.style.display='inline'
+        nextBtn.style.display='flex'
         searchPerson.style.display='block'
     })
 

@@ -6,20 +6,20 @@
     <title>Document</title>
 </head>
 <style>
-.app-app-info-container {
+.app-info-full-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
+    gap: 0spx;
     border: 1px solid rgb(192, 186, 186);
-    padding: 10px 30px;
+    padding: 20px 30px;
     margin-left: 15px;
     margin-right: 17px;
     position: relative;
 }
 
 .app-info-container {
-    min-width: 48%;
+    min-width: 50%;
     display: flex;
     align-items: center;
     padding: 3px 0;
@@ -30,7 +30,7 @@
 }
 
 .full-app-info-container {
-    width: 98%;
+    width: 100%;
     display: flex;
     align-items: center;
     padding: 3px 0;
@@ -66,7 +66,6 @@
 
 .app-info-dialogs{
     align-self: start;
-    min-width: 50%;
     max-width: 620px !important;
     min-width:0px !important;
     width: 620px !important;
@@ -80,40 +79,53 @@
     height: 270px !important;
     border: 1px solid rgb(97, 94, 94);
 }
+.right-side-container{
+    margin-left: auto;
+    min-width: 35%;
+    width: auto !important;
+}
 </style>
 <body>
-    <div class="app-app-info-container">
+    <div class="app-info-full-container">
         <div class="title"> application basic info </div>
         <div class="app-info-container">
-            <span class="info-label">Application ID :</span>
+            <span class="info-label"> ID :</span>
+            <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
             <span id="application-id">????</span>
         </div>
-        <div class="app-info-container">
+        <div class="app-info-container right-side-container">
             <span class="info-label">Date :</span>
+            <img class="btns-imgs input-imgs" src="../images/Calendar 32.png" alt="">
             <span id="application-date">????</span>
         </div>
         <div class="app-info-container">
             <span class="info-label">Status :</span>
+            <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
             <span id="application-status">????</span>
         </div>
-        <div class="app-info-container">
+        <div class="app-info-container  right-side-container">
             <span class="info-label">Last Status Date :</span>
+            <img class="btns-imgs input-imgs" src="../images/Calendar 32.png" alt="">
             <span id="last-status-date">????</span>
         </div>
         <div class="app-info-container">
             <span class="info-label">Paid Fees :</span>
+            <img class="btns-imgs input-imgs" src="../images/money 32.png" alt="">
             <span id="paid-fees">????</span>
         </div>
-        <div class="app-info-container">
+        <div class="app-info-container  right-side-container">
             <span class="info-label">Created By :</span>
+            <img class="btns-imgs input-imgs" src="../images/User 32 -2.png" alt="">
             <span id="created-by">????</span>
         </div>
         <div class="full-app-info-container">
             <span class="info-label">Type :</span>
+            <img class="btns-imgs input-imgs" src="../images/License Type 32.png" alt="">
             <span id="application-type">????</span>
         </div>
         <div class="full-app-info-container">
             <span class="info-label">Applicant :</span>
+            <img class="btns-imgs input-imgs" src="../images/Person 32.png" alt="">
             <span id="applicant">????</span>
         </div>
         <a href="" class="app-info-links" id="person-info-link">show person info</a>

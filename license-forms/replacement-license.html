@@ -12,7 +12,7 @@
         max-width: 700px;
         min-width: 100px !important;
         align-self: center;
-        padding: 0px 10px;
+        padding: 0px 15px;
         position: relative;
         gap: 5px;
     }
@@ -58,10 +58,9 @@
         justify-content: center;
         gap: 0px;
         border: 1px solid rgb(192, 186, 186);
-        padding: 12px 30px;
-        margin-left: 15px;
-        margin-right: 17px;
+        padding: 5px 10px;
         position: relative;
+        margin-top: 10px;
     }
 
     .app-info-container {
@@ -80,6 +79,13 @@
         font-weight: bold;
         color: black;
         flex-shrink: 0;
+    }
+
+    .input-imgs{
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
     }
 
     .title {
@@ -119,11 +125,11 @@
         cursor: not-allowed;
     }
 
-    .replacement-license-container .bottom-btns{
+    .replacement-license-container .btns-container{
         display: flex;
         gap: 10px;
         position: absolute;
-        right: 27px;
+        right: 10px;
     }
 
     .replacement-license-container button{
@@ -133,26 +139,6 @@
         cursor: pointer;
     }
 
-    .add-il-dialogs{
-        align-self: start;
-        min-width: 50px !important;
-        max-width: 900px;
-        width: 620px;
-        display: none;
-        flex-direction: column;
-        border-radius: 20px;
-        gap:5px;
-        position: absolute;
-        border: 1px solid rgb(97, 94, 94);
-        z-index: 1100;
-        align-self:center;
-        border-color: rgb(185, 188, 190);
-        padding: 0px ;
-        inset: 0;
-        margin:auto;
-        display: flex;
-        min-height: 380px !important;
-    }
     #driver-license-info-dialog{
         padding-top: 20px;
         min-height: 480px;
@@ -198,6 +184,26 @@
         height: 555px !important;
         width: 650px ;
     }
+
+    #replacement-license-btn{
+        width: 92px;
+    }
+    #replacement-license-btn::before{
+        content: "";
+        display: inline-block;
+        width: 22px;
+        height: 22px;
+        background-image: url("../images/Damaged\ Driving\ License\ 32.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-right: 4px;
+        background-size: 100% 100%;
+    }
+    .replacement-license-container .btns-container{
+        right:15px;
+        bottom:10px
+    }
 </style>
 <body>
     <div class="replacement-license-container">
@@ -210,35 +216,43 @@
             <div class="title">application info </div>
 
             <div class="app-info-container">
-                <span class="app-info-label">Replacement Application ID :</span>
+                <span class="app-info-label">R.L Application ID: </span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="replacement-application-id">????</span>
             </div>
             <div class="app-info-container">
-                <span class="app-info-label">Replacement License ID :</span>
+                <span class="app-info-label">Replaced License ID: </span>
+                <img src="../images/Damaged Driving License 32.png" alt="" class="input-imgs" />
                 <span id="replacement-license-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Application Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="application-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">License ID :</span>
+                <img src="../images/License View 32.png" alt="" class="input-imgs" />
                 <span id="local-license-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Issue Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="issue-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Expiration Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="expiration-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Application Fees :</span>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <span id="application-fees">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Created By :</span>
+                <img src="../images/User 32 -2.png" alt="" class="input-imgs" />
                 <span id="created-by">????</span>
             </div>
         </div>
@@ -247,9 +261,9 @@
             <div class="bottom-links">
                 <a href="" id="show-license-history-link" class="disabled">Show License History</a>
             </div>
-            <div class="bottom-btns">
-                <button id="close-replacement-license">Close</button>
-                <button id="replacement-license-btn">Issue </button>
+            <div class="btns-container">
+                <button class="close-btns" id="close-replacement-license">Close</button>
+                <button class="issue-btns" id="replacement-license-btn">Issue </button>
             </div>
         </div>
     </div>

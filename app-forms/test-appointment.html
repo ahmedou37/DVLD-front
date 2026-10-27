@@ -32,14 +32,15 @@
         flex-direction: column;
         gap: 15px;
         position: relative;
-        max-height: 350px;
+        max-height: 550px;
+        height: 303px !important;
     }
 
     .appointments-management{
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
+        gap: 3px;
         position: relative;
         margin-left: 18px;
         margin-top: 10px;
@@ -54,7 +55,9 @@
 
     #add-appointment-btn{
         margin-left: auto;
-        width: 100px;
+        width: 40px;
+        height: 35px;
+        padding:3px;
         margin-right: 15px;
     }
 
@@ -82,59 +85,12 @@
     #clicked-row td{
         border: none;
     }
-
-    #appointment-menu{
-        display: none;
-        flex-direction: column;
-        width: 150px !important;
-        position: fixed;
-        z-index: 10;
-        background: white;
-        border: 1px solid rgb(97, 94, 94);
-    }
-
-    #appointment-menu button{
-        border:0.1px solid rgb(235, 233, 233);
-        height: 40px !important;
-        width: 150px !important;
-        background: white;
-        cursor: pointer;
-    }
-
-    #appointment-menu button:hover{
-        background-color: rgb(233, 232, 232);
-    }
-
-    #appointment-menu button:disabled{
-        color: gray;
-        cursor: not-allowed;
-    }
-
-    button{
-        background-color: white;
-        cursor: pointer;
-        min-height: 25px;
-    }
-
-    .appointment-btns-container{
-        position: absolute;
-        bottom: 10px;
-        right: 24px;
-    }
-
-    
     
     .appointment-title{
         margin:0px;
         padding:0px;
         margin-right: auto;
         font-size: 18px;
-    }
-
-    input[type="checkbox"].locked-checkbox{
-        accent-color: black;
-        width: 16px;
-        height: 16px;
     }
 
     .appointment-dialogs{
@@ -151,20 +107,9 @@
         z-index: 100000;            
         border: 1px solid rgb(131, 129, 129);
         border-radius: 10px;
-        padding: 5px 0px;
+        padding: 0px 0px;
     }
 
-    input[type="checkbox"].locked-checkbox{
-        accent-color: black !important;
-        width: 16px;
-        height: 16px;
-    }
-
-    input[type="checkbox"].locked-checkbox:disabled{
-        opacity: 1;
-        accent-color: black !important;
-        background-color: rebeccapurple !important;
-    }
     #close-localDLApp-full-info-page{
        display: none;
     }
@@ -173,15 +118,26 @@
         gap:0px 
     }
     #test-appointment-dialog{
-        max-height: 1000px !important;
-        height: 565px !important;
-        min-height: 500px !important;
-        margin-top: -85px;
+        max-height: 600px !important;
+        max-width: 3500px !important;
+        min-width: 400px !important;
+        width: 660px !important;
+        height: 600px !important;
+        padding:0px !important;
+        border:1px solid rgb(128, 122, 122);
+        top:1px;
+        position: fixed;
+    }
+    .test-appointments-container .app-info-full-container{
+        padding:10px 25px!important
     }
 </style>
 <body>
     <div class="test-appointments-container">
-        <div id="main-title">Vision Test Appointments</div>
+        <div class="header">
+            <img id="test-appointment-img" src="../images/Vision 512.png" height="70px" width="80px" alt="">
+            <h2 id="main-title">Vision Test Appointments</h2>
+        </div>
 
         <div class="info-wrapper">
             <div id="localDLApp-full-info-placeholder"></div>
@@ -190,9 +146,9 @@
         <div class="appointments-management">
             <h4 class="appointment-title"> Appointments :</h4>
 
-            <div class="actions">
-                <button id="add-appointment-btn">Add</button>
-            </div>
+            <button class="center-btns" id="add-appointment-btn">
+                <img src="../images/AddAppointment 32.png" alt="">
+            </button>
 
             <div class="appointment-table-scroll">
                 <table id="table" border="solid" cellspacing="0">
@@ -209,14 +165,20 @@
                 </table>
             </div>
 
-            <div id="appointment-menu">
-                <button id="menu-edite-btn">Edite</button>
-                <button id="menu-take-test-btn">Take Test</button>
+            <div class="menu" id="appointment-menu">
+                <button id="menu-edite-btn">
+                    <img src="../images/edit 32.png" alt="" class="input-imgs"> 
+                    Edite
+                </button>
+                <button id="menu-take-test-btn">
+                    <img src="../images/Test 32.png" alt="" class="input-imgs"> 
+                    Take Test
+                </button>
             </div>
         </div>
 
-        <div class="appointment-btns-container">
-            <button id="close-test-appointments-page">close</button>
+        <div style="bottom: 7px !important;" class="btns-container">
+            <button class="close-btns" id="close-test-appointments-page">close</button>
         </div>
     </div>
 
@@ -246,6 +208,7 @@
     var closeTestAppointmentsPage = document.getElementById('close-test-appointments-page')
     var scheduleTestDialog = document.getElementById('schedule-test-dialog')
     var takeTestDialog = document.getElementById('take-test-dialog')
+    var appointmentImgTitle = document.getElementById('test-appointment-img')
 
     var clickedAppointmentIsLocked = false
 
@@ -253,12 +216,15 @@
     function setTestTypeTitle(){
         if(window.testTypeID === 1){
             mainTitle.textContent = "Vision Test Appointments"
+            appointmentImgTitle.src='../images/Vision 512.png'
         }
         else if(window.testTypeID === 2){
             mainTitle.textContent = "Written Test Appointments"
+            appointmentImgTitle.src='../images/Written Test 512.png'
         }
         else if(window.testTypeID === 3){
             mainTitle.textContent = "Street Test Appointments"
+            appointmentImgTitle.src='../images/driving-test 512.png'
         }
     }
 
@@ -504,9 +470,6 @@
         loadTakeTestDialog()
     })
 
-    closeTestAppointmentsPage.addEventListener('click',()=>{
-        // close logic
-    })
 
 
     setTestTypeTitle()
@@ -514,5 +477,11 @@
     getAppointments()
     
 
+    window.testAppointmentID=158
+    window.personID=1
+    window.localDLAppID=69
+    applicationID=223
+    testTypeID=3
+   // loadTakeTestDialog()
 </script>
 </html>

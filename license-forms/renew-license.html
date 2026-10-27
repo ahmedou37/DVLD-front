@@ -24,7 +24,7 @@
         font-size: 22px;
         font-weight: bold;
         text-align: center;
-        margin-top: 20px;
+        margin-top: 5px;
     }
     .search-license-container{
         max-width: 100%;
@@ -42,7 +42,6 @@
     .search-license-actions{
         padding: 10px;
         border: 1px solid rgb(192, 186, 186);
-        margin: 10px 13px;
     }
     #search-license-input{
         height: 20px;
@@ -59,10 +58,9 @@
         justify-content: center;
         gap: 0px;
         border: 1px solid rgb(192, 186, 186);
-        padding: 12px 30px;
-        margin-left: 15px;
-        margin-right: 17px;
+        padding: 5px 10px;
         position: relative;
+        margin-top: 10px;
     }
 
     .app-info-container {
@@ -81,6 +79,13 @@
         font-weight: bold;
         color: black;
         flex-shrink: 0;
+    }
+
+    .input-imgs{
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
     }
 
     .title {
@@ -120,7 +125,7 @@
         cursor: not-allowed;
     }
 
-    .renew-license-container .bottom-btns{
+    .renew-license-container .btns-container{
         display: flex;
         gap: 10px;
         position: absolute;
@@ -135,26 +140,6 @@
         cursor: pointer;
     }
 
-    .add-il-dialogs{
-        align-self: start;
-        min-width: 50px !important;
-        max-width: 900px;
-        width: 620px;
-        display: none;
-        flex-direction: column;
-        border-radius: 20px;
-        gap:5px;
-        position: absolute;
-        border: 1px solid rgb(97, 94, 94);
-        z-index: 1100;
-        align-self:center;
-        border-color: rgb(185, 188, 190);
-        padding: 0px ;
-        inset: 0;
-        margin:auto;
-        display: flex;
-        min-height: 380px !important;
-    }
     #driver-license-info-dialog{
         padding-top: 20px;
         min-height: 480px;
@@ -196,9 +181,29 @@
     }
     #renew-license-dialog{
         max-height: 100% !important;
-        height: 593px !important;
+        height: 598px !important;
         width: 650px !important;
         max-width: 100% !important;
+    }
+
+    #renew-license-btn{
+        width: 92px;
+    }
+    #renew-license-btn::before{
+        content: "";
+        display: inline-block;
+        width: 22px;
+        height: 22px;
+        background-image: url("../images/Renew\ Driving\ License\ 32.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-right: 4px;
+        background-size: 100% 100%;
+    }
+    .renew-license-container .btns-container{
+        right:10px;
+        bottom:4px
     }
 </style>
 <body>
@@ -213,46 +218,57 @@
 
             <div class="app-info-container">
                 <span class="app-info-label">R.L Application ID :</span>
+                <img src="../images/Number 32.png" alt="" class="input-imgs" />
                 <span id="rl-application-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">R.L License ID :</span>
+                <img src="../images/Renew Driving License 32.png" alt="" class="input-imgs" />
                 <span id="rl-license-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Application Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="application-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">License ID :</span>
+                <img src="../images/License View 32.png" alt="" class="input-imgs" />
                 <span id="local-license-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Issue Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="issue-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Expiration Date :</span>
+                <img src="../images/Calendar 32.png" class="input-imgs" />
                 <span id="expiration-date">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Application Fees :</span>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <span id="application-fees">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Created By :</span>
+                <img src="../images/User 32 -2.png" alt="" class="input-imgs" />
                 <span id="created-by">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">License Fees :</span>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <span id="renew-license-fees">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Total Fees :</span>
+                <img src="../images/money 32.png" class="input-imgs" />
                 <span id="total-fees">????</span>
             </div>
             <div class="note-container">
                 <label style="width:59px" class="app-info-label" for="renew-license-note-input">Note :</label>
+                <img class="btns-imgs input-imgs" src="../images/Notes 32.png" style="height: 20px !important;" alt="">
                 <textarea id="renew-license-note-input"></textarea>
             </div>
         </div>
@@ -261,9 +277,9 @@
             <div class="bottom-links">
                 <a href="" id="show-license-history-link" class="disabled">Show License History</a>
             </div>
-            <div class="bottom-btns">
-                <button id="close-renew-license">Close</button>
-                <button id="renew-license-btn">Renew</button>
+            <div class="btns-container">
+                <button class="close-btns" id="close-renew-license">Close</button>
+                <button class="issue-btns" id="renew-license-btn">Renew</button>
             </div>
         </div>
     </div>
@@ -335,6 +351,7 @@
             getLicenseFees().then(() => {
                 showLicenseHistoryLink.classList.remove('disabled');
             });
+
             return;
         }
         if (attempt < 3) {
@@ -429,16 +446,6 @@
     }
 
     function isLicenseExpired(){
-        // const response = await fetch(`${url}/users/isLicenseExpired/${window.licenseID}`,{
-            //     method:"GET",
-            //     headers:{}
-            // });
-        // if(!response.ok){
-            //     console.log("something with checkin license expiration request");
-        //     return;
-        // }
-        // const isExpired = await response.json();
-        // return isExpired;
         const text = document.getElementById('license-info-expiration-date').textContent;
         const expDate = new Date(text);
         console.log(expDate < Date.now())

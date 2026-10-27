@@ -203,15 +203,6 @@ tr{
     width:70px !important
 }
 
-#close-users-page{
-    background-color: red;
-    position: absolute;
-    top: 0px;
-    right: 0px;
-    width: 30px;
-    color: white;
-    border:0px;
-}
 body{
     position: inherit;
 }
@@ -295,7 +286,7 @@ dialog{
 </dialog>
 <dialog class="dialogs" id="update-user-dialog"></dialog>
 
-<button class="close-btn red-close-btns" id="close-users-page">x</button>
+<button class="red-close-btns" id="close-users-page">x</button>
 </body>
 
 <script>
@@ -589,9 +580,11 @@ dialog{
 
     getAllUsers()
 
-    userID=48
-    loadUpdateUserDialog()
-//loadAddUserDialog()
+    
+    // window.userID=48
+    // window.personID=1
+    // loadUpdateUserDialog()
+    // loadAddUserDialog()
 </script>
 
 </html>
