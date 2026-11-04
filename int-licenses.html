@@ -14,7 +14,7 @@ body{
 }
 
 .internationalLicenses-container{
-    padding: 0px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
 }
@@ -350,7 +350,7 @@ button{
 
         if(clickedRowApp){
             window.applicationID = clickedRowApp.ApplicationID
-            await getPersonByDriverID(clickedRowApp.DriverID)
+            await getPersonByDriverID(clickedRowApp.DriverID)// is it better to make a request every right click or save the personID for every row ?
         }
 
         internationalLicenseMenu.style.display='flex'
@@ -391,9 +391,7 @@ button{
         const scripts = dialog.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+    
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -410,12 +408,9 @@ button{
         }
     }
 
-    async function loadAddInternationalLicenseDialog() {
-        loadDialog(addInternationalLicenseDialog, 'license-forms/add-int-license.html', 'close-add-international-license')
-    }
-
+    
     addInternationalLicenseBtn.addEventListener('click',()=>{
-        loadAddInternationalLicenseDialog()
+        loadDialog(addInternationalLicenseDialog, 'license-forms/add-int-license.html', 'close-add-international-license')
     })
 
     selectFilterInputIL.addEventListener('change',()=>{

@@ -63,7 +63,7 @@
         /* padding: 0;   
         line-height: 100px;   */
     }
-    #license-history-dialog ,#release-license-history-dialog{
+    #license-history-dialog ,#release-license-history-dialog , #detain-license-history-dialog{
         max-height: 600px !important;
         max-width: 3500px !important;
         min-width: 400px !important;
@@ -107,9 +107,7 @@
         const scripts = searchPersonPlaceholder.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+    
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -123,9 +121,7 @@
         const scripts = drivingLicensesPlaceholder.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+    
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });

@@ -139,7 +139,7 @@ body{
 <body>
     <div class="detained-licenses-container">
         <div class="header">
-                <img src="images/Detain 512.png" width="110px" height="100px" style="margin-right: 0px !important;" alt="">
+            <img src="images/Detain 512.png" width="110px" height="100px" style="margin-right: 0px !important;" alt="">
             <h1>Manage Detained Licenses</h1>
         </div>
 
@@ -207,21 +207,21 @@ body{
 
     var url = "https://localhost:44359/api"
 
-    let detainedLicensesTable = document.getElementById("detained-licenses-table");
-    let detainLicenseBtn = document.getElementById("detained-licenses-add-btn");
-    let releaseLicenseBtn = document.getElementById("detained-licenses-release-btn");
-    let selectFilterInputDL = document.getElementById("detained-licenses-filter-input");
-    let searchInput = document.getElementById("detained-licenses-search-input");
-    let detainedLicensesMenu = document.getElementById("detained-licenses-menu");
-    var detainLicenseDialog = document.getElementById("detain-dialog");
+    var detainedLicensesTable = document.getElementById("detained-licenses-table");
+    var detainLicenseBtn = document.getElementById("detained-licenses-add-btn");
+    var releaseLicenseBtn = document.getElementById("detained-licenses-release-btn");
+    var selectFilterInputDL = document.getElementById("detained-licenses-filter-input");
+    var searchInput = document.getElementById("detained-licenses-search-input");
+    var detainedLicensesMenu = document.getElementById("detained-licenses-menu");
+    var detainDialog = document.getElementById("detain-dialog");
     var releaseLicenseDialog = document.getElementById("release-dialog");
-    let detainedLicenseInfoDialog = document.getElementById("detained-license-info-dialog");
-    let detainedLicenseHistoryDialog = document.getElementById("license-history-dialog");
-    let detainedPersonInfoDialog = document.getElementById("person-info-dialog");
+    var detainedLicenseInfoDialog = document.getElementById("detained-license-info-dialog");
+    var detainedLicenseHistoryDialog = document.getElementById("license-history-dialog");
+    var detainedPersonInfoDialog = document.getElementById("person-info-dialog");
 
-    let menuPersonDetailsDL = document.getElementById("detained-licenses-menu-person-details");
-    let menuShowLicenseInfoDL = document.getElementById("detained-licenses-menu-show-license-info");
-    let menuShowLicenseHistoryDL = document.getElementById("detained-licenses-menu-show-license-history");
+    var menuPersonDetailsDL = document.getElementById("detained-licenses-menu-person-details");
+    var menuShowLicenseInfoDL = document.getElementById("detained-licenses-menu-show-license-info");
+    var menuShowLicenseHistoryDL = document.getElementById("detained-licenses-menu-show-license-history");
 
     var selectOptions = ['DetainID', 'National No', 'Full Name'];
 
@@ -347,14 +347,14 @@ body{
                 }
             }
         }
-        else if(filterValue === 'PersonNo'){
+        else if(filterValue === 'National No'){
             for(let i=0; i<detainedLicenses.length; i++){
                 if(detainedLicenses[i].PersonNo.toString().includes(searchValue)){
                     result.push(detainedLicenses[i]);
                 }
             }
         }
-        else if(filterValue === 'FullName'){
+        else if(filterValue === 'Full Name'){
             for(let i=0; i<detainedLicenses.length; i++){
                 if(detainedLicenses[i].FullName.toLowerCase().includes(searchValue.toLowerCase())){
                     result.push(detainedLicenses[i]);
@@ -402,7 +402,7 @@ body{
 
     function findDetainedLicenseByID(id){
         for(let i=0; i<detainedLicenses.length; i++){
-            if(detainedLicenses[i].DetainID == id){
+            if(detainedLicenses[i].LicenseID == id){
                 console.log(detainedLicenses[i]);
                 return detainedLicenses[i];
             }
@@ -414,8 +414,9 @@ body{
         e.preventDefault();
         clickRow(e);
 
-        window.detainedLicenseID = e.currentTarget.firstElementChild.textContent.trim();
-        clickedRowApp = findDetainedLicenseByID(window.detainedLicenseID);
+        window.licenseID = Number(e.currentTarget.firstElementChild.nextElementSibling.textContent.trim());
+        console.log(licenseID)
+        clickedRowApp = findDetainedLicenseByID(window.licenseID);
 
         window.personID=clickedRowApp.PersonID
         detainedLicensesMenu.style.display = 'flex';
@@ -452,9 +453,7 @@ body{
         const scripts = dialog.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -472,7 +471,7 @@ body{
     }
 
     detainLicenseBtn.addEventListener('click', ()=>{
-        loadDialog(detainLicenseDialog, 'license-forms/detain-license.html', 'close-detain-license');
+        loadDialog(detainDialog, 'license-forms/detain-license.html', 'close-detain-license');
     });
 
     releaseLicenseBtn.addEventListener('click', ()=>{
@@ -493,17 +492,17 @@ body{
     menuPersonDetailsDL.addEventListener('click', ()=>{
         loadDialog(detainedPersonInfoDialog, 'person-forms/person-info.html', 'close-person-info-page');
     });
-
+    
     menuShowLicenseInfoDL.addEventListener('click', ()=>{
-        loadDialog(detainedLicenseInfoDialog, 'license-forms/driver-international-license-info.html', 'close-international-license-info-page');
+        loadDialog(detainedLicenseInfoDialog, 'license-forms/driver-license-info.html', 'close-driver-license-info-page');
     });
-
+   
     menuShowLicenseHistoryDL.addEventListener('click', ()=>{
         loadDialog(detainedLicenseHistoryDialog, 'license-forms/license-history.html', 'close-license-history-page');
     });
 
     renderSelectOption();
     getAllDetainedLicenses();
-    detainLicenseBtn.click()
+    // releaseLicenseBtn.click()
 </script>
 </html>

@@ -31,7 +31,7 @@
             inset: 0 ;
             margin: auto ;
             max-height: 500px ;
-            overflow-y: hidden !important;
+            overflow: hidden !important;
         }
         dialog label{
             width:70px
@@ -94,7 +94,7 @@
         .menu span{
             font-weight: 100;
         }
-        .menu  button:disabled img {
+        .menu button:disabled img {
             cursor: not-allowed;
             filter:grayscale(70%)
         } 
@@ -350,6 +350,7 @@
         }
         .main-btns:hover{
             background-color: rgba(95, 151, 214, 0.5);
+            /* z-index: 10000; */
         }
         .application-btns-imgs{
             max-height: 100% !important;
@@ -433,7 +434,6 @@
             width: 22px;
             height: 22px;
             background-image: url("images/Save 32.png");
-            background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
             margin-right: 4px;
@@ -480,9 +480,24 @@
             align-items: center;
         }
         
-        </style>
+        input[type="date"]{
+            padding:0px 2px !important;
+        }
+
+        .invalid-note{
+            background-color : red;
+            padding: 1px 5px ;
+            border-radius: 50%;
+            color: white;
+            display: none;
+            margin-left: 2px;
+        }
+
+        td{
+            cursor: default;
+        }
+    </style>
     <body>
-        <!-- <input type="checkbox" name="hi" id=""> -->
         <div class="main-container">
             
             <div class="main-header">
@@ -685,7 +700,25 @@
         let showIntLicenses = document.getElementById("show-int-licenses-btn")
         let showManageDetainedLicenses = document.getElementById("show-manage-detained-licenses-btn")
         let showDetainLicense = document.getElementById("show-detain-license-btn")
-     
+        
+        let allDialogs = [
+            peopleDialog,
+            usersDialog,
+            driversDialog,
+            userInfoDialog,
+            changePasswordDialog,
+            detainLicenseDialog,
+            detainedLicensesDialog,
+            releaseDetainedLicenseDialog,
+            renewLicenseDialog,
+            localDLAppsDialog,
+            addLocalLicenseDialog,
+            addIntLicenseDialog,
+            intLicensesDialog,
+            applicationTypesDialog,
+            testTypesDialog,
+        ];
+        
 
         async function loadCurrentUserInfo(){   
             const response = await fetch(`https://localhost:44359/api/users/currentUser`,{
@@ -704,75 +737,12 @@
             window.userID=user.UserId
         }
 
-        async function loadCurrentUserInfoDialog() {
-            await loadCurrentUserInfo()
-            console.log("Userid "+userID)
-            changePasswordDialog.innerHTML = '';
-            userInfoDialog.style.display = 'flex';
-            const response = await fetch('user-forms/user-info.html');
-            const html = await response.text();
-            userInfoDialog.innerHTML = html;
-            
-            const scripts = document.querySelectorAll('#current-user-info-dialog script');
-            scripts.forEach(oldScript => {
-                    const newScript = document.createElement('script');
-                    Array.from(oldScript.attributes).forEach(attr => {
-                        newScript.setAttribute(attr.name, attr.value);
-                    });
-                    newScript.textContent = oldScript.textContent;
-                    oldScript.parentNode.replaceChild(newScript, oldScript);
-                });
-                
-            document.getElementById("close-user-info-page").addEventListener('click', () => { userInfoDialog.style.display = 'none' });
-        }
-        async function loadChangePasswordDialog() {
-        await loadCurrentUserInfo()
-        userInfoDialog.innerHTML = '';
-        changePasswordDialog.style.display = 'flex';
-        const response = await fetch('user-forms/change-user-password.html');
-        const html = await response.text();
-        changePasswordDialog.innerHTML = html;
-        
-        const scripts = document.querySelectorAll('#change-password-dialog script');
-        scripts.forEach(oldScript => {
-            const newScript = document.createElement('script');
-                Array.from(oldScript.attributes).forEach(attr => {
-                    newScript.setAttribute(attr.name, attr.value);
-                });
-                newScript.textContent = oldScript.textContent;
-                oldScript.parentNode.replaceChild(newScript, oldScript);
-            });
-            
-            document.getElementById("close-change-password-page").addEventListener('click', () => { 
-                changePasswordDialog.style.display = 'none';
-                changePasswordDialog.innerHTML='' 
-            });
-        }
-
-        let allDialogs = [
-            peopleDialog,
-            usersDialog,
-            driversDialog,
-            userInfoDialog,
-            changePasswordDialog,
-            detainLicenseDialog,
-            detainedLicensesDialog,
-            releaseDetainedLicenseDialog,
-            renewLicenseDialog,
-            localDLAppsDialog,
-            addLocalLicenseDialog,
-            addIntLicenseDialog,
-            intLicensesDialog,
-            applicationTypesDialog,
-            testTypesDialog
-        ];
 
         async function loadMainDialogs(dialog, path, closeBtnId){
             document.querySelector('.applications-btns-container').style.display='none'
             
             for (const d of allDialogs) {
                 if (d !== dialog) {
-                    console.log(d)
                     d.innerHTML = '';
                     d.style.display = 'none';
                 }
@@ -786,9 +756,7 @@
             const scripts = dialog.querySelectorAll('script');
             scripts.forEach(oldScript => {
                 const newScript = document.createElement('script');
-                Array.from(oldScript.attributes).forEach(attr => {
-                    newScript.setAttribute(attr.name, attr.value);
-                });
+           
                 newScript.textContent = oldScript.textContent;
                 oldScript.parentNode.replaceChild(newScript, oldScript);
             });
@@ -872,8 +840,6 @@
         
         
         
-        
-        
         function showContainer(name) {
             document.querySelector(`.${name}`).style.display = 'flex';
         }
@@ -910,9 +876,9 @@
         addShowAndHideContainerEventToBtn('show-lost-or-damage-options-btn','lost-or-damage-options-container');
         addShowAndHideContainerEventToBtn('show-manage-apps-options','manage-applications-container');
         addShowAndHideContainerEventToBtn('show-detain-license-options','detain-license-options-container')
-       
+    
 
-        showManageDetainedLicenses.click()
+        changePasswordBtn.click()
         
     </script>
 </html>

@@ -237,9 +237,7 @@
         const scripts = localDLAppInfoPlaceholder.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+          
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -327,8 +325,8 @@
         console.log("menu:")
         console.log(appointmentMenu)
         appointmentMenu.style.display='flex'
-        appointmentMenu.style.left = `${e.pageX}px`;
-        appointmentMenu.style.top = `${e.pageY}px`;
+        appointmentMenu.style.left = `${e.pageX+3}px`;
+        appointmentMenu.style.top = `${e.pageY-20}px`;
     }
 
 
@@ -340,7 +338,7 @@
             window.saveType = 1
             window.isRetakeTest = false
             loadScheduleTestDialog()
-            console.log('here')
+
             return;
         }
 
@@ -413,9 +411,7 @@
         const scripts = scheduleTestDialog.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+          
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -437,9 +433,7 @@
         const scripts = takeTestDialog.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+          
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -461,7 +455,7 @@
         if(clickedAppointmentIsLocked) return;
        // window.testAppointmentID=
         window.saveType = 3
-        window.isRetakeTest = false
+        window.isRetakeTest = false;
         loadScheduleTestDialog()
     })
 
@@ -477,11 +471,11 @@
     getAppointments()
     
 
-    window.testAppointmentID=158
-    window.personID=1
-    window.localDLAppID=69
-    applicationID=223
-    testTypeID=3
+    // window.testAppointmentID=158
+    // window.personID=1
+    // window.localDLAppID=69
+    // applicationID=223
+    // testTypeID=3
    // loadTakeTestDialog()
 </script>
 </html>

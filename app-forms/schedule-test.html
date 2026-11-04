@@ -289,6 +289,7 @@
     <script>
         window.isRetakeTest = window.isRetakeTest || false;
         window.saveType = window.saveType|| 1 ;
+        // localDLAppID=67
 
         var url = "https://localhost:44359/api"
 
@@ -310,14 +311,7 @@
 
 
         async function getTestAppointment(){
-            if(window.saveType==1){
-                appointmentDate.value = Date.now()    
-                setTestTypeTitle()
-                await getLocalDLApp()
-                await getPerson()
-                await getTrial()
-                return ;
-            }
+         
             const response = await fetch(`${url}/testAppointments/${window.testAppointmentID}`,{
                 method:"GET",
                 headers:{
@@ -331,25 +325,27 @@
             }
 
             appointment = await response.json();
-            console.log("appointment")
             console.log(appointment)
 
             window.localDLAppID = appointment.LocalDrivingLicenseApplicationID
 
             localAppId.textContent = appointment.LocalDrivingLicenseApplicationID
-            appointmentDate.value = appointment.AppointmentDate.split('T')[0]
             schduleTestFees.textContent = appointment.PaidFees
+            
+            if(window.saveType==3){
+                appointmentDate.value = appointment.AppointmentDate.split('T')[0]
 
-            if(window.saveType==3&& appointment.RetakeTestApplicationID !=null && appointment.RetakeTestApplicationID > 0){
-                window.isRetakeTest=true;
-                retakeAppId.textContent=appointment.RetakeTestApplicationID
+                if(appointment.RetakeTestApplicationID !=null && appointment.RetakeTestApplicationID > 0){
+                    window.isRetakeTest=true;
+                    retakeAppId.textContent=appointment.RetakeTestApplicationID
+                }
             }
               
-            setTestTypeTitle()
-            await getLocalDLApp()
-            await getPerson()
-            await getTrial()
-            updateTotalFees()
+            // setTestTypeTitle()
+            // await getLocalDLApp()
+            // await getPerson()
+            // await getTrial()
+            // updateTotalFees()
         }
 
         async function getLocalDLApp() {
@@ -502,7 +498,8 @@
                 alert("appoint saved succesfully !")
                 const data = await response.json();
                 console.log("data ", data)
-            } else if (window.saveType === 2) {
+            } 
+            else if (window.saveType === 2) {
                 const response = await fetch(`${url}/testAppointments/retaketest?TestAppointmentID=${testAppointmentID}&PersonID=${window.personID}`, {
                     method: "POST",
                     body: JSON.stringify(dateValue),
@@ -552,19 +549,37 @@
 
         closeScheduleTestPage.addEventListener('click', () => {
         })
-
-        if(window.testAppointmentID!=null &&window.testAppointmentID >1){
-            getTestAppointment()
-            getRetakeAppFees()
-            setupRetakeState()
-            updateTotalFees()
-        }
-        else{
+        
+        
+        
+        async function setupSchduleTest(){
             setTestTypeTitle()
-            getLocalDLApp()
-            getTrial()
-            getTestFees()
+            await getLocalDLApp()
+            await getTrial()
+            await getTestFees()
+            
+            appointmentDate.value = Date.now().toISOString().split('T')[0]  
+
+            if(window.saveType==1){
+                return ;
+            }
+
+            if(window.testAppointmentID!=null &&window.testAppointmentID >0){
+                await getTestAppointment()
+
+                if(window.isRetakeTest){
+                    await getRetakeAppFees()
+                   // setupRetakeState()
+                    updateTotalFees()
+
+                    retakeTestTitle.style.display = 'inline'
+                    retakeTestInfo.classList.remove('disabled')
+                }
+            }
         }
+
+        setupSchduleTest()
+
     </script>
 </body>
 </html>

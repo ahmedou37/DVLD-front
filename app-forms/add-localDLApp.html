@@ -205,8 +205,7 @@
 
     var searchedUser ;
    
-    async function searchPersonF() {
-        
+    async function searchPersonF() {      
         window.searchDisable=false
         const response = await fetch('../person-forms/search-person.html');
         const html = await response.text();
@@ -215,9 +214,7 @@
         const scripts = document.querySelectorAll('#search-person script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+        
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -267,46 +264,8 @@
         addedUserID.textContent=data
     }
 
-    addLocalDLAppBtn.addEventListener('click',()=>{
-        addLocalDLApp();
-    })
-
-    nextBtn.addEventListener('click',()=>{
-        if(checkPersonID()){
-            searchPerson.style.display='none'
-            loginInfo.style.display='block'
-            nextBtn.style.display='none'
-            loginInfoBtn.disabled=false
-            addLocalDLAppBtn.disabled=false
-        }
-        else{
-            alert("please enter valide person info")
-        }
-    })
     
-
-    loginInfoBtn.addEventListener('click',()=>{
-        searchPerson.style.display='none'
-        nextBtn.style.display='none'
-        loginInfo.style.display='block'
-
-    })
-
-    searchPersonBtn.addEventListener('click',()=>{
-        loginInfo.style.display='none'
-        nextBtn.style.display='flex'
-        searchPerson.style.display='block'
-    })
-
-    licenseClassSelect.addEventListener('change',()=>{
-        if(licenseClassSelect.value!==''){
-            addLocalDLAppBtn.disabled=false
-        }else{
-            addLocalDLAppBtn.disabled=true
-        }
-    })
-
-
+    
     async function getAllLicenseClasses(){
         const response = await fetch(`${url}/licenses/licenseClasses`,{
             method:"GET",
@@ -337,8 +296,8 @@
         }
         
     }
-
-
+    
+    
     async function getApplicationFees(){
         const response = await fetch(`${url}/appTypes/fees?appTypeID=1`,{
             method:"GET",
@@ -355,7 +314,7 @@
         const fees = await response.json();
         applicationFees.textContent = `${fees} $`;
     }
-
+    
     async function getCurrentUser(){
         const response = await fetch(`${url}/users/currentUser`,{
             method:"GET",
@@ -372,11 +331,55 @@
         const user = await response.json();
         createdBy.textContent = user.UserName;
     }
+    
+    async function initAppInfo(){
+        await getAllLicenseClasses()
+        await getApplicationFees()
+        await getCurrentUser()
+        applicationDate.textContent = new Date().toLocaleDateString()
+    }
+    
+    
+    addLocalDLAppBtn.addEventListener('click',()=>{
+        addLocalDLApp();
+    })
+    
+    nextBtn.addEventListener('click',()=>{
+        if(checkPersonID()){
+            searchPerson.style.display='none'
+            loginInfo.style.display='block'
+            nextBtn.style.display='none'
+            loginInfoBtn.disabled=false
+            addLocalDLAppBtn.disabled=false
+            initAppInfo()
+        }
+        else{
+            alert("please enter valide person info")
+        }
+    })   
+    
+    loginInfoBtn.addEventListener('click',()=>{
+        searchPerson.style.display='none'
+        nextBtn.style.display='none'
+        loginInfo.style.display='block'
+        
+    })
+    
+    searchPersonBtn.addEventListener('click',()=>{
+        loginInfo.style.display='none'
+        nextBtn.style.display='flex'
+        searchPerson.style.display='block'
+    })
+    
+    // licenseClassSelect.addEventListener('change',()=>{
+    //     if(licenseClassSelect.value!==''){
+    //         addLocalDLAppBtn.disabled=false
+    //     }else{
+    //         addLocalDLAppBtn.disabled=true
+    //     }
+    // })
+
 
     searchPersonF()
-    getAllLicenseClasses()
-    getApplicationFees()
-    getCurrentUser()
-    applicationDate.textContent = new Date().toLocaleDateString()
 </script>
 </html>

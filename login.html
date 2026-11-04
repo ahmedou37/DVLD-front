@@ -133,7 +133,6 @@
             </div>
         </div>
     </div>
-    <div id="main-page"></div>
 </body>
 <script>
     var url=`https://localhost:44359/api/users/login`
@@ -144,7 +143,6 @@
     let rememberMeInput = document.getElementById("remember-me-input")
     let invalidPasswordNote = document.getElementById("invalid-password-note")
     let loginPage = document.getElementById("login-page")
-    let mainPage = document.getElementById("main-page")
     
     
     async function login() {
@@ -179,28 +177,8 @@
                 localStorage.setItem('username',"")
                 localStorage.setItem('password',"")   
             }
-           // loginPage.style.display='none'
             window.location.href ="main.html" 
         }
-        console.log("data ",data)
-    }
-    
-    async function loadMainPage() {  
-
-        const response = await fetch('main.html');
-        const html = await response.text();
-        mainPage.innerHTML = html;
-        
-        const scripts = document.querySelectorAll('#main-page script');
-        scripts.forEach(oldScript => {
-            const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
-            newScript.textContent = oldScript.textContent;
-            oldScript.parentNode.replaceChild(newScript, oldScript);
-        });
-
     }
 
 

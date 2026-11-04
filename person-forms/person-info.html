@@ -94,7 +94,7 @@
         cursor: default;
     }
     #close-person-info-page{
-        right:10px ;
+        right:12px ;
         bottom: 10px;
         position: absolute;
         width: 85px;
@@ -231,7 +231,6 @@
         }
         editePersonLink.classList.remove('disabled-link')
 
-
        const response = await fetch(`${url}/people/${personID}`,{
             method:"GET",
             headers:{
@@ -255,7 +254,7 @@
         nationalNo.textContent=person.NationalNo
         FullName.textContent=`${person.FirstName} ${person.LastName}`
         date.textContent=person.DateOfBirth.split("T")[0]
-        gendor.textContent=person.Gendor === 0 ? 'Male' : 'Female'
+
         if(person.Gendor==1){
             gendor.textContent='Female'
             gendorImg.src='../images/Woman 32.png'
@@ -295,9 +294,7 @@
         const scripts = document.querySelectorAll('#person-info-update-person-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+         
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -316,5 +313,6 @@
 
     getPersonID()
     getCountryName()
+    // loadUpdatePersonDialoge()
 </script>
 </html>

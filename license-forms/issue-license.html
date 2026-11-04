@@ -115,9 +115,7 @@
             const scripts = issueLicenseLocalDLAppFullInfoPlaceholder.querySelectorAll('script');
             scripts.forEach(oldScript => {
                 const newScript = document.createElement('script');
-                Array.from(oldScript.attributes).forEach(attr => {
-                    newScript.setAttribute(attr.name, attr.value);
-                });
+             
                 newScript.textContent = oldScript.textContent;
                 oldScript.parentNode.replaceChild(newScript, oldScript);
             });
@@ -144,6 +142,8 @@
             }
 
             alert("license issued successfully !")
+
+            closeIssueLicensePage.click()
 
             const data = await response.json();
             console.log("data ",data)

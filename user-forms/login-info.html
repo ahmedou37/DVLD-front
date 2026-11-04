@@ -30,35 +30,35 @@
         <div class="info-container">Username :<span id="user-name">????</span></div>
         <div class="info-container">IsActive :<span id="is-active">????</span></div>
     </div>
-    </body>
+</body>
 
 <script>
-        var UserID = window.userID || 1024;
+    var UserID = window.userID || 1024;
 
-        var userID = document.getElementById('user-id')
-        var nationalNo = document.getElementById('national-no')
-        var userName = document.getElementById('user-name')
-        var isActive = document.getElementById('is-active')
+    var userID = document.getElementById('user-id')
+    var nationalNo = document.getElementById('national-no')
+    var userName = document.getElementById('user-name')
+    var isActive = document.getElementById('is-active')
 
-        var url = "https://localhost:44359/api"
+    var url = "https://localhost:44359/api"
 
-        async function getUserID(){
-            const response = await fetch(`${url}/users/${UserID}`,{
-                method:"GET",
-                headers:{
-                    
-                }
-      })
+    async function getUserID(){
+        const response = await fetch(`${url}/users/${UserID}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
 
         if(!response.ok){
             console.log("something with getting users request")
         }
 
 
-       const User = await response.json();
+        const User = await response.json();
 
-       console.log(User)
-       renderUser(User)
+        console.log(User)
+        renderUser(User)
 
     }
 
@@ -68,8 +68,6 @@
         userName.textContent=User.UserName
         isActive.textContent=User.isActive?'Yes':'No'
     }
-
-
 
     getUserID()
 

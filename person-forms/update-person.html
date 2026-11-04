@@ -8,16 +8,18 @@
 <style>
     .invalid-note{
         background-color : red;
-        padding: 2px 7px ;
+        padding: 1px 5px ;
         border-radius: 50%;
         color: white;
         display: none;
+        margin-left: 2px;
     }
     .update-person-container{
         display: flex;
         flex-direction: column;
         gap: 10px;
-        max-width: 640px !important;
+        max-width: 730px !important;
+        width: 680px !important;
         align-self: center;
     }     
     #update-person-title{
@@ -27,12 +29,12 @@
     .info{
         margin-top : 0px;
     }   
-    .update-person-inputs-container{
+    .update-person-container .inputs-container{
         display: flex;
         flex-direction: column;
         gap: 10px;
         border : 1px solid black;
-        padding:15px ;
+        padding:15px 10px 15px 15px;
         /* height: 49%; */
     }
     .update-person-container .inputs-line{
@@ -62,7 +64,7 @@
         display: inline-block;
         width:105px !important;
         color: black;
-        font-width: bold;
+        font-weight: 550;
     }
     .update-person-btns-container{
         display: flex;
@@ -80,16 +82,30 @@
         margin:0px !important;
     }
     #update-person-dialog , #person-info-update-person-dialog{
-        max-width: 680px !important;
-        width: 640px !important;
+        max-width: 899px !important;
+        width: 700px !important;
         padding:20px 10px;
         min-height: 0px !important;
-        height: 240px !important;
+        height: 235px !important;
+        position: fixed;
     }
     #update-person-country{
         background-color: white !important;
     }
 
+    .update-person-container .input-container{
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        flex: 0 0 auto;
+        width:325px; 
+    }
+    .update-person-checkbox-input{
+        margin-left:0px !important;
+    }
+    .update-person-checkbox-input ~.update-person-labels{
+        font-weight:100 !important;
+    }
 </style>
 <body>
     <div class="update-person-container">
@@ -97,7 +113,7 @@
             <h2 id="update-person-title">Update Person</h2>
             <div class="person-id"> PersonID : <span id="added-person-id">N/A</span></div>
         </div>
-        <div class="update-person-inputs-container">
+        <div class="inputs-container">
             <div class="inputs-line">
                 <div class="input-container">
                     <label class="update-person-labels" for="update-person-first-name">First Name :</label> 
@@ -138,7 +154,7 @@
                 <div class="input-container">
                     <label class="update-person-labels" style="width: 104px !important;" for="update-person-country">Country :</label>
                     <img class="btns-imgs input-imgs" src="../images/Country 32.png" alt="">
-                    <select  style="width: 155px !important;" class="update-person-input" id="update-person-country">
+                    <select  style="width: 159px !important;" class="update-person-input" id="update-person-country">
                         <option value="90">Jordan</option>
                     </select>
                 </div>
@@ -170,6 +186,7 @@
     var invalidLastName = document.getElementById('invalid-lastName')
     var updatePersonBtn = document.getElementById('update-person-btn')
     var addedPersonID = document.getElementById('added-person-id')
+    var initNationalNo =0;
 
     var url = "https://localhost:44359/api"
 
@@ -190,9 +207,8 @@
        const person = await response.json();
 
        await getAllCountries(person.NationalityCountryID)
-       console.log(person)
-       renderPerson(person)
 
+       renderPerson(person)
     }
 
     function renderPerson(person){
@@ -212,6 +228,8 @@
             isMale=false
         }
         addedPersonID.textContent=person.PersonID
+
+        initNationalNo=person.NationalNo
     }
 
     async function updatePersonF() {
@@ -234,19 +252,29 @@
         });
        
         const data = await response.json();
- 
-        console.log("data ",data)
+
+        if(data){
+            alert("person updated succesfully !")
+        }
     }
 
-    function updatePersonValidation(){
-        if(nationalNo.value===''){
-            invalidNationalNo.style.display='inline'
+    async function updatePersonValidation(){
+        invalidNationalNo.style.display='none'
+        invalidFirstName.style.display='none'
+        invalidLastName.style.display='none'
+
+       if (firstName.value === '') {
+            invalidFirstName.style.display = 'inline';
         }
-        else if(firstName.value===''){
-            invalidFirstName.style.display='inline'
+        else if (lastName.value === '') {
+            invalidLastName.style.display = 'inline';
         }
-        else if(lastName.value===''){
-            invalidLastName.style.display='inline'
+        else if (nationalNo.value === '') {
+            invalidNationalNo.style.display = 'inline';
+        }
+        else if(await checkIfNationalNoExiste()){
+            invalidNationalNo.style.display = 'inline';
+            alert("National Number already used!")        
         }
         else{
             invalidNationalNo.style.display='none'
@@ -275,15 +303,15 @@
     }
     
     function renderSelectOption(countries , currentCountryID){
-        console.log(currentCountryID)
+        console.log("current country ID + " + currentCountryID)
         for (let i = 0 ; i < countries.length ; i++){
             let option = document.createElement('option');
             
             option.value=countries[i].CountryID
             option.textContent=countries[i].CountryName
-            if(currentCountryID.toString()===option.value){
+
+            if(currentCountryID.toString()===option.value){//can i do better optimization here ?
                 option.selected=true
-                console.log("yes")
             }
             
             updatePersonCountry.appendChild(option);
@@ -291,6 +319,9 @@
     }
 
     async function checkIfNationalNoExiste() {
+        if(initNationalNo===nationalNo.value){
+            return false;
+        }
 
         const response = await fetch(`${url}/people/isNationalNoExist`,{
             method:"POST",
@@ -302,22 +333,11 @@
        
         const data = await response.json();
  
-        console.log("data ",data)
-        checkNationalNo(data)
+        return data
     }
 
-    async function checkNationalNo(isExist) {
 
-        if(isExist){
-            invalidNationalNo.style.display='inline'
-        }
-        else{
-            invalidNationalNo.style.display='none'
-        }
-    }
-    
-    //country.addEventListener('input',()=>{ console.log(country.value)})
-    nationalNo.addEventListener('input',()=>{ checkIfNationalNoExiste()})
+    // nationalNo.addEventListener('input',()=>{ checkIfNationalNoExiste()})
 
     malCheckbox.addEventListener('change',()=>{
         if(malCheckbox.checked){     

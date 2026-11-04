@@ -342,9 +342,7 @@ dialog{
         const scripts = dialog.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+          
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -374,6 +372,7 @@ dialog{
     driversMenuLicenseHistory.addEventListener('click',()=>{
         loadDialog(licenseHistoryDialog, '../license-forms/license-history.html', 'close-license-history-page')
     })
+    // personID=1
     // loadDialog(licenseHistoryDialog, '../license-forms/license-history.html', 'close-license-history-page')
     
     renderSelectOption()

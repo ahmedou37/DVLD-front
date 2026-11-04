@@ -16,12 +16,11 @@
         position: relative;
         overflow-y: hidden;
         height: 100%;
-        gap: 0px;
     }
 
     .add-international-license-container #main-title{
         color: rgb(231, 11, 11);
-        margin: 0px auto;
+        margin: 10px auto;
         font-size: 25px;
         font-weight: bold;
         text-align: center;
@@ -135,9 +134,7 @@
         right: 27px;
     }   
    
-    button{
-        min-width: 70px;
-    }
+    
     #license-history-dialog{
         padding:0px  !important;
         width:725px !important;
@@ -145,8 +142,8 @@
   
     #add-int-license-dialog {
         max-height: 100% !important;
-        height: 597px !important;
-        width: 570px !important;
+        height: 555px !important;
+        width: 610px !important;
         padding:0px 10px !important;
         max-width: 2000px;
         top:1px !important;
@@ -172,7 +169,7 @@
     }
     .add-international-license-container .btns-container{
         right:10px;
-        bottom:8px
+        bottom:10px
     }
 </style>    
 <body>
@@ -203,7 +200,7 @@
             <div class="app-info-container">
                 <span class="app-info-label">License ID :</span>
                 <img src="../images/Number 32.png" alt="" class="input-imgs" />
-                <span id="local-license-id">????</span>
+                <span id="add-int-local-license-id">????</span>
             </div>
             <div class="app-info-container">
                 <span class="app-info-label">Issue Date :</span>
@@ -259,7 +256,7 @@
     var ilApplicationId = document.getElementById('il-application-id');
     var ilLicenseId = document.getElementById('il-license-id');
     var applicationDate = document.getElementById('application-date');
-    var localLicenseId = document.getElementById('local-license-id');
+    var localLicenseId = document.getElementById('add-int-local-license-id');
     var issueDate = document.getElementById('issue-date');
     var expirationDate = document.getElementById('expiration-date');
     var fees = document.getElementById('fees');
@@ -283,31 +280,36 @@
         const scripts = document.querySelectorAll('#search-license-page script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+            
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
-        document.getElementById("search-license-input").addEventListener('input',()=>{
-            localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
-            if (!showLicenseHistoryLink.classList.contains('disabled')) {
-                showLicenseHistoryLink.classList.add('disabled');
-            }
+        document.getElementById("search-license-input").addEventListener('keydown',(e)=>{
+            // localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
+            if(e.key==='Enter'){
+                if (!showLicenseHistoryLink.classList.contains('disabled')) {
+                    showLicenseHistoryLink.classList.add('disabled');
+                }
 
-           tryEnableHistoryLink()
+                if(enableTimeoutInt){
+                    clearTimeout(enableTimeoutInt)
+                }
+                tryEnableHistoryLink()
+            }
         })
 
     }
 
+    var enableTimeoutInt;
     function tryEnableHistoryLink(attempt = 0) {
         const el = document.getElementById('license-info-person-name');
         if (el && el.textContent !== '????') {
+            localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
             showLicenseHistoryLink.classList.remove('disabled');
             return;
         }
         if (attempt < 3) {
-            setTimeout(() => tryEnableHistoryLink(attempt + 1), 1000);
+            enableTimeoutInt= setTimeout(() => tryEnableHistoryLink(attempt + 1), 300);
         }
     }
 
@@ -353,7 +355,6 @@
         ilApplicationId.textContent = "????";
         ilLicenseId.textContent = "????";
 
-        localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
 
         loadFees();
         loadCreatedBy();
@@ -432,9 +433,6 @@
         const scripts = document.querySelectorAll('#license-history-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -453,9 +451,6 @@
         const scripts = document.querySelectorAll('#international-license-info-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });

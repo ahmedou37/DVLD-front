@@ -143,12 +143,13 @@
         min-width: 70px;
     }
    
-    #release-license-dialog , #release-detained-license-dialog{
+    #release-license-dialog , #release-detained-license-dialog ,#release-dialog{
         max-height: 100% !important;
         height: 513px !important;
         width: 650px !important;
         max-width: 100% !important;
-        padding:20px 0px !important
+        padding:20px 0px !important;
+        position: fixed;
     }
 
     #release-license-btn{
@@ -263,9 +264,6 @@
     var releaseLicenseHistoryDialog = document.getElementById('release-license-history-dialog');
     var licenseHistory = document.getElementById('release-license-history');
 
-    // Holds the currently-loaded detained license object
-    var currentDetainedLicense = null;
-
     async function loadSearchLicense() {
         const response = await fetch('../license-forms/search-license.html');
         const html = await response.text();
@@ -274,53 +272,58 @@
         const scripts = document.querySelectorAll('#release-search-license-page script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+       
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
 
-        document.getElementById("search-license-input").addEventListener('input', async () => {
-            if (!showLicenseHistoryLink.classList.contains('disabled')) {
-                showLicenseHistoryLink.classList.add('disabled');
+        document.getElementById("search-license-input").addEventListener('keydown', async (e) => {
+            if(e.key==='Enter'){
+                resetDetainInfo()
+
+                if (!showLicenseHistoryLink.classList.contains('disabled')) {
+                    showLicenseHistoryLink.classList.add('disabled');
+                }
+                        
+                if(loadDetainTimout){
+                    clearTimeout(loadDetainTimout)
+                }
+                await tryLoadDetainInfo();
+                
+                if(enableTimeout){
+                    clearTimeout(enableTimeout)
+                }
+                tryEnableHistoryLink();
             }
-
-            releaseLocalLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
-
-            await tryLoadDetainInfo();
-
-            tryEnableHistoryLink();
         });
     }
-
-    // Waits for the search-license form to populate the person name, then
-    // fetches the detained license info for the current license.
+    
+    var enableTimeout;
     function tryEnableHistoryLink(attempt = 0) {
         const el = document.getElementById('license-info-person-name');
         if (el && el.textContent !== '????') {
+            releaseLocalLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
             showLicenseHistoryLink.classList.remove('disabled');
             return;
         }
         if (attempt < 3) {
-            setTimeout(() => tryEnableHistoryLink(attempt + 1), 1000);
+           let enableTimeout= setTimeout(() => tryEnableHistoryLink(attempt + 1), 400);
         }
     }
 
-    // Fetch the detained license info and application fees once a license is found
+    var loadDetainTimout;
     async function tryLoadDetainInfo(attempt = 0) {
         const personName = document.getElementById('license-info-person-name');
 
-        // If license info hasn't fully loaded yet, retry a few times
         if (!personName || personName.textContent === '????' || !(window.licenseID > 0)) {
-            if (attempt < 3) {
-                setTimeout(() => tryLoadDetainInfo(attempt + 1), 800);
+            if (attempt < 4) {
+                setTimeout(() => tryLoadDetainInfo(attempt + 1), 300);
             }
             return;
         }
 
-        // If this license is not detained, nothing to load
         if (!isLicenseDetained()) {
+            alert("licens not detained !")
             resetDetainInfo();
             return;
         }
@@ -329,7 +332,6 @@
     }
 
     function resetDetainInfo() {
-        currentDetainedLicense = null;
         releaseDetainId.textContent = "????";
         releaseDetainDate.textContent = "????";
         releaseFineFees.textContent = "????";
@@ -339,6 +341,7 @@
     }
 
     async function loadDetainInfo() {
+
         try {
             const response = await fetch(`${url}/licenses/detainedLicenses/byLicenseID/${window.licenseID}`, {
                 method: "GET",
@@ -352,7 +355,10 @@
             }
 
             const detained = await response.json();
-            currentDetainedLicense = detained;
+            
+            if(detained.DetainID===0){
+                return ;
+            }
 
             releaseDetainId.textContent = detained.DetainID;
             releaseDetainDate.textContent = formatDate(new Date(detained.DetainDate));
@@ -361,7 +367,6 @@
 
             await loadCreatedBy(detained.CreatedByUserID);
 
-            // Application Fees for Release License application type (appTypeID = 5)
             const appFees = await loadApplicationFees();
 
             if (appFees != null) {
@@ -370,7 +375,6 @@
                 releaseTotalFees.textContent = total;
             }
 
-            // R.L Application ID will be returned by the release API later
             releaseApplicationId.textContent = "????";
         }
         catch (e) {
@@ -420,7 +424,7 @@
             return;
         }
 
-        const response = await fetch(`${url}/licenses/release?licenseID=${window.licenseID}`, {
+        const response = await fetch(`${url}/licenses/release?detainID=${Number(releaseDetainId.textContent)}`, {
             method: "POST",
             headers: {}
         });
@@ -463,9 +467,7 @@
         const scripts = document.querySelectorAll('#release-license-history-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+       
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -482,6 +484,7 @@
     });
 
 
+    resetDetainInfo()
     loadSearchLicense();
 
 </script>

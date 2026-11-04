@@ -278,7 +278,7 @@
 
 <script>
     var url = "https://localhost:44359/api";
-    var appTypeID = 2;
+    var appTypeID = 3;
     var replacementMode = window.replacementMode || 1
 
     var searchLicensePage = document.getElementById("search-license-page");
@@ -312,34 +312,38 @@
         const scripts = document.querySelectorAll('#search-license-page script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+        
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
 
         let timeout ;
-        document.getElementById("search-license-input").addEventListener('input',()=>{
-            if (!showLicenseHistoryLink.classList.contains('disabled')) {
-                showLicenseHistoryLink.classList.add('disabled');
+        document.getElementById("search-license-input").addEventListener('keydown',(e)=>{
+            if(e.key==='Enter'){
+                if (!showLicenseHistoryLink.classList.contains('disabled')) {
+                    showLicenseHistoryLink.classList.add('disabled');
+                }
+
+                if(enableTimeoutRp){
+                    clearTimeout(enableTimeoutRp)
+                }
+                tryEnableHistoryLink()
             }
-            localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
-
-           tryEnableHistoryLink()
         })
- 
-
+        
+        
     }
-
+    
+    var enableTimeoutRp;
     function tryEnableHistoryLink(attempt = 0) {
         const el = document.getElementById('license-info-person-name');
         if (el && el.textContent !== '????') {
+            localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
             showLicenseHistoryLink.classList.remove('disabled');
             return;
         }
         if (attempt < 3) {
-            setTimeout(() => tryEnableHistoryLink(attempt + 1), 1000);
+            enableTimeoutRp= setTimeout(() => tryEnableHistoryLink(attempt + 1), 400);
         }
     }
 
@@ -386,8 +390,6 @@
 
         replacementApplicationId.textContent = "????";
         replacementLicenseId.textContent = "????";
-
-        localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
 
         await loadApplicationFees();
         loadCreatedBy();
@@ -462,9 +464,7 @@
         const scripts = document.querySelectorAll('#license-history-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+        
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -485,10 +485,12 @@
         if(replacementMode===1){
             replacementTitle.textContent='Damage'
             replacementUrl='replacement-for-damage'
+            window.appTypeID=4
         }
         else if(replacementMode===2){
             replacementTitle.textContent='Lost'
             replacementUrl='replacement-for-lost'
+            window.appTypeID=3
         }
     }
  

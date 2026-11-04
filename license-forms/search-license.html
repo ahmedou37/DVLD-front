@@ -60,6 +60,7 @@
 <script>
     var searchLicenseInput = document.getElementById("search-license-input");
     var searchLicenseInfo = document.getElementById("search-license-info");
+    window.licenseID=null
 
     async function loadSearchedLicense() {
         const response = await fetch('../license-forms/driver-license-info.html');
@@ -69,9 +70,7 @@
         const scripts = document.querySelectorAll('#search-license-info script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+        
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -90,6 +89,9 @@
             loadSearchedLicense();
         }
     });
+    searchLicenseInput.value=null
+    searchLicenseInfo.innerHTML=''
+    
     loadSearchedLicense()
 
 </script>

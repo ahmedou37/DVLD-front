@@ -325,29 +325,33 @@
         const scripts = document.querySelectorAll('#search-license-page script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+        
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
 
         let timeout ;
-        document.getElementById("search-license-input").addEventListener('input',()=>{
-            if (!showLicenseHistoryLink.classList.contains('disabled')) {
-                showLicenseHistoryLink.classList.add('disabled');
+        document.getElementById("search-license-input").addEventListener('keydown',(e)=>{
+            if(e.key==='Enter'){
+                if (!showLicenseHistoryLink.classList.contains('disabled')) {
+                    showLicenseHistoryLink.classList.add('disabled');
+                }
+
+                if(enableTimeoutRn){
+                    clearTimeout(enableTimeoutRn)
+                }
+                tryEnableHistoryLink()
             }
-            localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
-
-           tryEnableHistoryLink()
         })
- 
-
+        
+        
     }
-
+    
+    var enableTimeoutRn;
     function tryEnableHistoryLink(attempt = 0) {
         const el = document.getElementById('license-info-person-name');
         if (el && el.textContent !== '????') {
+            localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
             getLicenseFees().then(() => {
                 showLicenseHistoryLink.classList.remove('disabled');
             });
@@ -355,7 +359,7 @@
             return;
         }
         if (attempt < 3) {
-            setTimeout(() => tryEnableHistoryLink(attempt + 1), 1000);
+            enableTimeoutRn= setTimeout(() => tryEnableHistoryLink(attempt + 1), 300);
         }
     }
 
@@ -438,7 +442,8 @@
         rlApplicationId.textContent = "????";
         rlLicenseId.textContent = "????";
 
-        localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
+        // localLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
+
 
         await loadApplicationFees();
         loadTotalFees();
@@ -512,7 +517,6 @@
     });
 
     async function loadLicenseHistoryDialog() {
-        console.log("called")
         intIntlicenseHistoryDialog.style.display = 'flex';
         const response = await fetch('../license-forms/license-history.html');
         const html = await response.text();
@@ -521,9 +525,7 @@
         const scripts = document.querySelectorAll('#license-history-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+        
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });

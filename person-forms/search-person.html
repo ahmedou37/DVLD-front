@@ -44,7 +44,6 @@
 
 <script>
 
-    //window.personID =  0;
     var url = "https://localhost:44359/api/users"
     var searchPersonFilterInput = document.getElementById("search-person-filter-input");
     var searchPersonInput = document.getElementById("search-person-input");
@@ -52,64 +51,61 @@
     var personInfo = document.getElementById("search-person-info")
   //  var personInfoHeader = document.getElementById("person-info-header")
    
-  
 
-async function loadSearchedPerson() {
-    
-    const response = await fetch('../person-forms/person-info.html');
-    const html = await response.text();
-    personInfo.innerHTML = html;
-    
-    const scripts = document.querySelectorAll('#search-person-info script');
-    scripts.forEach(oldScript => {
-        const newScript = document.createElement('script');
-        Array.from(oldScript.attributes).forEach(attr => {
-            newScript.setAttribute(attr.name, attr.value);
+    async function loadSearchedPerson() {
+        
+        const response = await fetch('../person-forms/person-info.html');
+        const html = await response.text();
+        personInfo.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#search-person-info script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+       
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
         });
-        newScript.textContent = oldScript.textContent;
-        oldScript.parentNode.replaceChild(newScript, oldScript);
-    });
-    document.getElementById("person-info-header").style.display='none'
-}
-
-
-function checkIfSearchDisable(){
-    if(window.searchDisable){
-        searchPersonInput.disabled=true
-        searchPersonFilterInput.disabled=true
-        searchPersonInput.value=window.personID
+        document.getElementById("person-info-header").style.display='none'
     }
-}
 
-var selectOptions = ['NationalNO' , 'FullName'  ]
 
-function renderSelectOption(){
-    
-    for (let i = 0 ; i < selectOptions.length ; i++){
-        let option = document.createElement('option');
-        
-        option.value=selectOptions[i]
-        option.textContent=selectOptions[i]
-        
-        searchPersonFilterInput.appendChild(option);
+    function checkIfSearchDisable(){
+        if(window.searchDisable){
+            searchPersonInput.disabled=true
+            searchPersonFilterInput.disabled=true
+            searchPersonInput.value=window.personID
+        }
     }
-    
-}
-renderSelectOption()
 
-checkIfSearchDisable()
+    var selectOptions = ['NationalNO' , 'FullName'  ]
 
+    function renderSelectOption(){
+        
+        for (let i = 0 ; i < selectOptions.length ; i++){
+            let option = document.createElement('option');
+            
+            option.value=selectOptions[i]
+            option.textContent=selectOptions[i]
+            
+            searchPersonFilterInput.appendChild(option);
+        }
+        
+    }
 
-searchPersonInput.addEventListener('keydown',(e)=>{
-    if(e.key==='Enter'){
-        window.personID=e.target.value
+    searchPersonInput.addEventListener('keydown',(e)=>{
+        if(e.key==='Enter'){
+            window.personID=e.target.value
+            loadSearchedPerson()
+        }
+    })
+
+    renderSelectOption()
+
+    checkIfSearchDisable()
+
+    // if(window.personID && window.personID >0){
         loadSearchedPerson()
-    }
-})
-
-
-
-loadSearchedPerson()
+    //}
 
 </script>
 </html>

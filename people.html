@@ -40,10 +40,7 @@ form button{
     border-radius: 5px;
     cursor: pointer;
 }
-.input-container{
-   display: flex;
-   gap: 3px;
-}
+
 .people-inputs{
     height: 20px;
     margin-left: 10px;
@@ -64,9 +61,9 @@ form button{
     height: 270px !important;
     border: 1px solid rgb(97, 94, 94);
 }
-dialog label{
+/* dialog label{
     width:70px
-}
+} */
 .person-input-container{
     align-self: center;
     width: 400px;
@@ -301,7 +298,7 @@ dialog{
 <script>
 
     window.personID = 0;
-    var url = "https://localhost:44359/api/people"
+    var usersUrl = "https://localhost:44359/api/people"
     var peopleTable = document.getElementById("people-table");
     var peopleAddButton = document.getElementById("people-add-btn");
     var peopleSelectFilterInput = document.getElementById("people-filter-input");
@@ -341,10 +338,8 @@ dialog{
     }
 
     async function getAllPeople(){
-        const response = await fetch(`${url}`,{
-            method:"GET",
-            headers:{               
-            }
+        const response = await fetch(`${usersUrl}`,{
+            method:"GET"
         })
 
         if(!response.ok){
@@ -353,8 +348,8 @@ dialog{
         
         people = await response.json();
         
-        await getAllCountries();
-       //console.log(people)
+       await getAllCountries();
+
         renderPeople(people)    
     }
 
@@ -401,7 +396,7 @@ dialog{
     }
     
     async function addPerson(person){
-        promise =await fetch(`${url}`,{
+        promise =await fetch(`${usersUrl}`,{
             method:"POST",
             headers:{ },
             body:{person}
@@ -409,9 +404,11 @@ dialog{
     }
 
     async function deletePerson(){
-        promise =await fetch(`${url}/${window.personID}`,{
+        promise =await fetch(`${usersUrl}/${window.personID}`,{
             method:"DELETE",
         })
+
+        alert("person deleted succesfully !")
         deletePersonDialog.style.display='none'
         getAllPeople()
     }
@@ -518,9 +515,7 @@ dialog{
         const scripts = document.querySelectorAll('#person-info-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+       
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -530,6 +525,7 @@ dialog{
             personInfoDialog.innerHTML=''
         })
     }
+    
 
 
     async function loadUpdatePersonDialog() {
@@ -543,9 +539,7 @@ dialog{
         const scripts = document.querySelectorAll('#update-person-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+            
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -553,6 +547,7 @@ dialog{
         document.getElementById("close-update-person-page").addEventListener('click',()=>{ 
             updatePersonDialog.style.display='none';
             updatePerson.innerHTML=''
+            getAllPeople()
         }) 
     }
 
@@ -566,9 +561,7 @@ dialog{
         const scripts = document.querySelectorAll('#add-person-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+            
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -576,6 +569,7 @@ dialog{
         document.getElementById("close-add-person-page").addEventListener('click',()=>{ 
             addPersonDialog.style.display='none';
             addPersonDialog.innerHTML = '';
+            getAllPeople()
         })
     }
 
@@ -607,8 +601,10 @@ dialog{
 
     getAllPeople()
 
-    // personID=1;
+    personID=1;
     // loadPerson()
+    // loadAddPersonDialog()
+    // loadUpdatePersonDialog()
 </script>
 
 </html>

@@ -179,15 +179,6 @@
         width:100%;
     }
 
-    #detain-license-dialog{
-        max-height: 100% !important;
-        height: 503px !important;
-        width: 650px !important;
-        max-width: 100% !important;
-        padding:20px 0px !important;
-        padding-bottom: 0px !important;
-    }
-
     #detain-license-btn{
         width: 92px;
     }
@@ -297,31 +288,36 @@
         const scripts = document.querySelectorAll('#detain-search-license-page script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+          
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
 
-        document.getElementById("search-license-input").addEventListener('input',()=>{
-            if (!showLicenseHistoryLink.classList.contains('disabled')) {
-                showLicenseHistoryLink.classList.add('disabled');
+        document.getElementById("search-license-input").addEventListener('keydown',(e)=>{
+            if(e.key==='Enter'){
+                if (!showLicenseHistoryLink.classList.contains('disabled')) {
+                    showLicenseHistoryLink.classList.add('disabled');
+                }
+                
+                if(enableTimeoutDt){
+                    clearTimeout(enableTimeoutDt)
+                }
+                tryEnableHistoryLink()
             }
-            detainLocalLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
-
-            tryEnableHistoryLink()
-        })
+        })          
     }
-
+    
+    var enableTimeoutDt;
     function tryEnableHistoryLink(attempt = 0) {
         const el = document.getElementById('license-info-person-name');
         if (el && el.textContent !== '????') {
+            console.log("yes is " +detainId.textContent)
+            detainLocalLicenseId.textContent = window.licenseID ;
             showLicenseHistoryLink.classList.remove('disabled');
             return;
         }
         if (attempt < 3) {
-            setTimeout(() => tryEnableHistoryLink(attempt + 1), 1000);
+            enableTimeoutDt= setTimeout(() => tryEnableHistoryLink(attempt + 1), 400);
         }
     }
 
@@ -349,7 +345,7 @@
 
         detainId.textContent = "????";
 
-        detainLocalLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
+        // detainLocalLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
 
         loadCreatedBy();
     }
@@ -413,9 +409,7 @@
         const scripts = document.querySelectorAll('#detain-license-history-dialog script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+          
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });

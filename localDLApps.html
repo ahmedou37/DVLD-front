@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <style>
-    body{
+body{
     overflow: hidden;
     padding:0px !important;
     margin: 0px;
@@ -104,11 +104,16 @@ tr{
     cursor: pointer;
 } 
 
+#localDLApp-menu{
+    width:250px !important
+}
 #schedule-test-item{
     position: relative;
 }
 #schedule-test-item:hover #schedule-test-submenu{
     display: flex;
+    background-color: rgb(191, 210, 250);
+    border: 0.5px solid rgb(150, 182, 252);
 }
 #schedule-test-submenu{
     display: none;
@@ -128,6 +133,10 @@ tr{
     padding: 0px 3px;
     cursor: pointer;
     font-size: 13px;
+}
+#schedule-test-submenu button:hover{
+    background-color: rgb(191, 210, 250);
+    border: 0.5px solid rgb(150, 182, 252);
 }
 
 
@@ -441,33 +450,33 @@ tr{
                 NationalNo : person ? person.NationalNo : "????",
                 FullName : person ? person.FirstName + " " + person.LastName : "????"
             })
+            await getApplicationsInfo(apps[i].ApplicationID)
         }
 
-        await getApplicationsInfo()
+        //await getApplicationsInfo()
 
         console.log(localDLApps)
         renderLocalDLApps(localDLApps)
         //test()
     }
 
-    async function getApplicationsInfo(){
-        for(let i=0 ; i<localDLApps.length ; i++){
-            const response = await fetch(`${url}/apps/${localDLApps[i].ApplicationID}`,{
-                method:"GET",
-                headers:{
-                    
-                }
-            })
-
-            if(!response.ok){
-                console.log("something with getting app request")
-                continue;
+    async function getApplicationsInfo(applicatioID){
+        //for(let i=0 ; i<localDLApps.length ; i++){
+        const response = await fetch(`${url}/apps/${applicatioID}`,{
+            method:"GET",
+            headers:{
+                
             }
+        })
 
-            const app = await response.json();
-            localDLApps[i].ApplicationDate = app.ApplicationDate.split('T')[0]
-            localDLApps[i].ApplicationStatus = app.ApplicationStatus
+        if(!response.ok){
+            console.log("something with getting app request")
+            return ;
         }
+
+        const app = await response.json();
+        localDLApps[localDLApps.length -1].ApplicationDate = app.ApplicationDate.split('T')[0]
+        localDLApps[localDLApps.length -1].ApplicationStatus = app.ApplicationStatus
     }
 
     function searchLocalDLApps(){
@@ -694,9 +703,7 @@ tr{
         const scripts = dialog.querySelectorAll('script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+         
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });

@@ -8,7 +8,7 @@
 <style>
     .invalid-note {
         background-color: red;
-        padding: 2px 7px;
+        padding: 0.5px 5px;
         border-radius: 50%;
         color: white;
         display: none;
@@ -36,13 +36,13 @@
         flex-direction: column;
         gap: 10px;
         border: 1px solid black;
-        padding: 15px;
-        width: 640px;
+        padding: 15px 0px;
+        width: 690px;
     }
 
     .add-person-container .inputs-line {
         display: flex;
-        gap: 15px;
+        gap: 25px;
         align-items: flex-start;
     }
 
@@ -54,10 +54,10 @@
         width:310px; 
     }
 
-    .add-person-container input,
+    /* .add-person-container input,
     .add-person-container select {
         width: 170px;
-    }
+    } */
 
     .add-person-container select {
         margin: 0px !important;
@@ -108,12 +108,29 @@
     }
     #add-person-dialog{
         max-width: 790px !important;
-        width: 673px !important;
+        width: 690px !important;
         padding:10px 15px 30px 15px!important;
+        height: 240px !important;
+    }
+   
+    .checkbox-imgs{
+        margin: 0px !important;
     }
     
-    .add-person-container input{
-        width: 170px !important;
+    .add-person-checkbox{
+        margin: 0px !important;
+    }
+
+    .add-person-inputs ,.add-person-container select {
+        min-width: 160px !important;
+        width: 160px !important;
+        background-color: white !important;
+    }
+    .add-person-container input[type="date"]{
+        padding:0px 2px !important;
+    }
+    .add-person-container input[type="checkbox"]{
+        min-width:0px!important;
     }
 </style>
 <body>
@@ -128,13 +145,13 @@
                 <div class="add-person-input-container">
                     <label class="person-labels" for="first-name">First Name :</label>
                     <img class="btns-imgs input-imgs" src="../images/Person 32.png" alt="">
-                    <input id="first-name">
+                    <input class="add-person-inputs" id="first-name">
                     <span class="invalid-note" id="invalid-firstName">!</span>
                 </div>
                 <div class="add-person-input-container">
                     <label class="person-labels" for="last-name">Last Name :</label>
                     <img class="btns-imgs input-imgs" src="../images/Person 32.png" alt="">
-                    <input id="last-name">
+                    <input class="add-person-inputs" id="last-name">
                     <span class="invalid-note" id="invalid-lastName">!</span>
                 </div>
             </div>
@@ -142,29 +159,29 @@
                 <div class="add-person-input-container">
                     <label class="person-labels" for="national-no">National No :</label>
                     <img class="btns-imgs input-imgs" src="../images/Number 32.png" alt="">
-                    <input id="national-no">
+                    <input class="add-person-inputs" id="national-no">
                     <span class="invalid-note" id="invalid-nationalNo">!</span>
                 </div>
                 <div class="add-person-input-container">
                     <label class="person-labels" for="date-of-birth">Date Of Birth:</label>
                     <img class="btns-imgs input-imgs" src="../images/Calendar 32.png" alt="">
-                    <input  type="date" id="date-of-birth" value="2006-08-20" max="2007-01-01">
+                    <input class="add-person-inputs" type="date" id="date-of-birth" value="2006-08-20" max="2007-01-01">
                 </div>
             </div>
             <div class="inputs-line">
                 <div class="gender-group">
                     <label class="person-labels">Gender :</label>
-                    <img class="btns-imgs input-imgs" src="../images/Man 32.png" alt="">
-                    <input type="checkbox" id="male-checkbox" checked>
+                    <img class="btns-imgs input-imgs checkbox-imgs" src="../images/Man 32.png" alt="">
+                    <input class="add-person-inputs" class="add-person-checkbox" type="checkbox" id="male-checkbox" checked>
                     <label class="gender-option" style="width: 35px !important;" for="male-checkbox">Male</label>
-                    <img class="btns-imgs input-imgs" src="../images/Woman 32.png" alt="">
-                    <input type="checkbox" id="female-checkbox">
+                    <img class="btns-imgs input-imgs checkbox-imgs" src="../images/Woman 32.png" alt="">
+                    <input class="add-person-inputs" class="add-person-checkbox" type="checkbox" id="female-checkbox">
                     <label class="gender-option" style="width: 63px !important;" for="female-checkbox">Female</label>
                 </div>
                 <div class="add-person-input-container">
                     <label id="country-label"  class="person-labels" for="country">Country :</label>
                     <img class="btns-imgs input-imgs" src="../images/Country 32.png" alt="">
-                    <select style="width: 170px !important;" id="country">
+                    <select style="width: 175px !important;" id="country">
                         <option value="90">Jordan</option>
                     </select>
                 </div>
@@ -227,18 +244,26 @@
 
         addedPersonID.textContent = data;
 
-        console.log("data ", data);
+        alert("person added ! with ID = "+data)
     }
 
-    function addPerson() {
-        if (nationalNo.value === '') {
-            invalidNationalNo.style.display = 'inline';
-        }
-        else if (firstName.value === '') {
+    async function addPerson() {   
+        invalidNationalNo.style.display = 'none';
+        invalidFirstName.style.display = 'none';
+        invalidLastName.style.display = 'none';
+
+        if (firstName.value === '') {
             invalidFirstName.style.display = 'inline';
         }
         else if (lastName.value === '') {
             invalidLastName.style.display = 'inline';
+        }
+        else if (nationalNo.value === '') {
+            invalidNationalNo.style.display = 'inline';
+        }
+        else if(await checkIfNationalNoExiste()){
+            invalidNationalNo.style.display = 'inline';
+            alert("National Number already used!")        
         }
         else {
             invalidNationalNo.style.display = 'none';
@@ -281,21 +306,10 @@
         });
 
         const data = await response.json();
-        console.log("data ", data);
-        checkNationalNo(data);
+        return data;
     }
 
-    async function checkNationalNo(isExist) {
-        if (isExist) {
-            invalidNationalNo.style.display = 'inline';
-        }
-        else {
-            invalidNationalNo.style.display = 'none';
-        }
-    }
-
-    country.addEventListener('input', () => { console.log(country.value); });
-    nationalNo.addEventListener('input', () => { checkIfNationalNoExiste(); });
+    // nationalNo.addEventListener('input', () => { checkIfNationalNoExiste(); });
 
     malCheckbox.addEventListener('change', () => {
         if (malCheckbox.checked) {

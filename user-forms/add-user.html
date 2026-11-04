@@ -159,7 +159,7 @@
             </div>
         <div class="btns-container"> 
             <button class="close-btns" id="close-add-user-page">close</button>
-            <button class="save-btns" disabled id="add-user-btn" >Save</button>
+            <button class="save-btns" id="add-user-btn" >Save</button>
         </div>
     </div>  
 </body>
@@ -189,9 +189,7 @@
         const scripts = document.querySelectorAll('#search-person script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+        
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -210,27 +208,50 @@
         window.personID=personID.textContent;
         return true;
     }
-
-  //  async function addUser(){
-  //      const promise = await fetch("https://localhost:44359/api/users",{
-  //          method:"POST",
-  //          headers:{
-  //              "Content-Type": "application/json"
-  //          },
-  //          body:JSON.stringify({
-  //              "UserName" : UserName ,
-  //              "Password" : Password , 
-  //              "PersonID" : PersonID , 
-  //              "isActive" :isActive
-  //          })
-  //      });
-  //      return promise
-  //  }
-
+    
+    
+    
+    
+    async function addUser() {
+        if(!checkLoginInput()){
+            // alert("please enter valide user info")
+            return ;
+        }
+        if(await isUserNameExiste()){
+            alert("username already used ! try another")
+            userNameInput.classList.add('invalid-input')
+            return ;
+        }
+        
+        const response = await fetch(`https://localhost:44359/api/users`,{
+            method:"POST",
+            body: JSON.stringify({
+                PersonID : window.personID , 
+                UserName : userNameInput.value ,
+                Password : passwordInput.value , 
+                IsActive : isActiveInput.checked ,
+            }),
+            headers:{
+                "Content-Type":"application/json"
+            }
+        });
+       
+        if(!response.ok){
+            console.log("error adding user")
+            return ;
+        }
+        
+        const data = await response.json();
+        
+        document.getElementById('user-id-input').textContent=data
+        
+        alert("user added ! with ID = "+data)    
+    }
+    
     function checkLoginInput(){
         if(!userNameInput.value ||userNameInput.value ==""){
             userNameInput.classList.add('invalid-input')
-            return false
+            return false                
         }
         userNameInput.classList.remove('invalid-input')
         if(!passwordInput.value ||passwordInput.value ==""){
@@ -245,46 +266,22 @@
         confirmPasswordInput.classList.remove('invalid-input')
         return true;
     }
-
-    function checkConfirmPassword() {
-
-        if(!(passwordInput.value === confirmPasswordInput.value)){
-            invalidConfirmPasswordNote.style.display="inline"
-            addUserBtn.disabled=true
-        }else{
-            invalidConfirmPasswordNote.style.display="none"
-            if(userNameInput.value!==''){
-                addUserBtn.disabled=false 
-            }
-        }
-    }  
-
-
-    async function addUser() {
-
-        const response = await fetch(`https://localhost:44359/api/users`,{
-            method:"POST",
-            body: JSON.stringify({
-                PersonID : window.personID , 
-                UserName : userNameInput.value ,
-                Password : passwordInput.value , 
-                IsActive : isActiveInput.value ,
-            }),
-            headers:{
-                "Content-Type":"application/json"
-            }
+    
+    async function isUserNameExiste(){
+        
+        const response = await fetch(`https://localhost:44359/api/users/isUserNameExiste?username=${userNameInput.value}`,{
+            method:"GET",
         });
        
         if(!response.ok){
-            console.log("error adding user")
+            console.log("error checking if username existe")
             return ;
         }
         const data = await response.json();
- 
-        document.getElementById('user-id-input').textContent=data
-        console.log("data ",data)
+        
+        return data;     
     }
-
+    
     async function addLoginInfo() {
         window.userID=0
         
@@ -295,42 +292,28 @@
         const scripts = document.querySelectorAll('#add-user-login-info script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+        
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
 
 
-        confirmPasswordInput.addEventListener('input',()=>{
-            if(passwordInput.value !==confirmPasswordInput.value){
-                addUserBtn.disabled=true
-                invalidPasswordNote.style.display='inline'
-            }
-            else{
-                addUserBtn.disabled=false
-                invalidPasswordNote.style.display='none'
-            }
-        })
+        // confirmPasswordInput.addEventListener('keydown',(e)=>{
+        //     addUserBtn.disabled=true
+
+        //     if(e.key==='Enter'){
+        //         if(passwordInput.value ===confirmPasswordInput.value){
+        //             addUserBtn.disabled=false
+        //             invalidPasswordNote.style.display='none'
+        //         }
+        //         else{
+        //             invalidPasswordNote.style.display='inline'
+        //         }
+        //     }
+        // })
 
     }
     
-    addUserBtn.addEventListener('click',()=>{
-        if(checkLoginInput()){
-            //let user ={UserName , Password};
-            let UserName=userNameInput.value
-            let Password=passwordInput.value
-            let PersonID = window.personID
-            let isActive=true;
-            
-            if(isActiveInput.value=!true){
-                isActive =false
-            }
-            
-            addUser(UserName , Password ,PersonID, isActive);
-        }
-    })
     
     nextBtn.addEventListener('click',()=>{
         if(checkPersonID()){

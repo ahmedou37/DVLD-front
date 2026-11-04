@@ -39,10 +39,6 @@
     </div>
 </body>
 <script>
-
-  //  window.personID = 1;
-  //  window.userID =1;
-
     var personInfo = document.getElementById("person-info")
     var loginInfo = document.getElementById("login-info")
 
@@ -56,9 +52,7 @@
         const scripts = document.querySelectorAll('#person-info script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+         
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
@@ -73,9 +67,7 @@
         const scripts = document.querySelectorAll('#login-info script');
         scripts.forEach(oldScript => {
             const newScript = document.createElement('script');
-            Array.from(oldScript.attributes).forEach(attr => {
-                newScript.setAttribute(attr.name, attr.value);
-            });
+         
             newScript.textContent = oldScript.textContent;
             oldScript.parentNode.replaceChild(newScript, oldScript);
         });
