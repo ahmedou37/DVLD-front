@@ -622,7 +622,7 @@
                         <img class="btns-imgs side-btns-imgs" src="images/Password 32.png" alt="">
                         <span>Change Password</span> 
                     </button>
-                    <button class="account-btns" style="border-top: 0.5px solid rgb(185, 182, 182);" onclick="goToLogin()">
+                    <button class="account-btns" style="border-top: 0.5px solid rgb(185, 182, 182);" onclick="logout()">
                         <img class="btns-imgs side-btns-imgs" src="images/sign_out 32 -2.png" alt="">
                         <span>Logout</span> 
                     </button>
@@ -737,6 +737,25 @@
             window.userID=user.UserId
         }
 
+        async function logout(){   
+            const response = await fetch(`https://localhost:44359/api/users/logout`,{
+                method:"POST",
+                headers:{
+                }
+            })
+
+            if(!response.ok){
+                console.log("something with logout user request")
+                return ;
+            }
+
+            goToLogin()
+        }
+
+        function goToLogin() {
+            window.location.href = "login.html";
+        }    
+
 
         async function loadMainDialogs(dialog, path, closeBtnId){
             document.querySelector('.applications-btns-container').style.display='none'
@@ -772,9 +791,6 @@
             }
         }
         
-        function goToLogin() {
-            window.location.href = "login.html";
-        }    
 
 
         showPeopleDialog.addEventListener('click', () => {
@@ -876,9 +892,6 @@
         addShowAndHideContainerEventToBtn('show-lost-or-damage-options-btn','lost-or-damage-options-container');
         addShowAndHideContainerEventToBtn('show-manage-apps-options','manage-applications-container');
         addShowAndHideContainerEventToBtn('show-detain-license-options','detain-license-options-container')
-    
-
-        changePasswordBtn.click()
-        
+            
     </script>
 </html>

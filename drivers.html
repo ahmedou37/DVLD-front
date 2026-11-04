@@ -308,11 +308,8 @@ dialog{
 
         driversMenu.style.display='flex'
         driversMenu.style.left = `${e.clientX}px`;
-        if(window.innerHeight - e.pageY<100){
-            driversMenu.style.top = `${innerHeight-120}px`;
-        }else{
-            driversMenu.style.top = `${e.pageY-30}px`;
-        }
+        driversMenu.style.top = `${e.clientY-25}px`;
+    
     }
 
     window.addEventListener('click',(e)=>{
