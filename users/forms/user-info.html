@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>  
+    #person-info-header{
+        display: none;
+    }
+    #close-person-info-page{
+        display: none;
+    }
+    #person-info{
+        max-height: 160px;
+    }
+    #close-user-info-page{
+        position: absolute;
+        margin-top: 10px;
+        right: 10px;
+        bottom: 8px;
+        margin-left: auto;
+    }
+    .user-info-container{
+       position : relative;
+       height: 100%;
+       padding: 10px 0px;
+       gap:5px;
+       display: flex;
+       flex-direction: column;
+    }
+</style>
+<body >
+    <div class="user-info-container" >
+        <div id="person-info"></div>
+        <div id="login-info"></div>
+        <button class="close-btns" id="close-user-info-page">Close </button>
+    </div>
+</body>
+<script src="../../../js/navigation.js"></script>
+<script>   
+
+  var personInfo = document.getElementById("person-info")
+    var loginInfo = document.getElementById("login-info")
+
+   
+    async function loadPerson() {
+        
+        const response = await fetch('/people/forms/person-info.html');
+        const html = await response.text();
+        personInfo.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#person-info script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+         
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+    }
+
+    async function loadLoginInfo() {
+        
+        const response = await fetch('../users/forms/login-info.html');
+        const html = await response.text();
+        loginInfo.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#login-info script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+         
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+    }
+
+
+    loadLoginInfo()
+    loadPerson()
+
+</script>
+</html>

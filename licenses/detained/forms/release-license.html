@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release Detained License</title>
+</head>
+<style>
+    .release-license-container{
+        display: flex;
+        flex-direction: column;
+        max-width: 700px;
+        min-width: 100px !important;
+        align-self: center;
+        padding: 0px 10px;
+        position: relative;
+        gap: 5px;
+    }
+
+    #release-main-title{
+        color: rgb(231, 11, 11);
+        margin: 0px auto;
+        font-size: 25px;
+        font-weight: bold;
+        text-align: center;
+    }
+    .release-search-license-container{
+        max-width: 100%;
+        height: 330px;
+        height: 90%;
+        padding: 0px !important;
+        gap:5px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #release-license-id-label{
+        font-weight: 550;
+    }
+    .release-search-license-actions{
+        padding: 10px;
+        border: 1px solid rgb(192, 186, 186);
+        margin: 10px 13px;
+    }
+    #release-search-license-input{
+        height: 20px;
+        width:80%;
+        margin-left: 20px;
+    }
+    #release-close-license-info-page{
+        display: none;
+    }
+
+    .release-info-big-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0px;
+        border: 1px solid rgb(192, 186, 186);
+        padding: 5px 10px;
+        position: relative;
+        margin-top: 10px;
+    }
+
+    .release-info-container {
+        min-width: 50%;
+        display: flex;
+        align-items: center;
+        padding: 3px 0;
+        font-weight: bold;
+        font-size: 16px;
+        color: #1e1e1e;
+    }
+
+    .release-info-label {
+        display: inline-block;
+        width: 150px;
+        font-weight: bold;
+        color: black;
+        flex-shrink: 0;
+    }
+
+    .input-imgs{
+        width: 18px;
+        height: 18px;
+        margin-right: 6px;
+        vertical-align: middle;
+    }
+
+    .release-title {
+        position: absolute;
+        top: -10px;
+        left: 5px;
+        background: rgb(248, 245, 245);
+        z-index: 1;
+        padding: 0px 5px;
+        color: rgb(35, 45, 63);
+        font-size: 16px;
+    }
+
+    .release-bottom-bar{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        min-height: 45px;
+        padding: 5px 30px;
+        box-sizing: border-box;
+    }
+
+    .release-bottom-links{
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .release-bottom-links a{
+        cursor: pointer;
+        color: rgb(16, 52, 119);
+    }
+
+    .release-bottom-links a.disabled{
+        color: rgb(160, 160, 160);
+        cursor: not-allowed;
+    }
+
+    .release-license-container .btns-container{
+        display: flex;
+        gap: 10px;
+        position: absolute;
+        right: 29px;
+    }
+
+    .release-license-container button{
+        height: 30px;
+        min-width: 100px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+    }
+
+    .release-license-container button{
+        min-width: 70px;
+    }
+   
+    #release-license-dialog , #release-detained-license-dialog ,#release-dialog{
+        max-height: 100% !important;
+        height: 513px !important;
+        width: 650px !important;
+        max-width: 100% !important;
+        padding:20px 0px !important;
+        position: fixed;
+    }
+
+    #release-license-btn{
+        width: 92px;
+    }
+    #release-license-btn::before{
+        content: "";
+        display: inline-block;
+        width: 22px;
+        height: 22px;
+        background-image: url("../assets/images/Release\ Detained\ License\ 32.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-position: center;
+        margin-right: 4px;
+        background-size: 100% 100%;
+    }
+    .release-license-container .btns-container{
+        right:10px;
+        bottom:10px
+    }
+</style>
+<body>
+    <div class="release-license-container">
+
+        <div id="release-main-title">Release Detained License</div>
+
+        <div id="release-search-license-page"></div>
+
+        <div class="release-info-big-container">
+            <div class="release-title">detain info </div>
+
+            <div class="release-info-container">
+                <span class="release-info-label">Detain ID :</span>
+                <img src="../assets/images/Number 32.png" alt="" class="input-imgs" />
+                <span id="release-detain-id">????</span>
+            </div>
+            <div class="release-info-container">
+                <span class="release-info-label">License ID :</span>
+                <img src="../assets/images/License View 32.png" alt="" class="input-imgs" />
+                <span id="release-local-license-id">????</span>
+            </div>
+            <div class="release-info-container">
+                <span class="release-info-label">Detain Date :</span>
+                <img src="../assets/images/Calendar 32.png" class="input-imgs" />
+                <span id="release-detain-date">????</span>
+            </div>
+            <div class="release-info-container">
+                <span class="release-info-label">Created By :</span>
+                <img src="../assets/images/User 32 -2.png" alt="" class="input-imgs" />
+                <span id="release-created-by">????</span>
+            </div>
+            <div class="release-info-container">
+                <span class="release-info-label">Fine Fees :</span>
+                <img src="../assets/images/money 32.png" class="input-imgs" />
+                <span id="release-fine-fees">????</span>
+            </div>
+            <div class="release-info-container">
+                <span class="release-info-label">Application Fees :</span>
+                <img src="../assets/images/money 32.png" class="input-imgs" />
+                <span id="release-application-fees">????</span>
+            </div>
+            <div class="release-info-container">
+                <span class="release-info-label">Total Fees :</span>
+                <img src="../assets/images/money 32.png" class="input-imgs" />
+                <span id="release-total-fees">????</span>
+            </div>
+            <div class="release-info-container">
+                <span class="release-info-label">R.L Application ID :</span>
+                <img src="../assets/images/Number 32.png" alt="" class="input-imgs" />
+                <span id="release-application-id">????</span>
+            </div>
+        </div>
+
+        <div class="release-bottom-bar">
+            <div class="release-bottom-links">
+                <a href="" id="release-show-license-history-link" class="disabled">Show License History</a>
+            </div>
+            <div class="btns-container">
+                <button class="close-btns" id="close-release-license">Close</button>
+                <button class="issue-btns" id="release-license-btn">Release</button>
+            </div>
+        </div>
+    </div>
+
+
+    <dialog class="release-dialogs" id="release-license-history-dialog" style="display: none;">
+        <div id="release-license-history"></div>
+    </dialog>
+
+
+</body>
+
+<script src="../../../js/navigation.js"></script>
+<script>   
+
+  var url = "https://localhost:44359/api";
+
+    var releaseSearchLicensePage = document.getElementById("release-search-license-page");
+
+    var releaseDetainId = document.getElementById('release-detain-id');
+    var releaseLocalLicenseId = document.getElementById('release-local-license-id');
+    var releaseDetainDate = document.getElementById('release-detain-date');
+    var releaseCreatedBy = document.getElementById('release-created-by');
+    var releaseFineFees = document.getElementById('release-fine-fees');
+    var releaseApplicationFees = document.getElementById('release-application-fees');
+    var releaseTotalFees = document.getElementById('release-total-fees');
+    var releaseApplicationId = document.getElementById('release-application-id');
+
+    var addBtn = document.getElementById('release-license-btn');
+    var closeBtn = document.getElementById('close-release-license');
+    var showLicenseHistoryLink = document.getElementById('release-show-license-history-link');
+
+    var releaseLicenseHistoryDialog = document.getElementById('release-license-history-dialog');
+    var licenseHistory = document.getElementById('release-license-history');
+
+    async function loadSearchLicense() {
+        const response = await fetch('../licenses/license-forms/search-license.html');
+        const html = await response.text();
+        releaseSearchLicensePage.innerHTML = html;
+
+        const scripts = document.querySelectorAll('#release-search-license-page script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+       
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+        document.getElementById("search-license-input").addEventListener('keydown', async (e) => {
+            if(e.key==='Enter'){
+                resetDetainInfo()
+
+                if (!showLicenseHistoryLink.classList.contains('disabled')) {
+                    showLicenseHistoryLink.classList.add('disabled');
+                }
+                        
+                if(loadDetainTimout){
+                    clearTimeout(loadDetainTimout)
+                }
+                await tryLoadDetainInfo();
+                
+                if(enableTimeout){
+                    clearTimeout(enableTimeout)
+                }
+                tryEnableHistoryLink();
+            }
+        });
+    }
+    
+    var enableTimeout;
+    function tryEnableHistoryLink(attempt = 0) {
+        const el = document.getElementById('license-info-person-name');
+        if (el && el.textContent !== '????') {
+            releaseLocalLicenseId.textContent = (window.licenseID != null && window.licenseID > 0) ? window.licenseID : "????";
+            showLicenseHistoryLink.classList.remove('disabled');
+            return;
+        }
+        if (attempt < 3) {
+           let enableTimeout= setTimeout(() => tryEnableHistoryLink(attempt + 1), 400);
+        }
+    }
+
+    var loadDetainTimout;
+    async function tryLoadDetainInfo(attempt = 0) {
+        const personName = document.getElementById('license-info-person-name');
+
+        if (!personName || personName.textContent === '????' || !(window.licenseID > 0)) {
+            if (attempt < 4) {
+                setTimeout(() => tryLoadDetainInfo(attempt + 1), 300);
+            }
+            return;
+        }
+
+        if (!isLicenseDetained()) {
+            alert("licens not detained !")
+            resetDetainInfo();
+            return;
+        }
+
+        await loadDetainInfo();
+    }
+
+    function resetDetainInfo() {
+        releaseDetainId.textContent = "????";
+        releaseDetainDate.textContent = "????";
+        releaseFineFees.textContent = "????";
+        releaseApplicationFees.textContent = "????";
+        releaseTotalFees.textContent = "????";
+        releaseApplicationId.textContent = "????";
+    }
+
+    async function loadDetainInfo() {
+
+        try {
+            const response = await apiFetch(`licenses/detainedLicenses/byLicenseID/${window.licenseID}`, {
+                method: "GET",
+                headers: {}
+            });
+
+            if (!response.ok) {
+                console.log("something with getting detained license request");
+                resetDetainInfo();
+                return;
+            }
+
+            const detained = await response.json();
+            
+            if(detained.DetainID===0){
+                return ;
+            }
+
+            releaseDetainId.textContent = detained.DetainID;
+            releaseDetainDate.textContent = formatDate(new Date(detained.DetainDate));
+            releaseLocalLicenseId.textContent = detained.LicenseID;
+            releaseFineFees.textContent = `${detained.FineFees}$`;
+
+            loadCreatedBy(detained.CreatedByUserID);
+
+            const appFees = await loadApplicationFees();
+
+            if (appFees != null) {
+                releaseApplicationFees.textContent = `${appFees}$`;
+                const total = `${Number(appFees) + Number(detained.FineFees)}$`;
+                releaseTotalFees.textContent = total;
+            }
+
+            releaseApplicationId.textContent = "????";
+        }
+        catch (e) {
+            console.log("error loading detain info: " + e.message);
+            resetDetainInfo();
+        }
+    }
+
+    function formatDate(d) {
+        return d.toISOString().split('T')[0];
+    }
+
+     function loadCreatedBy(userID) {
+        releaseCreatedBy.textContent=localStorage.getItem("username")
+    }
+
+    async function loadApplicationFees() {
+        const response = await apiFetch(`appTypes/Fees?appTypeID=5`, {
+            method: "GET",
+            headers: {}
+        });
+        if (!response.ok) {
+            console.log("something with getting application fees request");
+            return null;
+        }
+        const fees = await response.json();
+        return fees;
+    }
+
+    async function releaseLicense() {
+        if (!isLicenseExiste()) {
+            alert("no license found");
+            return;
+        }
+
+        if (!isLicenseDetained()) {
+            alert("license is not detained");
+            return;
+        }
+
+        const response = await apiFetch(`licenses/release?detainID=${Number(releaseDetainId.textContent)}`, {
+            method: "POST",
+            headers: {}
+        });
+
+        if (!response.ok) {
+            console.log("something with releasing license request");
+            alert("failed to release license");
+            return;
+        }
+
+        const result = await response.json();
+
+        releaseApplicationId.textContent = result;
+
+        alert("License Released ! the R.L Application ID : " + result);
+
+        window.licenseID=null
+    }
+
+    function isLicenseExiste() {
+        return (window.licenseID > 0 && document.getElementById('license-info-person-name').textContent !== '????');
+    }
+
+    function isLicenseDetained() {
+        const el = document.getElementById('license-info-is-detained');
+        if (!el) return false;
+        const isDetained = el.textContent;
+        return isDetained === 'Yes';
+    }
+
+    addBtn.addEventListener('click', releaseLicense);
+
+    closeBtn.addEventListener('click', () => {
+    });
+
+    async function loadLicenseHistoryDialog() {
+        releaseLicenseHistoryDialog.style.display = 'flex';
+        const response = await fetch('../licenses/license-forms/license-history.html');
+        const html = await response.text();
+        licenseHistory.innerHTML = html;
+
+        const scripts = document.querySelectorAll('#release-license-history-dialog script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+       
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+        document.getElementById('close-license-history-page').addEventListener('click', () => {
+            releaseLicenseHistoryDialog.style.display = 'none';
+            licenseHistory.innerHTML = '';
+        });
+    }
+
+    showLicenseHistoryLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        loadLicenseHistoryDialog();
+    });
+
+
+    resetDetainInfo()
+    loadSearchLicense();
+
+    if(window.licenseID && window.licenseID>0){
+        if(loadDetainTimout){
+            clearTimeout(loadDetainTimout)
+        }
+        tryLoadDetainInfo();
+        
+        if(enableTimeout){
+            clearTimeout(enableTimeout)
+        }
+        tryEnableHistoryLink();
+    } 
+
+</script>
+</html>

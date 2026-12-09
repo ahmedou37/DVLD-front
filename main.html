@@ -162,14 +162,17 @@
             margin-left: auto;
         }
         .account-setting-container{
+            display:flex ;
+            flex-direction: column;
+        }
+        .account-setting-options-container{
             z-index: 1000; 
             display: none;
             flex-direction: column;
-            left:600px;
-            top:64px;
-            z-index: 10000;  
             border: 1px solid rgb(184, 181, 181) ;
             border-top: none;
+            width: 110% !important;
+            margin-left: 5px;
         }
         .account-btns{
             display: inline-block;
@@ -252,7 +255,7 @@
         }
         
         .main-pages-dialogs{
-            margin-top: 80px;
+            margin-top: 86px;
             height: 88% !important;
             /* max-height: 78% !important; */
             width:79% !important;
@@ -421,7 +424,7 @@
             display: inline-block;
             width: 22px;
             height: 22px;
-            background-image: url("images/Close 32.png");
+            background-image: url("assets/images/Close 32.png");
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -433,7 +436,7 @@
             display: inline-block;
             width: 22px;
             height: 22px;
-            background-image: url("images/Save 32.png");
+            background-image: url("assets/images/Save 32.png");
             background-repeat: no-repeat;
             background-position: center;
             margin-right: 4px;
@@ -444,7 +447,7 @@
             display: inline-block;
             width: 22px;
             height: 22px;
-            background-image: url("images/IssueDrivingLicense\ 32.png");
+            background-image: url("assets/images/IssueDrivingLicense\ 32.png");
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -461,7 +464,7 @@
             display: inline-block;
             width: 22px;
             height: 22px;
-            background-image: url("images/Next 32.png");
+            background-image: url("assets/images/Next 32.png");
             background-size: contain;
             background-repeat: no-repeat;
             background-position: center;
@@ -502,51 +505,51 @@
             
             <div class="main-header">
                 <button class="main-btns" id="applications-main-btn">
-                    <img class="btns-imgs main-btns-imgs" src="images/Applications 64.png" alt="">
+                    <img class="btns-imgs main-btns-imgs" src="assets/images/Applications 64.png" alt="">
                     <span>Applications</span> 
                 </button>
                 <div class="applications-btns-container second-level-menu">
                         <button class="applications-main-btns account-btns" id="licenses-services-btn">
-                            <img class="btns-imgs application-btns-imgs" src="images/LocalDriving License.png" alt="">                
+                            <img class="btns-imgs application-btns-imgs" src="assets/images/LocalDriving License.png" alt="">                
                             <span>Driving Licenses Services</span>
                             <span  class="greater-than">&gt;</span>
                         </button>
 
                         <div class="licenses-services-options-container second-level-menu">
                             <button class="applications-btns application-second-btn account-btns" id="show-new-license-options-btn">
-                                <img class="btns-imgs side-btns-imgs" src="images/New Driving License 32.png" alt="">                
+                                <img class="btns-imgs side-btns-imgs" src="assets/images/New Driving License 32.png" alt="">                
                                 <span>New Driving License</span>
                                 <span  class="greater-than">&gt;</span>
                             </button>
 
                             <div class="new-license-options-container second-level-menu">
                                 <button class="applications-btns account-btns license-option" id="show-add-local-license-btn">   
-                                <img class="btns-imgs small-btns-imgs" src="images/Local 32.png" alt="">                
+                                <img class="btns-imgs small-btns-imgs" src="assets/images/Local 32.png" alt="">                
                                 <span>Local License</span>
                             </button>
                                 <button class="applications-btns account-btns license-option" id="show-add-int-license-btn">   
-                                <img class="btns-imgs small-btns-imgs" src="images/International 32.png" alt="">                
+                                <img class="btns-imgs small-btns-imgs" src="assets/images/International 32.png" alt="">                
                                 <span>international License</span>
                             </button>
                             </div>
                             
                             <button class="applications-btns application-second-btn  account-btns" id="show-renew-license-btn">
-                                <img class="btns-imgs side-btns-imgs" src="images/Renew Driving License 32.png" alt="">                
+                                <img class="btns-imgs side-btns-imgs" src="assets/images/Renew Driving License 32.png" alt="">                
                                 <span>Renew Driving License</span>
                             </button>
                             <button style="border-top: #bebaba solid 1px;" class="applications-btns application-second-btn  account-btns" id="show-lost-or-damage-options-btn">
-                                <img class="btns-imgs side-btns-imgs" src="images/Damaged Driving License 32.png" alt="">                
+                                <img class="btns-imgs side-btns-imgs" src="assets/images/Damaged Driving License 32.png" alt="">                
                                 <span>Replacement for lost or damaged</span>
                                 <span class="greater-than">&gt;</span>
                             </button>
 
                             <div class="lost-or-damage-options-container second-level-menu">
                                 <button class="applications-btns account-btns license-option" id="show-replacement-for-lost-license-btn">   
-                                <img class="btns-imgs small-btns-imgs" src="images/Lost Driving License 32.png" alt="">                
+                                <img class="btns-imgs small-btns-imgs" src="assets/images/Lost Driving License 32.png" alt="">                
                                 <span>Lost License</span>
                             </button>
                                 <button class="applications-btns account-btns license-option" id="show-replacement-for-damaged-license-btn">
-                                <img class="btns-imgs small-btns-imgs" src="images/Damaged Driving License 32.png" alt="">                
+                                <img class="btns-imgs small-btns-imgs" src="assets/images/Damaged Driving License 32.png" alt="">                
                                 <span>Damaged License</span>
                             </button>
                             </div>
@@ -554,83 +557,86 @@
                         </div>
 
                         <button style="border: #bebaba solid 1px;border-right: none;" class="applications-main-btns account-btns" id="show-manage-apps-options">
-                            <img class="btns-imgs application-btns-imgs" src="images/Manage Applications 32.png" alt="">                
+                            <img class="btns-imgs application-btns-imgs" src="assets/images/Manage Applications 32.png" alt="">                
                             <span>Manage Application</span>
                             <span  class="greater-than">&gt;</span>
                         </button>
                         <div class="manage-applications-container second-level-menu">
                             <button class="applications-btns application-second-btn account-btns license-option" id="show-localDLApps-btn">
-                                <img class="btns-imgs side-btns-imgs" src="images/LocalDriving License.png" alt="">                
+                                <img class="btns-imgs side-btns-imgs" src="assets/images/LocalDriving License.png" alt="">                
                                 <span>Local Driving Licenses </span>
                             </button>
                             <button class="applications-btns application-second-btn account-btns license-option" id="show-int-licenses-btn">
-                                <img class="btns-imgs side-btns-imgs" src="images/International 32.png" alt="">                
+                                <img class="btns-imgs side-btns-imgs" src="assets/images/International 32.png" alt="">                
                                 <span>Internationals Licenses</span>
                             </button>
                         </div>
                         
                         <button class="applications-main-btns account-btns" id="show-detain-license-options">
-                            <img class="btns-imgs application-btns-imgs" src="images/Detain 32.png" alt="">                
+                            <img class="btns-imgs application-btns-imgs" src="assets/images/Detain 32.png" alt="">                
                             <span>Detain Licenses</span>
                             <span class="greater-than">&gt;</span>
                         </button>
                         <div class="detain-license-options-container second-level-menu">
                             <button class="applications-btns application-second-btn account-btns license-option" id="show-manage-detained-licenses-btn">
-                            <img class="btns-imgs side-btns-imgs" src="images/Detain 32.png" alt="">                
+                            <img class="btns-imgs side-btns-imgs" src="assets/images/Detain 32.png" alt="">                
                             <span>Manage Detained Licenses</span>
                         </button>
                             <button class="applications-btns application-second-btn account-btns license-option" id="show-detain-license-btn">
-                            <img class="btns-imgs side-btns-imgs" src="images/Detain 32.png" alt="">                
+                            <img class="btns-imgs side-btns-imgs" src="assets/images/Detain 32.png" alt="">                
                             <span>Detaine Licenses</span>
                         </button>
                             <button class="applications-btns application-second-btn account-btns license-option" id="show-release-detained-license-btn">
-                            <img class="btns-imgs side-btns-imgs" src="images/Release Detained License 32.png" alt="">                
+                            <img class="btns-imgs side-btns-imgs" src="assets/images/Release Detained License 32.png" alt="">                
                             <span>Release Detained License</span>
                         </div>
                         
                         <button class="applications-main-btns account-btns" id="show-application-types">
-                            <img class="btns-imgs application-btns-imgs" src="images/ApplicationType.png" alt="">                
+                            <img class="btns-imgs application-btns-imgs" src="assets/images/ApplicationType.png" alt="">                
                             <span>Application Types</span>
                         </button>
                         <button class="applications-main-btns account-btns" id="show-test-types">
-                            <img class="btns-imgs application-btns-imgs" src="images/TestType 32.png" alt="">                
+                            <img class="btns-imgs application-btns-imgs" src="assets/images/TestType 32.png" alt="">                
                             <span>Test Types</span>
                         </button>
                 </div>
                 <button class="main-btns" id="show-people-dialog">
-                    <img class="btns-imgs main-btns-imgs" src="images/People 400.png" alt="">
+                    <img class="btns-imgs main-btns-imgs" src="assets/images/People 400.png" alt="">
                     <span>People</span> 
                 </button>
                 <button class="main-btns" id="show-drivers-dialog">
-                    <img class="btns-imgs main-btns-imgs" src="images/Drivers 64.png" alt="">
+                    <img class="btns-imgs main-btns-imgs" src="assets/images/Drivers 64.png" alt="">
                     <span>Drivers</span> 
                 </button>
-                <button class="main-btns" id="show-users-dialog">
-                    <img class="btns-imgs main-btns-imgs" src="images/Users 2 400.png" alt="">
+                <button style="display: none;" class="main-btns" id="show-users-dialog">
+                    <img class="btns-imgs main-btns-imgs" src="assets/images/Users 2 400.png" alt="">
                     <span>Users</span> 
                 </button>
-                <button class="main-btns" id="account-setting-btn">
-                    <img class="btns-imgs main-btns-imgs" src="images/account_settings 64.png" alt="">
-                    <span>Account Settings</span> 
-                </button>
-                <div class="account-setting-container second-level-menu">
-                    <button class="account-btns" id="current-user-info">
-                        <img class="btns-imgs side-btns-imgs" src="images/PersonDetails 32.png" alt="">
-                        <span>Current User Info</span>  
+                <div class="account-setting-container">
+
+                    <button class="main-btns" id="account-setting-btn">
+                        <img class="btns-imgs main-btns-imgs" src="assets/images/account_settings 64.png" alt="">
+                        <span>Account Settings</span> 
                     </button>
-                    <button class="account-btns" id="change-password-btn">
-                        <img class="btns-imgs side-btns-imgs" src="images/Password 32.png" alt="">
-                        <span>Change Password</span> 
-                    </button>
-                    <button class="account-btns" style="border-top: 0.5px solid rgb(185, 182, 182);" onclick="logout()">
-                        <img class="btns-imgs side-btns-imgs" src="images/sign_out 32 -2.png" alt="">
-                        <span>Logout</span> 
-                    </button>
+                    <div class="account-setting-options-container ">
+                        <button class="account-btns" id="current-user-info">
+                            <img class="btns-imgs side-btns-imgs" src="assets/images/PersonDetails 32.png" alt="">
+                            <span>Current User Info</span>  
+                        </button>
+                        <button class="account-btns" id="change-password-btn">
+                            <img class="btns-imgs side-btns-imgs" src="assets/images/Password 32.png" alt="">
+                            <span>Change Password</span> 
+                        </button>
+                        <button class="account-btns" style="border-top: 0.5px solid rgb(185, 182, 182);" onclick="logout()">
+                            <img class="btns-imgs side-btns-imgs" src="assets/images/sign_out 32 -2.png" alt="">
+                            <span>Logout</span> 
+                        </button>
+                    </div>
                 </div>
 
             </div>
             <div class="main">
-                <img src="images/Logo Final.jpg" height="490px" width="800px" alt="">
+                <img src="assets/images/Logo Final.jpg" height="490px" width="800px" alt="">
                 <dialog class="main-pages-dialogs" id="users-dialog">
                     <!-- <iframe id="users-iframe" src="/users.html" frameborder="0"></iframe> -->
                 </dialog>
@@ -663,8 +669,16 @@
 
     </body>
     
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
     <script>
         
+        checkAuth()
+        
+        if(isUserAdmin()){
+            document.getElementById("show-users-dialog").style.display='flex'
+        }
+
         let usersDialog = document.getElementById("users-dialog")
         let showUsersDialog = document.getElementById("show-users-dialog")
         let driversDialog = document.getElementById("drivers-dialog")
@@ -720,15 +734,20 @@
         ];
         
 
-        async function loadCurrentUserInfo(){   
-            const response = await fetch(`https://localhost:44359/api/users/currentUser`,{
-                method:"GET",
-                headers:{
-                }
+        async function loadCurrentUserInfo(){  
+            currentUserID= localStorage.getItem("user-id"); 
+            if(!currentUserID || currentUserID===0 ){
+                return ;
+            }
+            const response = await apiFetch(`users/${currentUserID}`,{
+                method:"GET"
             })
 
+            console.log(" main response ")
+            console.log(response)
             if(!response.ok){
                 console.log("something with getting current user request")
+                return ;
             }
                 
             const user = await response.json();
@@ -738,7 +757,7 @@
         }
 
         async function logout(){   
-            const response = await fetch(`https://localhost:44359/api/users/logout`,{
+            const response = await apiFetch(`auth/logout`,{
                 method:"POST",
                 headers:{
                 }
@@ -784,7 +803,7 @@
                 const btn = dialog.querySelector('#'+closeBtnId)
                 if(btn){
                     btn.addEventListener('click',()=>{
-                        dialog.style.display='none';
+                        dialog.style.display='none'
                         dialog.innerHTML='';
                     })
                 }
@@ -794,64 +813,64 @@
 
 
         showPeopleDialog.addEventListener('click', () => {
-            loadMainDialogs(peopleDialog, 'people.html', 'close-people-page');
+            loadMainDialogs(peopleDialog, 'people/people.html', 'close-people-page');
         });
 
         showUsersDialog.addEventListener('click', () => {
-            loadMainDialogs(usersDialog, 'users.html', 'close-users-page');
+            loadMainDialogs(usersDialog, 'users/users.html', 'close-users-page');
         });
         
         showDriversDialog.addEventListener('click', () => {
-            loadMainDialogs(driversDialog, 'drivers.html', 'close-drivers-page');
+            loadMainDialogs(driversDialog, 'drivers/drivers.html', 'close-drivers-page');
         });
         
          
         currentUserInfoBtn.addEventListener('click', async () => { 
             await loadCurrentUserInfo()
-            loadMainDialogs(userInfoDialog, 'user-forms/user-info.html', 'close-user-info-page')
+            loadMainDialogs(userInfoDialog, 'users/forms/user-info.html', 'close-user-info-page')
         });       
         changePasswordBtn.addEventListener('click',async () => {
             await loadCurrentUserInfo()
-            loadMainDialogs(changePasswordDialog, 'user-forms/change-user-password.html', 'close-change-password-page')
+            loadMainDialogs(changePasswordDialog, 'users/forms/change-user-password.html', 'close-change-password-page')
         }); 
 
         showAddLocalLicenseDialog.addEventListener('click', () => {
-            loadMainDialogs(addLocalLicenseDialog, 'app-forms/add-localDLApp.html', 'close-add-localDLApp-page');
+            loadMainDialogs(addLocalLicenseDialog, 'applications/local-driving-license-apps/forms/add-localDLApp.html', 'close-add-localDLApp-page');
         });
         showAddIntLicense.addEventListener('click', () => {
-            loadMainDialogs(addIntLicenseDialog, 'license-forms/add-int-license.html', 'close-add-international-license');
+            loadMainDialogs(addIntLicenseDialog, 'licenses/international/forms/add-int-license.html', 'close-add-international-license');
         });
         showRenewLicense.addEventListener('click', () => {
-            loadMainDialogs(renewLicenseDialog, 'license-forms/renew-license.html', 'close-renew-license');
+            loadMainDialogs(renewLicenseDialog, 'licenses/license-forms/renew-license.html', 'close-renew-license');
         });
         showReplacementForLostLicense.addEventListener('click', () => {
             window.replacementMode=2
-            loadMainDialogs(ReplacementForLostDialog, 'license-forms/replacement-license.html', 'close-replacement-license');
+            loadMainDialogs(ReplacementForLostDialog, 'licenses/license-forms/replacement-license.html', 'close-replacement-license');
         });
         showReplacementForDamagedLicense.addEventListener('click', () => {
             window.replacementMode=1
-            loadMainDialogs(ReplacementForDamageDialog, 'license-forms/replacement-license.html', 'close-replacement-license');
+            loadMainDialogs(ReplacementForDamageDialog, 'licenses/license-forms/replacement-license.html', 'close-replacement-license');
         });
         showReleaseDetainedLicense.addEventListener('click', () => {
-            loadMainDialogs(releaseDetainedLicenseDialog, 'license-forms/release-license.html', 'close-release-license');
+            loadMainDialogs(releaseDetainedLicenseDialog, 'licenses/detained/forms/release-license.html', 'close-release-license');
         });
         showIntLicenses.addEventListener('click', () => {
-            loadMainDialogs(intLicensesDialog, 'int-licenses.html', 'close-international-licenses-page');
+            loadMainDialogs(intLicensesDialog, 'licenses/international/int-licenses.html', 'close-international-licenses-page');
         });
         showManageLocalDLApps.addEventListener('click', () => {
-            loadMainDialogs(localDLAppsDialog, 'localDLApps.html', 'close-localDLApps-page');
+            loadMainDialogs(localDLAppsDialog, 'applications/local-driving-license-apps/localDLApps.html', 'close-localDLApps-page');
         });
         showManageDetainedLicenses.addEventListener('click', () => {
-            loadMainDialogs(detainedLicensesDialog, 'detained-licenses.html', 'close-detained-licenses-page');
+            loadMainDialogs(detainedLicensesDialog, 'licenses/detained/detained-licenses.html', 'close-detained-licenses-page');
         });
         showDetainLicense.addEventListener('click', () => {
-            loadMainDialogs(detainLicenseDialog, 'license-forms/detain-license.html', 'close-detain-license');
+            loadMainDialogs(detainLicenseDialog, 'licenses/detained/forms/detain-license.html', 'close-detain-license');
         });
         showApplicationTypes.addEventListener('click', () => {
-            loadMainDialogs(applicationTypesDialog, 'application-types.html', 'close-application-types-page');
+            loadMainDialogs(applicationTypesDialog, 'types/application-types/application-types.html', 'close-application-types-page');
         });
         showTestTypes.addEventListener('click', () => {
-            loadMainDialogs(testTypesDialog, 'test-types.html', 'close-test-types-page');
+            loadMainDialogs(testTypesDialog, 'types/test-types/test-types.html', 'close-test-types-page');
         });
         
         
@@ -885,8 +904,9 @@
             })
         }
         
+        
         addShowAndHideContainerEventToBtn('applications-main-btn','applications-btns-container');
-        addShowAndHideContainerEventToBtn('account-setting-btn','account-setting-container');
+        addShowAndHideContainerEventToBtn('account-setting-btn','account-setting-options-container');
         addShowAndHideContainerEventToBtn('licenses-services-btn','licenses-services-options-container');
         addShowAndHideContainerEventToBtn('show-new-license-options-btn','new-license-options-container');
         addShowAndHideContainerEventToBtn('show-lost-or-damage-options-btn','lost-or-damage-options-container');

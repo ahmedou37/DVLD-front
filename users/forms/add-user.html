@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style> 
+    .add-user-containerr{
+        display: flex;
+        gap:0px;
+        flex-direction: column;
+        width: 100%;
+        align-self: center;
+        padding:15px;
+        max-width: 100%;
+        height: 90%;
+        padding-top: 0px;
+    }
+    .buttons-container{
+        display: flex;
+    } 
+  
+    .add-user-invalid-input{
+        background-color: red;
+    }
+    .add-user-invalid-input::after{
+        content: "hi";
+    }
+
+    .add-user-invalid-note{
+        background-color : red;
+        padding: 2px 7px ;
+        border-radius: 50%;
+        color: white;
+        display: none;
+    }
+
+    .upper-btns{
+        width: 90px;
+        height: 25px;
+        border-bottom: none;
+    }
+
+    .user-input-container{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    label{
+        display: inline-block;
+        width: 130px !important;
+    }
+
+    .buttons-container{
+        margin: 0px;
+    }
+    .add-user-main{
+        margin:0px;
+        min-height: 275px !important;
+        padding: 0px !important;
+        position: relative;
+        border: 1px solid rgb(196, 186, 186);
+    }
+
+    #add-user-next-btn{
+        position: absolute;
+        right: 10px;
+        bottom:10px;
+    }
+    .add-user-down-buttons{
+        right: 20px  !important;
+        bottom: 10px !important;
+        position: absolute !important;
+    }
+
+    #add-user-login-info{
+        display: none;
+        flex-direction: column;
+        padding: 30px;
+        height: 100%;
+        position:initial !important;
+    }
+    #add-user-btn{
+        width: 90px;
+    }
+    #added-user-id{
+        margin-left: 8px;
+    }
+    .add-user-input-container{
+        min-width:200px;
+        white-space: nowrap;
+    }
+
+    #close-person-info-page{
+        display: none !important;
+    }
+
+    .info{
+        font-size:13px;
+        margin-top : 0px;
+    }
+
+    .add-user-containerr .head h2{
+        color: rgb(231, 11, 11);
+        margin :  10px 35% 20px 35%;
+        font-size: 25px;
+    }
+    .add-user-person-id{
+        margin-bottom: 15px;
+    }
+    .add-user-containerr .btns-container{
+        right: 20px !important;
+    }
+    #add-user-dialog{
+        height: 390px !important;
+    }
+    .add-user-container .input-imgs{
+        max-height: 25px !important;
+    }
+</style>
+<body>
+    <div class="add-user-containerr">
+        <div class="head">
+            <h2>Add New User</h2>
+        </div>
+        <div class="buttons-container">
+            <button class="upper-btns" id="person-info-btn">person-info</button>
+            <button class="upper-btns" id="login-info-btn" disabled>login-info</button>
+        </div>
+        <div class="add-user-main">
+            <div id="search-person"></div>     
+            <button class="next-btns" id="add-user-next-btn">Next</button>
+            <div id="add-user-login-info">
+                <!-- <div class="user-input-container">
+                    <div class="input-container">
+                        <label for="username-input">Username </label>
+                        <img class="btns-imgs input-imgs" src="../assets/images/Person 32.png" alt="">
+                        <input name="UserName" id="add-user-username-input" autofocus />
+                    </div>
+                    <div class="add-user-input-container">
+                        <label for="password-input" style="margin-right : 2px;">Password  </label>
+                        <img class="btns-imgs input-imgs" src="../assets/images/Number 32.png" alt="">
+                        <input name="Password" id="add-user-password-input" type="password" />
+                    </div>
+                    <div class="add-user-input-container">
+                        <label for="confirm-password-input" style="margin-right : 2px;">Confirm Password  </label>
+                        <img class="btns-imgs input-imgs" src="../assets/images/Number 32.png" alt="">
+                        <input  id="add-user-confirm-password-input" type="password" />
+                        <span class="add-user-invalid-note" id="add-user-invalid-confirm-password-note" >!</span>
+                    </div>
+                    <div class="input-container">
+                        <label for=""></label>
+                        <input  id="add-user-is-active-input" type="checkbox" checked/>
+                        <label for="add-user-is-active-input" style="margin-top : 4px;">Is Active  </label>
+                    </div> -->
+                </div>
+
+            </div>
+        <div class="btns-container"> 
+            <button class="close-btns" id="close-add-user-page">close</button>
+            <button class="save-btns" id="add-user-btn" >Save</button>
+        </div>
+    </div>  
+</body>
+
+<script src="../../../js/navigation.js"></script>
+<script>   
+
+  window.personID=0;
+    
+    var searchPerson = document.getElementById("search-person")
+    var loginInfo = document.getElementById("add-user-login-info")
+    var searchPersonBtn = document.getElementById("person-info-btn")
+    var loginInfoBtn = document.getElementById("login-info-btn")
+    var addUserBtn = document.getElementById("add-user-btn")
+    var nextBtn = document.getElementById("add-user-next-btn")
+
+    
+    var url = "https://localhost:44359/api/users"
+
+    var searchedUser ;
+   
+    async function searchPersonF() {
+     
+        window.searchDisable=false
+        const response = await fetch('../people/forms/search-person.html');
+        const html = await response.text();
+        searchPerson.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#search-person script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+        
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+        document.getElementById("add-user-next-btn").style.display='flex'
+    }
+
+
+    function checkPersonID(){
+        personID = document.getElementById('person-id')
+
+        console.log(personID)
+        if(!personID || personID.textContent==="0"|| personID.textContent==="????" || personID.textContent===""){
+            alert("please enter valide person info")
+            return false;
+        }
+        window.personID=personID.textContent;
+        return true;
+    }
+    
+    
+    
+    
+    async function addUser() {
+        if(!checkLoginInput()){
+            // alert("please enter valide user info")
+            return ;
+        }
+        if(await isUserNameExiste()){
+            alert("username already used ! try another")
+            userNameInput.classList.add('invalid-input')
+            return ;
+        }
+        
+        const response = await apiFetch(`users`,{
+            method:"POST",
+            body: JSON.stringify({
+                PersonID : window.personID , 
+                UserName : userNameInput.value ,
+                Password : passwordInput.value , 
+                IsActive : isActiveInput.checked ,
+            }),
+            headers:{
+                "Content-Type":"application/json"
+            }
+        });
+       
+        if(!response.ok){
+            console.log("error adding user")
+            return ;
+        }
+        
+        const data = await response.json();
+        
+        document.getElementById('user-id-input').textContent=data
+        
+        alert("user added ! with ID = "+data)    
+    }
+    
+    function checkLoginInput(){
+        if(!userNameInput.value ||userNameInput.value ==""){
+            userNameInput.classList.add('invalid-input')
+            return false                
+        }
+        userNameInput.classList.remove('invalid-input')
+        if(!passwordInput.value ||passwordInput.value ==""){
+            passwordInput.classList.add('invalid-input')
+            return false
+        }
+        passwordInput.classList.remove('invalid-input')
+        if(!(confirmPasswordInput.value==passwordInput.value)){
+            confirmPasswordInput.classList.add('invalid-input')
+            return false
+        }
+        confirmPasswordInput.classList.remove('invalid-input')
+        return true;
+    }
+    
+    async function isUserNameExiste(){
+        
+        const response = await apiFetch(`users/isUserNameExiste?username=${userNameInput.value}`,{
+            method:"GET",
+        });
+       
+        if(!response.ok){
+            console.log("error checking if username existe")
+            return ;
+        }
+        const data = await response.json();
+        
+        return data;     
+    }
+    
+    async function addLoginInfo() {
+        window.userID=0
+        
+        const response = await fetch('../users/forms/user-inputs.html');
+        const html = await response.text();
+        loginInfo.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#add-user-login-info script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+        
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+
+
+        // confirmPasswordInput.addEventListener('keydown',(e)=>{
+        //     addUserBtn.disabled=true
+
+        //     if(e.key==='Enter'){
+        //         if(passwordInput.value ===confirmPasswordInput.value){
+        //             addUserBtn.disabled=false
+        //             invalidPasswordNote.style.display='none'
+        //         }
+        //         else{
+        //             invalidPasswordNote.style.display='inline'
+        //         }
+        //     }
+        // })
+
+    }
+    
+    
+    nextBtn.addEventListener('click',()=>{
+        if(checkPersonID()){
+            searchPerson.style.display='none'
+            loginInfo.style.display='flex'
+            nextBtn.style.display='none'
+            loginInfoBtn.disabled=false
+            addLoginInfo()
+        }
+    })
+    
+    
+    loginInfoBtn.addEventListener('click',()=>{
+        searchPerson.style.display='none'
+        nextBtn.style.display='none'
+        loginInfo.style.display='block'
+        
+    })
+    
+    searchPersonBtn.addEventListener('click',()=>{
+        loginInfo.style.display='none'
+        nextBtn.style.display='flex'
+        searchPerson.style.display='block'
+    })
+    
+  
+    addUserBtn.addEventListener('click',()=>{addUser()})
+    
+    searchPersonF()
+
+</script>
+</html>

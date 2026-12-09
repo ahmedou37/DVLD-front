@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>  
+    .search-person-container{
+        max-width: 100%;
+        height: 330px;
+        height: 90%;
+    }
+    .search-person-actions{
+        padding: 10px;
+        border: 1px solid rgb(192, 186, 186);
+        margin: 10px 13px;
+    }
+    #search-person-input{
+        height: 20px;
+    }
+    #search-person-filter-input{
+        min-height: 24px !important;
+        margin-left: 20px;
+        margin-right: 5px;
+    }
+    #close-person-info-page{
+        display: none;
+    }
+</style>
+<body >
+    <div class="search-person-container" >
+        <div class="search-person-actions">
+            <label for="search-person-filter-input">Filter By </label>
+            <select name="filter" id="search-person-filter-input" >
+                <option value="PersonID" selected >Id</option>
+            </select>
+            <input type="text" id="search-person-input" />
+        </div>
+       
+        <div id="search-person-info"></div>
+    </div>
+</body>
+
+<script src="../../../js/navigation.js"></script>
+<script>
+    var url = "https://localhost:44359/api/users"
+    var searchPersonFilterInput = document.getElementById("search-person-filter-input");
+    var searchPersonInput = document.getElementById("search-person-input");
+    var addDialog = document.getElementById("add-dialog");
+    var personInfo = document.getElementById("search-person-info")
+  //  var personInfoHeader = document.getElementById("person-info-header")
+   
+
+    async function loadSearchedPerson() {
+        
+        const response = await fetch('../people/forms/person-info.html');
+        const html = await response.text();
+        personInfo.innerHTML = html;
+        
+        const scripts = document.querySelectorAll('#search-person-info script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+       
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+        document.getElementById("person-info-header").style.display='none'
+    }
+
+
+    function checkIfSearchDisable(){
+        if(window.searchDisable){
+            searchPersonInput.disabled=true
+            searchPersonFilterInput.disabled=true
+            searchPersonInput.value=window.personID
+        }
+    }
+
+    var selectOptions = ['NationalNO' , 'FullName'  ]
+
+    function renderSelectOption(){
+        
+        for (let i = 0 ; i < selectOptions.length ; i++){
+            let option = document.createElement('option');
+            
+            option.value=selectOptions[i]
+            option.textContent=selectOptions[i]
+            
+            searchPersonFilterInput.appendChild(option);
+        }
+        
+    }
+
+    searchPersonInput.addEventListener('keydown',(e)=>{
+        if(e.key==='Enter'){
+            window.personID=e.target.value
+            loadSearchedPerson()
+        }
+    })
+
+    renderSelectOption()
+
+    checkIfSearchDisable()
+
+    // if(window.personID && window.personID >0){
+        loadSearchedPerson()
+    //}
+
+</script>
+</html>

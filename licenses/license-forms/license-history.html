@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .license-history-container{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        align-self: center;
+        max-width: 1000px;
+        position: relative;
+        height: 560px !important;
+        width: 100%;
+    }
+    .top-container{
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding:0px 0px 0px 13px;
+    }
+
+    .license-history-container #main-title{
+        margin: 5px auto;
+        font-size: 25px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    #search-person-placeholder{
+        width: 100%;
+    }
+
+    #driving-licenses-placeholder{
+        width: 102%;
+        min-height: 180px;
+    }
+
+    .license-history-btns-container{
+        display: flex;
+        justify-content: flex-end;
+        margin-right: 13px;
+        margin-top: 35px !important;
+    }
+
+    #close-license-history-page{
+        height: 30px;
+        width: 70px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+    }
+    #search-person-close-page{
+        display: none;
+    }
+    #person-info-header{
+        display: none;
+    }
+    th{
+        /* padding: 0;   
+        line-height: 100px;   */
+    }
+    #license-history-dialog ,#release-license-history-dialog , #detain-license-history-dialog{
+        max-height: 600px !important;
+        max-width: 3500px !important;
+        min-width: 400px !important;
+        width: 765px !important;
+        height: 562px !important;
+        padding:10px 0px !important;
+        border:1px solid rgb(128, 122, 122);
+        top:10px;
+        position: fixed;
+    }
+</style>
+<body>
+    <div class="license-history-container">
+        <h2 id="main-title">License History</h2>
+
+        <div class="top-container">
+            <img src="../assets/images/PersonLicenseHistory 512.png" height="130px" width="130px" alt="">
+            <div id="search-person-placeholder"></div>
+        </div>
+
+        <div id="driving-licenses-placeholder"></div>
+
+        <div class="license-history-btns-container">
+            <button class="close-btns" id="close-license-history-page">close</button>
+        </div>
+    </div>
+</body>
+
+<script src="../../../js/navigation.js"></script>
+<script>   
+
+  window.searchDisable = true;
+
+    var searchPersonPlaceholder = document.getElementById('search-person-placeholder')
+    var drivingLicensesPlaceholder = document.getElementById('driving-licenses-placeholder')
+    var closeLicenseHistoryPage = document.getElementById('close-license-history-page')
+
+    async function loadSearchPerson(){
+        const response = await fetch('../people/forms/search-person.html');
+        const html = await response.text();
+        searchPersonPlaceholder.innerHTML = html;
+
+        const scripts = searchPersonPlaceholder.querySelectorAll('script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+    
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+    }
+
+    async function loadDrivingLicenses(){
+        const response = await fetch('../licenses/license-forms/driving-licenses.html');
+        const html = await response.text();
+        drivingLicensesPlaceholder.innerHTML = html;
+
+        const scripts = drivingLicensesPlaceholder.querySelectorAll('script');
+        scripts.forEach(oldScript => {
+            const newScript = document.createElement('script');
+    
+            newScript.textContent = oldScript.textContent;
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+        });
+    }
+
+    closeLicenseHistoryPage.addEventListener('click',()=>{
+    })
+
+    loadSearchPerson()
+    loadDrivingLicenses()
+
+ 
+</script>
+</html>

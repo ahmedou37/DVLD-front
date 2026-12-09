@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .user-inputs-container{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    #is-active-input{
+        margin-left: 165px;
+    }
+
+    .input-container{
+        display: flex;
+        gap: 5px;
+        align-items: center;
+    }
+   
+    .user-inputs-container label{
+        width: 80px;
+    }
+    .user-inputs-container .input-imgs{
+        max-height: 25px !important;
+    }
+    .invalid-input ~ .invalid-note{
+        display: inline;
+    }
+</style>
+<body>
+    <div class="user-inputs-container">
+        <div class="input-container">    
+            <label for="user-id-input" >UserID</label> 
+            <img class="btns-imgs input-imgs" src="../assets/images/Number 32.png" alt="">
+            <span class="info-container" id="user-id-input" style="margin-left: 4px;">????</span>
+        </div>
+        <div class="input-container">    
+            <label for="user-name-input" >User Name </label> 
+            <img class="btns-imgs input-imgs" src="../assets/images/Person 32.png" alt="">
+            <input class="info-container" id="user-name-input"/>
+            <span class="invalid-note" id="invalid-username">!</span>
+        </div>
+        <div class="input-container">    
+            <label for="password-input" > Password </label> 
+            <img class="btns-imgs input-imgs" src="../assets/images/Number 32.png" alt="">
+            <input type="password" class="info-container" id="password-input"/>
+            <span class="invalid-note" id="invalid-password">!</span>
+        </div>
+        <div class="input-container">    
+            <label for="confirm-password-input" >Confirm Password </label> 
+            <img class="btns-imgs input-imgs" src="../assets/images/Number 32.png" alt="">
+            <input type="password" class="info-container" id="confirm-password-input"/>
+            <span class="invalid-note" id="invalid-password-note">!</span>
+        </div>
+        <div class="input-container">  
+            <input type="checkbox" value="true" class="info-container" id="is-active-input"/>
+            <label for="is-active-input" >Is Active </label> 
+        </div>
+    </div>
+</body>
+
+<script src="../../../js/navigation.js"></script>
+<script>   
+
+      var UserID = window.userID;
+
+        var userNameInput = document.getElementById('user-name-input')
+        var updatedUserID = document.getElementById('user-id-input')
+        var passwordInput = document.getElementById('password-input')
+        var confirmPasswordInput = document.getElementById('confirm-password-input')
+        var isActiveInput = document.getElementById('is-active-input')
+        var invalidPasswordNote = document.getElementById('invalid-password-note')
+        var initUserNameValue =''
+
+        var url = "https://localhost:44359/api"
+
+        async function loadUserByID(){
+            const response = await apiFetch(`users/${UserID}`,{
+                method:"GET",
+                headers:{       
+                }
+            })
+
+            if(!response.ok){
+                console.log("something with getting users request")
+            }
+
+
+        const User = await response.json();
+
+        console.log(User)
+        renderUser(User)
+
+        }
+
+    function renderUser(User){   
+        updatedUserID.textContent=User.UserId
+        userNameInput.value=User.UserName
+        passwordInput.value=User.Password
+        confirmPasswordInput.value=User.Password
+        isActiveInput.checked=User.isActive
+        
+        initUserNameValue=User.UserName
+    }
+
+
+    console.log("hiiiiiiii")
+
+    if(window.userID && window.userID>0){
+        loadUserByID()
+    } 
+    console.log("hiiiiiii")
+
+</script>
+</html>

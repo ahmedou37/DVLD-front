@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .invalid-note{
+        background-color : red;
+        padding: 1px 5px ;
+        border-radius: 50%;
+        color: white;
+        display: none;
+        margin-left: 2px;
+    }
+    .update-person-container{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 730px !important;
+        width: 680px !important;
+        align-self: center;
+    }     
+    #update-person-title{
+        color: rgb(231, 11, 11);
+        margin :  5px 35% !important ;
+    }
+    .info{
+        margin-top : 0px;
+    }   
+    .update-person-container .inputs-container{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        border : 1px solid black;
+        padding:15px 10px 15px 15px;
+        /* height: 49%; */
+    }
+    .update-person-container .inputs-line{
+        display: flex;
+        gap: 15px;
+
+    }
+    .update-person-input ,.update-person-btns-container select {
+        width: 150px !important;
+        background-color: white !important;
+    }
+    .update-person-container select{
+        width: 170px !important;
+    }
+    .update-person-checkbox-input {
+        transform: scale(1.2) !important;
+        cursor: pointer;
+        width: 10px !important;
+        font-size: larger !important;
+        margin:4px !important;
+        height: 10px !important;
+    }
+    .update-person-input[type="checkbox"] {
+        background-color: rgb(10, 10, 9);
+    }
+    .update-person-labels{
+        display: inline-block;
+        width:105px !important;
+        color: black;
+        font-weight: 550;
+    }
+    .update-person-btns-container{
+        display: flex;
+        margin-left: auto;
+        gap: 5px;
+        margin-top: 10px;
+        margin-bottom: 0px !important;
+    }
+    .update-person-btns{
+        height:  30px;
+        width: 70px;
+        background-color: white;
+        border-color: rgb(87, 81, 81);
+        cursor: pointer;
+        margin:0px !important;
+    }
+    #update-person-dialog , #person-info-update-person-dialog{
+        max-width: 899px !important;
+        width: 700px !important;
+        padding:20px 10px;
+        min-height: 0px !important;
+        height: 235px !important;
+        position: fixed;
+    }
+    #update-person-country{
+        background-color: white !important;
+    }
+
+    .update-person-container .input-container{
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        flex: 0 0 auto;
+        width:325px; 
+    }
+    .update-person-checkbox-input{
+        margin-left:0px !important;
+    }
+    .update-person-checkbox-input ~.update-person-labels{
+        font-weight:100 !important;
+    }
+</style>
+<body>
+    <div class="update-person-container">
+        <div class="update-person-header">
+            <h2 id="update-person-title">Update Person</h2>
+            <div class="person-id"> PersonID : <span id="added-person-id">N/A</span></div>
+        </div>
+        <div class="inputs-container">
+            <div class="inputs-line">
+                <div class="input-container">
+                    <label class="update-person-labels" for="update-person-first-name">First Name :</label> 
+                    <img class="btns-imgs input-imgs" src="../assets/images/Person 32.png" alt="">
+                    <input class="update-person-input" id="update-person-first-name">
+                    <span class="invalid-note" id="invalid-firstName">!</span>
+                </div>
+                <div class="input-container">
+                    <label class="update-person-labels" for="update-person-last-name">Last Name :</label>
+                    <img class="btns-imgs input-imgs" src="../assets/images/Person 32.png" alt="">
+                    <input class="update-person-input" id="update-person-last-name">
+                    <span class="invalid-note" id="invalid-lastName">!</span>
+                </div>
+            </div>
+            <div class="inputs-line">
+                <div class="input-container">
+                    <label class="update-person-labels" for="update-person-national-no">National No :</label>
+                    <img class="btns-imgs input-imgs" src="../assets/images/Number 32.png" alt="">
+                    <input class="update-person-input" id="update-person-national-no">
+                    <span class="invalid-note" id="invalid-nationalNo">!</span>
+                </div>
+                <div class="input-container">
+                    <label class="update-person-labels" for="date-of-birth">Date Of Birth :</label>
+                    <img class="btns-imgs input-imgs" src="../assets/images/Calendar 32.png" alt="">
+                    <input class="update-person-input" type="date" id="date-of-birth" value="2006-08-20" max="2007-01-01">
+                </div>
+            </div>
+            <div class="inputs-line">
+                <div class="input-container">
+                    <label class="update-person-labels">Gender :</label>
+                    <img class="btns-imgs input-imgs" src="../assets/images/Man 32.png" alt="">
+                    <input class="update-person-checkbox-input update-person-input" type="checkbox"  id="male-checkbox" checked>
+                    <label class="update-person-labels" style="width: 45px !important;" for="male-checkbox">Male</label>
+                    <img class="btns-imgs input-imgs" src="../assets/images/Woman 32.png" alt="">
+                    <input class="update-person-checkbox-input update-person-input" type="checkbox"  id="female-checkbox">
+                    <label class="update-person-labels" style="width: 43px !important;" for="female-checkbox">Female</label>
+                </div>
+                <div class="input-container">
+                    <label class="update-person-labels" style="width: 104px !important;" for="update-person-country">Country :</label>
+                    <img class="btns-imgs input-imgs" src="../assets/images/Country 32.png" alt="">
+                    <select  style="width: 159px !important;" class="update-person-input" id="update-person-country">
+                        <option value="90">Jordan</option>
+                    </select>
+                </div>
+
+                    
+            </div>
+            
+            <div class="update-person-btns-container">     
+                <button class="update-person-btns close-btns" id="close-update-person-page">Close</button>
+                <button class="update-person-btns save-btns" id="update-person-btn">Save</button>
+            </div>
+        </div>   
+    </div>
+</body>
+
+<script src="../../../js/navigation.js"></script>
+<script>   
+
+  var personID = window.personID ;
+
+    var nationalNo = document.getElementById('update-person-national-no')
+    var firstName = document.getElementById('update-person-first-name')
+    var lastName = document.getElementById('update-person-last-name')
+    var dateOfBirth = document.getElementById('date-of-birth')
+    var gendor = document.getElementById('update-person-gendor')
+    var updatePersonCountry = document.getElementById('update-person-country')
+    var malCheckbox= document.getElementById('male-checkbox')
+    var femalCheckbox = document.getElementById('female-checkbox')
+    var invalidNationalNo = document.getElementById('invalid-nationalNo')
+    var invalidFirstName = document.getElementById('invalid-firstName')
+    var invalidLastName = document.getElementById('invalid-lastName')
+    var updatePersonBtn = document.getElementById('update-person-btn')
+    var addedPersonID = document.getElementById('added-person-id')
+    var initNationalNo =0;
+
+    var url = "https://localhost:44359/api"
+
+    var isMale = true;
+
+    async function getPerson(){
+       const response = await apiFetch(`people/${personID}`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+
+        if(!response.ok){
+            console.log("something with getting users request")
+        }
+
+       const person = await response.json();
+
+       await getAllCountries(person.NationalityCountryID)
+
+       renderPerson(person)
+    }
+
+    function renderPerson(person){
+
+        nationalNo.value=(person.NationalNo)
+        firstName.value=person.FirstName
+        lastName.value=person.LastName
+        dateOfBirth.value=person.DateOfBirth.split("T")[0]
+        if(person.Gendor===0){
+            malCheckbox.checked=true
+            femalCheckbox.checked=false
+            isMale=true
+        }
+        else{
+            femalCheckbox.checked=true
+            malCheckbox.checked=false
+            isMale=false
+        }
+        addedPersonID.textContent=person.PersonID
+
+        initNationalNo=person.NationalNo
+    }
+
+    async function updatePersonF() {
+        gendor = isMale?0:1
+
+        const response = await apiFetch(`people/${personID}`,{
+            method:"PUT",
+            body: JSON.stringify({
+                "PersonID": personID,
+                "NationalNo": nationalNo.value,
+                "FirstName": firstName.value,
+                "LastName": lastName.value,
+                "DateOfBirth": dateOfBirth.value,
+                "Gendor": gendor,
+                "NationalityCountryID": updatePersonCountry.value , 
+            }),
+            headers:{
+                "Content-Type":"application/json"
+            }
+        });
+       
+        const data = await response.json();
+
+        if(data){
+            alert("person updated succesfully !")
+        }
+    }
+
+    async function updatePersonValidation(){
+        invalidNationalNo.style.display='none'
+        invalidFirstName.style.display='none'
+        invalidLastName.style.display='none'
+
+       if (firstName.value === '') {
+            invalidFirstName.style.display = 'inline';
+        }
+        else if (lastName.value === '') {
+            invalidLastName.style.display = 'inline';
+        }
+        else if (nationalNo.value === '') {
+            invalidNationalNo.style.display = 'inline';
+        }
+        else if(await checkIfNationalNoExiste()){
+            invalidNationalNo.style.display = 'inline';
+            alert("National Number already used!")        
+        }
+        else{
+            invalidNationalNo.style.display='none'
+            invalidFirstName.style.display='none'
+            invalidLastName.style.display='none'
+            updatePersonF()
+        }
+    }
+
+    async function getAllCountries(countryID){
+        const response = await apiFetch(`countries`,{
+            method:"GET",
+            headers:{
+                
+            }
+        })
+        
+        if(!response.ok){
+            console.log("something with getting Countries request")
+        }
+        
+        
+        const countries = await response.json();
+        
+        renderSelectOption(countries,countryID)
+    }
+    
+    function renderSelectOption(countries , currentCountryID){
+        console.log("current country ID + " + currentCountryID)
+        for (let i = 0 ; i < countries.length ; i++){
+            let option = document.createElement('option');
+            
+            option.value=countries[i].CountryID
+            option.textContent=countries[i].CountryName
+
+            if(currentCountryID.toString()===option.value){//can i do better optimization here ?
+                option.selected=true
+            }
+            
+            updatePersonCountry.appendChild(option);
+        } 
+    }
+
+    async function checkIfNationalNoExiste() {
+        if(initNationalNo===nationalNo.value){
+            return false;
+        }
+
+        const response = await apiFetch(`people/isNationalNoExist`,{
+            method:"POST",
+            body: JSON.stringify(nationalNo.value),
+            headers:{
+                "Content-Type":"application/json"
+            }
+        });
+       
+        const data = await response.json();
+ 
+        return data
+    }
+
+
+    // nationalNo.addEventListener('input',()=>{ checkIfNationalNoExiste()})
+
+    malCheckbox.addEventListener('change',()=>{
+        if(malCheckbox.checked){     
+            femalCheckbox.checked=false;
+            isMale=true
+        }
+    })
+    femalCheckbox.addEventListener('change',()=>{
+        if(femalCheckbox.checked){
+            malCheckbox.checked=false;
+            isMale=false
+        }  
+    })
+
+    updatePersonBtn.addEventListener('click',()=>{ updatePersonValidation() })
+    
+    //getAllCountries()
+    getPerson()
+
+</script>
+</html>
